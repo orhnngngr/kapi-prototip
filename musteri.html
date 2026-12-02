@@ -384,7 +384,7 @@ eslesti:()=>{const o=st.picked;later(()=>{st.phase=1;go('takip')},3200);return s
 takip:()=>{const ph=st.phase;const L=['Anlaşma yapıldı','Kurye alışa gidiyor','Paket alındı','Yolda','Teslim edildi'];return sb+hd('Canlı takip')+`<div class="body">
 <div class="map">${mapSvg()}</div>
 <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${ph<2?'Alışa varış':'Teslime varış'} ~${ph<2?4:eta(V.find(v=>v.k===st.veh))} dk</b><span class="plate" style="font-size:13px;padding:3px 8px">KP-4821</span></div>
-<ul class="tl" style="margin-top:6px">${L.map((l,i)=>'<li class="'+(i<ph?'done':i===ph?'now':'')+'"><i></i>'+l+(i===2&&ph>=2?' · fotoğraf ✓':'')+'</li>').join('')}</ul></div>
+<ul class="tl" style="margin-top:6px">${L.map((l,i)=>'<li class="'+(i<ph?'done':i===ph?'now':'')+'"><i></i>'+l+(i===2&&ph>=2?' · fotoğraf ✓':'')+'</li>').join('')}</ul>${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)&&ph>=3?'<p class="tip" style="margin-top:4px">Boğaz geçişi'+rnote(v)+': GPS ile kaydedildi. Geçiş ücreti fiyatına dahildi, ek ücret yok.</p>':''})()}</div>
 ${ph>=2?'<div class="photo">Alış fotoğrafı · 11:47</div>':''}
 <div class="lbl">Kuryeye hazır mesaj (serbest mesaj hakkı: ${st.free})</div>
 <div class="qm"><button data-qm="Kapı kodu 1234">Kapı kodu 1234</button><button data-qm="Kapıcıya bırakın">Kapıcıya bırakın</button><button data-qm="5 dk geç ineceğim">5 dk geç ineceğim</button><button id="free" ${st.free?'':'disabled'}>Serbest mesaj yaz</button></div>
@@ -392,7 +392,7 @@ ${ph>=2?'<div class="photo">Alış fotoğrafı · 11:47</div>':''}
 </div><div class="foot" style="display:flex;gap:8px"><button class="go" id="chg" style="background:#fff;color:#1f48a8;border:1.5px solid #1f48a8">Adres değiştir</button><button class="go" id="fast">Hızlandır ›</button></div>`},
 teslim:()=>sb+hd('Teslim edildi')+`<div class="body">
 <div class="photo">Teslim fotoğrafı · 11:58 · ${st.to}</div>
-<div class="sum"><div><span>Alıcı PIN onayı</span><span>✓ 4 haneli PIN</span></div><div><span>Kurye</span><span>${st.picked.n}</span></div><div><span>Anlaşılan fiyat</span><span>${tl(st.picked.p)}</span></div>${st.extra?'<div><span>Adres değişikliği</span><span>'+tl(st.extra)+'</span></div>':''}<div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>Ödenen</span><span>${tl(total())}</span></div></div>
+<div class="sum"><div><span>Alıcı PIN onayı</span><span>✓ 4 haneli PIN</span></div><div><span>Kurye</span><span>${st.picked.n}</span></div><div><span>Anlaşılan fiyat</span><span>${tl(st.picked.p)}</span></div>${st.extra?'<div><span>Adres değişikliği</span><span>'+tl(st.extra)+'</span></div>':''}${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)?'<div><span>Köprü/tünel geçişi (fiyata dahil, GPS ile doğrulandı)</span><span>'+tl(toll(v))+'</span></div>':''})()}<div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>Ödenen</span><span>${tl(total())}</span></div></div>
 <div class="lbl" style="text-align:center">Kuryeyi puanla</div>
 <div class="stars">${[1,2,3,4,5].map(i=>'<button data-rate="'+i+'" class="'+(i<=st.rate?'on':'')+'" aria-label="'+i+' yıldız">★</button>').join('')}</div>
 <p class="tip" style="text-align:center">Bir sorun mu var? <u>Hasar / kayıp bildir</u></p>
