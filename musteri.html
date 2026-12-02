@@ -428,7 +428,7 @@ hasar:()=>sb+hd('Hasar / kayıp bildir','teslim')+`<div class="body">
 <div class="lbl">Fotoğraf ekle</div><div class="fld" style="padding:8px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="chip" style="cursor:pointer">${st.cph?'Fotoğraf eklendi ✓':'Fotoğraf seç'}<input type="file" accept="image/*" id="cph" hidden></label><button class="chip" id="cphdemo">Örnek fotoğraf</button></div>
 <div class="lbl">Açıklama</div><div class="fld"><textarea id="cdesc" rows="3" placeholder="Örn. pastanın kutusu yan yatmış, üstü ezik" style="flex:1;border:0;background:transparent;font:16px Inter,sans-serif;color:#0c1426;resize:vertical;padding:8px 0">${esc(st.cdesc||'')}</textarea></div>
 <div class="sum" style="margin-top:10px"><div><span>Beyan değeri</span><span>${tl(st.val)}</span></div><div><span>Teminat</span><span>${st.val>2500?'Ek sigorta':'2.500 TL\'ye kadar dahil'}</span></div><div><span>Karar süresi</span><span>72 saat</span></div></div>
-<p class="tip">Onaylanan tazminat 5 iş gününde kartına iade edilir. Kuryenin kusuru yoksa kuryeye yansımaz.</p>
+<p class="tip">Onaylanan tazminat 5 iş gününde kartına iade edilir. Kuryeye bilgi verilir, o da kendi açıklamasını ekler; kusuru yoksa kuryeye yansımaz. Fotoğrafsız ve GPS kaydıyla çelişen talepler kabul edilmez.</p>
 </div><div class="foot"><button class="go" id="csend" ${st.ck&&st.cph?'':'disabled'}>Dosyayı aç</button></div>`,
 teslim:()=>sb+hd('Teslim edildi')+`<div class="body">
 <div class="photo">${st.ans==='emanet'?'Emanet fotoğrafı · 11:58 · Yıldız Bakkal':st.ans==='kapici'?'Teslim fotoğrafı · 11:58 · kapıcıya':'Teslim fotoğrafı · 11:58 · '+st.to}</div>
