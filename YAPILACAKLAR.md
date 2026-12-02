@@ -14,7 +14,7 @@ Prototip yayında ve linkler herkese açılıyor. Aşağıdakiler senin hesaplar
 | Giriş (rol seçimi) | `/` |
 | Müşteri | `/musteri.html` |
 | Kurye | `/kurye.html` |
-| Yönetim (ayrı giriş) | `/yonetim/` |
+| Yönetim (ayrı giriş) | `/panel/` (eski `/yonetim.html` linki buraya yönlenir) |
 
 Yönetim demo hesapları: `yonetici@`, `operasyon@`, `destek@`, `muhasebe@kapi.app`, şifre `kapi2026`. Bu giriş prototiptir ve gerçek güvenlik sağlamaz: sayfa kodu herkese açıktır. Gerçek panel, sunucu tarafında şifreli hesaplar ve iki adımlı doğrulamayla kurulmalı.
 
