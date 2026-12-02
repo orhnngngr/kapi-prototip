@@ -4,11 +4,8 @@ Prototip yayında ve linkler herkese açılıyor. Aşağıdakiler senin hesaplar
 
 ## Hemen (10 dakika)
 
-1. **Cloudflare yayını (AEVORA gibi):** GitHub'da bu deponun `Settings → Secrets and variables → Actions` sayfasına gir, AEVORA'da kullandığın iki anahtarı aynı adlarla ekle:
-   - `CLOUDFLARE_ACCOUNT_ID`
-   - `CLOUDFLARE_API_TOKEN` (Pages düzenleme yetkili token)
-   Sonra `Actions → KAPI Cloudflare Pages → Run workflow`. Site `kapi-kurye.pages.dev` (ya da Cloudflare'in verdiği benzer adres) üzerinde açılır.
-2. **Kendi alan adın (isteğe bağlı):** Cloudflare Pages → kapi-kurye → Custom domains → alan adını ekle (ör. kapi.app). Alan adı alınmadan önce marka tescilini kontrol et.
+1. **Cloudflare yayını:** Cloudflare → Workers & Pages → Create application → bu depo (`orhnngngr/kapi-prototip`). Ayarlar: project name `kapi-kurye`, build command boş, deploy command `npx wrangler deploy`, path `/`. Depodaki `wrangler.jsonc` dosyası siteyi statik olarak yayınlar; her GitHub güncellemesinde Cloudflare kendiliğinden yeniden yayınlar.
+2. **Kendi alan adın (isteğe bağlı):** Cloudflare → Workers & Pages → kapi-kurye → Settings → Domains & Routes → alan adını ekle (ör. kapi.app). Alan adı alınmadan önce marka tescilini kontrol et.
 
 ## Adresler
 

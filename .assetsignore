@@ -1,0 +1,8 @@
+.git
+.github
+wrangler.jsonc
+.assetsignore
+README.md
+YAPILACAKLAR.md
+LICENSE
+node_modules
