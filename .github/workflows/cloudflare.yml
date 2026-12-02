@@ -42,9 +42,10 @@ jobs:
       - name: Yayın klasörünü hazırla
         if: steps.keys.outputs.ok == 'true'
         run: |
-          mkdir -p dist
-          cp index.html kurye.html yonetim.html manifest.webmanifest kurye.webmanifest icon-192.png icon-512.png og.png dist/
-          test -s dist/index.html && test -s dist/kurye.html && test -s dist/yonetim.html
+          mkdir -p dist/yonetim
+          cp index.html musteri.html kurye.html yonetim.html manifest.webmanifest kurye.webmanifest icon-192.png icon-512.png og.png dist/
+          cp yonetim/index.html dist/yonetim/
+          test -s dist/index.html && test -s dist/musteri.html && test -s dist/kurye.html && test -s dist/yonetim/index.html
       - name: Pages projesini oluştur (varsa geç)
         if: steps.keys.outputs.ok == 'true'
         run: npx --yes wrangler@4.169.0 pages project create "$PROJECT" --production-branch=main || echo "Proje zaten var."
