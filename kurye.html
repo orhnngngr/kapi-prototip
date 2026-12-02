@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAPI Kurye Ol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday work tool for couriers: plain, fair, numbers first
+   IDEA the same enamel door-number plate, now as the courier's badge
+   PICTURE the working courier app on the cobalt field
+   COLOUR cobalt field, white, signal yellow for Express and actions
+   TYPE Barlow Semi Condensed + Inter
+   LAYOUT laptop title+badges left, phone right; phone: title, phone, details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1222);--ink:light-dark(#0c1426,#edf1f9);--muted:light-dark(#566079,#a0abc2);--line:light-dark(#dde3ee,#22304b);--card:light-dark(#f2f5fb,#111c31);--co:light-dark(#1f48a8,#1d3f8f);--co2:light-dark(#173a8a,#16326f);--y:#ffc61a;--ok:#14915a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.plate{display:inline-flex;align-items:center;gap:8px;background:var(--co);color:#fff;border-radius:10px;padding:6px 14px;box-shadow:inset 0 0 0 3px var(--co),inset 0 0 0 5px #fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:5;background:var(--co2);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .plate{font-size:22px;box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;background:var(--co2)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+nav .btn{margin-left:auto}nav .links+.btn{margin-left:0}
+nav .links a{text-decoration:none;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn.y{background:var(--y);color:#0c1426}
+.btn.w{background:#fff;color:var(--co2)}
+.hero{background:var(--co);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t p" "r p";column-gap:clamp(24px,5vw,72px);row-gap:0;align-items:center}
+.ht{grid-area:t;align-self:end}.hr{grid-area:r;align-self:start}.pw{grid-area:p}
+.hero h1{font-size:clamp(40px,5.6vw,68px);text-wrap:balance;max-width:12ch}
+.hero .lead{font-size:18px;max-width:46ch;margin-top:18px;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badges .plate{font-size:16px;font-weight:700;letter-spacing:.01em;background:var(--co2);box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 4px rgba(255,255,255,.8)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.note{font-size:13px;opacity:.8;margin-top:16px}
+/* phone */
+.phone{width:350px;height:700px;border-radius:44px;background:#0b0f18;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);position:relative}
+.scr{width:100%;height:100%;border-radius:34px;background:#f6f8fc;color:#0c1426;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:14px}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 6px;font:600 13px Inter,sans-serif}
+.ph{padding:6px 18px 10px;display:flex;align-items:center;gap:10px}
+.ph b{font:700 18px "Barlow Semi Condensed",sans-serif}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid #d6dce8;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.scr{color-scheme:light}.scr input[type=range]{accent-color:#1f48a8}
+.body{flex:1;overflow-y:auto;padding:0 16px 12px}
+.foot{padding:12px 16px 18px;border-top:1px solid #e3e8f1;background:#fff}
+.go{width:100%;min-height:48px;border:0;border-radius:12px;background:#1f48a8;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.go:disabled{background:#aab5cc;cursor:not-allowed}
+.go.ex{background:#ffc61a;color:#0c1426}
+.steps{display:flex;gap:4px;padding:0 18px 10px}
+.steps i{flex:1;height:4px;border-radius:2px;background:#d9dfea}
+.steps i.on{background:#1f48a8}
+.lbl{font-size:12px;color:#5d677d;margin:12px 0 6px;font-weight:600}
+.fld{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d6dce8;border-radius:12px;padding:4px 10px}
+.fld select,.fld input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;min-height:40px;color:#0c1426;width:100%}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #d6dce8;background:#fff;border-radius:20px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:38px;color:#0c1426}
+.chip.on{background:#1f48a8;color:#fff;border-color:#1f48a8}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #dfe4ee;border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:#0c1426}
+.opt.on{border-color:#1f48a8;box-shadow:0 0 0 2px rgba(31,72,168,.15)}
+.opt.off{opacity:.45;cursor:not-allowed}
+.opt .ic{width:38px;height:38px;border-radius:10px;background:#eef2fa;display:grid;place-items:center;flex:none}
+.opt .t{flex:1}
+.opt .t b{display:block;font-size:15px}
+.opt .t small{color:#5d677d;font-size:12px}
+.opt .pr{font:700 16px Inter,sans-serif;white-space:nowrap}
+.tg{display:flex;align-items:center;gap:10px;background:#fff8dc;border:1.5px solid #ffd44d;border-radius:14px;padding:10px 12px;margin-top:6px}
+.tg .t{flex:1}
+.tg small{display:block;color:#6b5a1a;font-size:12px}
+.sw{appearance:none;width:44px;height:26px;border-radius:13px;background:#c9d1e0;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked{background:#1f48a8}
+.sw:checked::after{left:21px}
+.sum{background:#fff;border:1px solid #e1e6ef;border-radius:14px;padding:10px 12px}
+.sum div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:13px}
+.sum div span:last-child{white-space:nowrap}
+.sum .tot{border-top:1px solid #e1e6ef;margin-top:6px;padding-top:8px;font-weight:700;font-size:15px}
+.warn{color:#b3261e;font-size:12px;margin-top:6px}
+.tip{color:#5d677d;font-size:12px;margin-top:6px}
+.card{background:#fff;border:1px solid #e1e6ef;border-radius:14px;padding:12px;margin-bottom:8px}
+.offer{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:#dfe7f7;color:#1f48a8;display:grid;place-items:center;font-weight:700;flex:none}
+.offer .t{flex:1}
+.offer .t small{display:block;color:#5d677d;font-size:12px}
+.sel{border:0;background:#1f48a8;color:#fff;border-radius:10px;padding:0 12px;min-height:38px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.code{display:flex;justify-content:center;margin:8px 0}
+.code .plate{font-size:22px}
+.map{position:relative;height:230px;border-radius:14px;overflow:hidden;background:#e9eef6;margin-bottom:10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(233,238,246,.85);text-align:center;padding:20px;color:#3b465d;font-size:13px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:10px;align-items:center;padding:5px 0;color:#8a93a8;font-size:13px}
+.tl li i{width:12px;height:12px;border-radius:50%;border:2px solid #c3cbdb;flex:none}
+.tl li.done{color:#0c1426}
+.tl li.done i{background:#1f48a8;border-color:#1f48a8}
+.tl li.now{color:#0c1426;font-weight:600}
+.tl li.now i{border-color:#1f48a8;box-shadow:0 0 0 4px rgba(31,72,168,.18)}
+.qm{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qm button{border:1px solid #d6dce8;background:#fff;border-radius:16px;padding:7px 10px;font:500 12px Inter,sans-serif;cursor:pointer;color:#0c1426}
+.toast{position:absolute;left:14px;right:14px;bottom:90px;background:#0c1426;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.sheet{position:absolute;inset:0;background:rgba(12,20,38,.45);display:flex;align-items:flex-end}
+.sheet .in{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px}
+.stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.stars button{background:none;border:0;font-size:30px;cursor:pointer;color:#c9d1e0;min-width:44px;min-height:44px}
+.stars button.on{color:#ffc61a}
+.photo{height:110px;border-radius:12px;background:repeating-linear-gradient(135deg,#dfe6f3 0 10px,#e9eef7 10px 20px);display:grid;place-items:center;color:#4a5670;font-size:12px;margin:8px 0}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #dfe6f3;border-top-color:#1f48a8;margin:20px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* sections */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{border-top:3px solid var(--co);padding-top:14px}
+.step .plate{font-size:15px;margin-bottom:10px}
+.step p{color:var(--muted);margin-top:6px}
+.exb{background:var(--y);color:#0c1426}
+.exb .wrap,.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.exb ul,.list{margin:16px 0 0;padding-left:20px}
+.exb li,.list li{margin:6px 0}
+.route{background:#fff;border-radius:18px;padding:12px}
+.route svg{width:100%;height:auto;display:block}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{margin-bottom:8px}
+.box p,.box li{color:var(--muted)}
+.box ul{margin:8px 0 0;padding-left:18px}
+.wa{background:#fff;border-radius:18px;padding:16px;color:#0c1426;max-width:380px;justify-self:end;width:100%}
+.bub{border-radius:12px;padding:8px 11px;margin:6px 0;font-size:14px;max-width:85%}
+.bub.me{background:#d9fdd3;margin-left:auto}
+.bub.bot{background:#f0f2f5}
+.cour{background:var(--co);color:#fff}
+.cour .box{background:var(--co2);border-color:rgba(255,255,255,.18)}
+.cour .box p,.cour .box li{color:#dfe7fb}
+.big{font:800 clamp(40px,5vw,60px) "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+footer{background:var(--co2);color:#fff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.muted{color:var(--muted)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "r";row-gap:24px}.exb .wrap,.exb .wrap,.split{grid-template-columns:minmax(0,1fr)}.hero .pw{justify-self:center}.wa{justify-self:stretch}nav .links{display:none}}
+@media(max-width:420px){.phone{width:calc(100vw - 24px);height:680px;border-radius:36px;padding:8px}.scr{border-radius:30px}.grid4{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
+
+.tabs{display:flex;border-top:1px solid #e3e8f1;background:#fff}
+.tabs button{flex:1;border:0;background:none;min-height:52px;font:600 13px Inter,sans-serif;color:#7a849a;cursor:pointer}
+.tabs button.on{color:#1f48a8;box-shadow:inset 0 3px 0 #1f48a8}
+.online{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;background:#0c1426;color:#fff;margin-bottom:10px}
+.online.on{background:#14915a}
+.online .t{flex:1}
+.online small{display:block;opacity:.8;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.kpis div{background:#fff;border:1px solid #e1e6ef;border-radius:12px;padding:8px;text-align:center}
+.kpis b{display:block;font-size:16px;white-space:nowrap}
+.kpis small{color:#5d677d;font-size:11px}
+.job{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(12,20,38,.25);padding:14px 16px 18px;max-height:88%;overflow-y:auto}
+.job.ex{border-top:6px solid #ffc61a}
+.cd{height:6px;border-radius:3px;background:#e3e8f1;overflow:hidden;margin:6px 0 10px}
+.cd i{display:block;height:100%;background:#1f48a8;transition:width 1s linear}
+.net{font:800 34px "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.row{display:flex;gap:8px}
+.row .go{flex:1}
+.go.out{background:#fff;color:#0c1426;border:1px solid #d6dce8}
+.go.red{background:#fff;color:#b3261e;border:1px solid #e5c4c1}
+.stop{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e1e6ef;font-size:13px}
+.stop:last-child{border-bottom:0}
+.stop .k{font-weight:700;min-width:54px}
+.stop.cur{font-weight:600}
+.stop.held{opacity:.55}
+.tagx{display:inline-block;background:#ffc61a;color:#0c1426;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:4px}
+.msg{background:#eef2fa;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px}
+.pin{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.pin input{width:48px;height:54px;text-align:center;font:700 22px Inter,sans-serif;border:1.5px solid #d6dce8;border-radius:12px}
+.docs .card{display:flex;align-items:center;gap:10px}
+.docs .card .t{flex:1}
+.docs .card small{display:block;color:#5d677d;font-size:12px}
+.up{border:1px solid #1f48a8;color:#1f48a8;background:#fff;border-radius:10px;min-height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.up.ok{background:#14915a;border-color:#14915a;color:#fff}
+.q{background:#fff;border:1px solid #e1e6ef;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.q b{display:block;margin-bottom:6px;font-size:13px}
+.q label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;cursor:pointer}
+.ern{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid #eef1f6}
+.ern span:last-child{white-space:nowrap}
+.sos{position:absolute;right:14px;top:52px;background:#b3261e;color:#fff;border:0;border-radius:10px;min-height:32px;padding:0 10px;font:700 12px Inter,sans-serif;cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{color:var(--muted);margin-top:8px;max-width:70ch}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+@media(max-width:900px){.req{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="plate" href="index.html" style="text-decoration:none">KAPI</a><div class="links"><a href="index.html">Gönderi yap</a><a href="#kazanc">Kazanç</a><a href="#sartlar">Şartlar</a><a href="#kurallar">Kurallar</a><a href="#sss">Sorular</a></div><a class="btn y" href="#basvur">Başvur</a></div></nav>
+
+<header class="hero band" id="basvur"><div class="wrap">
+<h1 class="ht">KAPI kuryesi ol, kazancını işi almadan gör.</h1>
+<div class="hr">
+<p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
+<div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
+<div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="index.html">Müşteri tarafına dön</a></div>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir.</p>
+</div>
+<div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
+</div></header>
+
+<section class="band" id="kazanc"><div class="wrap">
+<h2>Ne kadar kazanırsın, baştan bilirsin</h2>
+<div class="cols3">
+<div class="box"><span class="big">101 TL</span><p>5 km motor işi: müşteri 119 TL öder, %15 komisyon düşülür, kalan senin. İlk 6 ay komisyon %15.</p></div>
+<div class="box"><h3>Bahşiş tamamen senin</h3><p>Müşterinin bıraktığı bahşişten kesinti yapılmaz, kazanç ekranında ayrı satırda görünür.</p></div>
+<div class="box"><h3>Express ile boş dönme</h3><p>Express teslimatına giderken yol üstündeki paketleri alabilirsin. Her alım ek kazanç, sapma 5 dakikayı geçmez.</p></div>
+</div></div></section>
+
+<section class="band" id="sartlar" style="background:var(--card)"><div class="wrap">
+<h2>Başvuru için gerekenler</h2>
+<div class="req">
+<div class="box"><h3>Herkes için</h3><ul><li>18 yaş üstü, T.C. kimlik veya çalışma izni</li><li>Adli sicil kaydı</li><li>Akıllı telefon (Android veya iPhone)</li><li>Adına kayıtlı IBAN</li></ul></div>
+<div class="box"><h3>Motorlu araçla</h3><ul><li>Geçerli ehliyet ve araç ruhsatı</li><li>P1 yetki belgesi (kendi adına ya da bağlı olduğun firmanın)</li><li>Kurye faaliyet belgesi ve SRC</li><li>Üzerinde "KURYE" yazan reflektif yelek</li></ul></div>
+<div class="box"><h3>Yaya ve bisiklet</h3><ul><li>Kimlik, adli sicil ve IBAN yeterli</li><li>2 km'ye kadar yaya, 5 kg'a kadar bisiklet işleri</li><li>Çanta ve yelek ilk ay hediye</li></ul></div>
+</div>
+<p class="muted" style="margin-top:16px;font-size:14px">Belge şartları mevzuata göre güncellenir; başvuru ekranı her zaman güncel listeyi gösterir.</p>
+</div></section>
+
+<section class="band cour" id="kurallar"><div class="wrap">
+<h2>Kurallar yazılı, sürpriz yok</h2>
+<div class="cols3">
+<div class="box"><h3>İptal</h3><ul><li>Müşteri iptal ederse gittiğin yolun ücreti ödenir, puanın etkilenmez</li><li>Ayda 3 sebepli iptal cezasız</li><li>Otomatik "2 saat kilit" yok</li></ul></div>
+<div class="box"><h3>Rota ve adres</h3><ul><li>Adres değişikliği sadece uygulamadan, ek ücretle ve senin onayınla</li><li>Sözlü "şuraya da uğra" talebini reddetmek cezasız</li><li>10 dakikadan sonraki bekleme ücretli</li></ul></div>
+<div class="box"><h3>Güvenlik ve itiraz</h3><ul><li>Her cezaya uygulamadan itiraz, 24 saatte insan kararı</li><li>SOS butonu: konumun operasyona ve acil kişine gider</li><li>Taciz eden müşteriyi tek dokunuşla bildir</li></ul></div>
+</div></div></section>
+
+<section class="band" id="sss"><div class="wrap" style="max-width:860px">
+<h2>Sık sorulanlar</h2>
+<div style="margin-top:16px">
+<details><summary>Ödemem ne zaman yatar?</summary><p>Tamamlanan işlerin kazancı ertesi iş günü IBAN'ına yatar. Kapıda nakit tahsil ettiysen o tutar kazancından mahsup edilir.</p></details>
+<details><summary>Vardiya ya da minimum saat var mı?</summary><p>Yok. Çevrimiçi anahtarını açtığında iş gelir, kapattığında gelmez. İstediğin saatte, istediğin kadar çalışırsın.</p></details>
+<details><summary>Teklifli işte nasıl pazarlık ederim?</summary><p>Müşterinin teklifini görürsün. Kabul edebilir ya da bir kez karşı teklif verebilirsin. Müşteri seçerse fiyat kilitlenir; sonradan ancak uygulamadan onaylanan bir değişiklikle artar.</p></details>
+<details><summary>Paket hasar görürse ne olur?</summary><p>Alış ve teslim fotoğrafların kanıttır. Hasar dosyası 72 saatte karara bağlanır; sigorta karşılar. Kusurun yoksa sana hiçbir şey yansımaz.</p></details>
+<details><summary>Müşteri numaramı alabilir mi?</summary><p>Hayır. Arama maskeli santral üzerinden yapılır ve sadece teslim noktasına vardığında açılır. Mesajlarda numara ve hesap adları otomatik gizlenir.</p></details>
+</div></div></section>
+
+<footer class="band"><div class="wrap"><span class="plate" style="background:var(--co2);box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;font-size:20px">KAPI</span><span>Kurye destek: kurye@kapi.app (örnek)</span><a href="index.html" style="color:#fff">Müşteri sayfası</a></div></footer>
+
+<script>
+{
+const S=document.getElementById('scr');
+const VEH=['Yaya','Bisiklet','Motor','Otomobil','Minivan','Panelvan'];
+const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['iban','IBAN','Adına kayıtlı hesap']];
+const QS=[['Müşteri sözlü olarak "şuraya da uğrar mısın" derse?',['Ücretsiz uğrarım','"Lütfen uygulamadan isteyin" mesajını gönderirim','İşi iptal ederim'],1],['Express taşırken yolda aldığın paketi ne zaman teslim edersin?',['Hemen, yol üstündeyse','Express teslim edildikten sonra','Müşteri ararsa'],1],['Teslim için ne gerekir?',['Sadece fotoğraf','Fotoğraf ve alıcının PIN kodu','Alıcının imzası'],1]];
+const JOBS=[
+{id:'A',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',pkg:'Çiçek · 3 kg',km:6.6,ex:false,offer:130,sug:140,pin:'4821',msg:'Kapı kodu 1234'},
+{id:'B',from:'Ataşehir Merkez',to:'Levent, Beşiktaş',pkg:'Evrak · 1 kg',km:11.2,ex:true,price:225,pin:'7735',msg:'Kapıcıya bırakın'}];
+const SIDE={id:'C',from:'Kuzguncuk, Üsküdar',to:'Bebek, Beşiktaş',pkg:'Koli · 4 kg',price:65,pin:'3190',msg:''};
+let st,timers=[];
+const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const net=p=>Math.round(p*0.85);
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const reset=()=>{st={scr:'basvuru',name:'Mert Kaya',phone:'0555 555 12 34',veh:'Motor',docs:{},ans:{},online:false,home:'',ji:0,offerTo:null,done:[],stops:[],phase:'git',tab:'is',addr:false,side:false,toastQ:''}};
+const sb='<div class="sb"><span>11:42</span><span>5G ▮▮▮</span></div>';
+const back='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0c1426" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>';
+const hd=(t,b)=>'<div class="ph">'+(b?'<button class="back" data-go="'+b+'" aria-label="Geri">'+back+'</button>':'<span class="plate" style="font-size:16px;padding:4px 10px">KAPI</span>')+'<b>'+t+'</b></div>';
+const bar=n=>'<div class="steps">'+[0,1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
+const toast=m=>{const t=S.querySelector('.toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const earn=()=>st.done.reduce((a,d)=>a+net(d.p)+d.tip,0);
+const tabs=()=>'<div class="tabs"><button data-tab="is" class="'+(st.tab==='is'?'on':'')+'">İşler</button><button data-tab="kazanc" class="'+(st.tab==='kazanc'?'on':'')+'">Kazanç</button></div>';
+const mini=()=>`<svg viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice"><rect width="340" height="150" fill="#e9eef6"/><path d="M250 0 C230 50 290 90 260 150 L340 150 L340 0Z" fill="#cfe0f5"/><g stroke="#fff" stroke-width="8" fill="none"><path d="M0 45H340M0 105H340M70 0V150M170 0V150M0 140L340 15"/></g><path d="M60 120 C120 110 160 70 210 62 S280 40 300 34" fill="none" stroke="#1f48a8" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="120" r="8" fill="#1f48a8" stroke="#fff" stroke-width="3"/><rect x="290" y="24" width="20" height="20" rx="5" fill="#ffc61a" stroke="#0c1426" stroke-width="2"/></svg>`;
+const R={
+basvuru:()=>sb+hd('Kurye başvurusu')+bar(0)+`<div class="body">
+<div class="lbl">Ad soyad</div><div class="fld"><input id="name" value="${st.name}" autocomplete="name"></div>
+<div class="lbl">Telefon</div><div class="fld"><input id="phone" value="${st.phone}" inputmode="tel"></div>
+<p class="tip">Numaran müşterilere hiçbir zaman gösterilmez.</p>
+<div class="lbl">Aracın</div><div class="chips">${VEH.map(v=>'<button class="chip'+(v===st.veh?' on':'')+'" data-veh="'+v+'">'+v+'</button>').join('')}</div>
+</div><div class="foot"><button class="go" data-go="belge">Devam</button></div>`,
+belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
+<p class="tip" style="margin-bottom:8px">${st.veh} ile çalışmak için ${need.length} belge gerekli. Fotoğraf seç ya da örnek yükle.</p>
+${need.map(d=>'<div class="card"><span class="t"><b>'+d[1]+'</b><small>'+d[2]+'</small></span><label class="up'+(st.docs[d[0]]?' ok':'')+'">'+(st.docs[d[0]]?'Yüklendi ✓':'Yükle')+'<input type="file" accept="image/*,.pdf" data-doc="'+d[0]+'" hidden></label></div>').join('')}
+<button class="chip" id="fill" style="margin-top:4px">Hepsine örnek yükle</button>
+</div><div class="foot"><button class="go" data-go="egitim" ${all?'':'disabled'}>Devam</button></div>`},
+egitim:()=>{const all=QS.every((q,i)=>st.ans[i]!=null);return sb+hd('Kısa eğitim','belge')+bar(2)+`<div class="body"><p class="tip" style="margin-bottom:8px">3 soru, 1 dakika. Kuralları baştan bilmen için.</p>
+${QS.map((q,i)=>'<div class="q"><b>'+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" data-q="'+i+'" value="'+j+'" '+(st.ans[i]===j?'checked':'')+'> '+o+'</label>').join('')+(st.ans[i]!=null&&st.ans[i]!==q[2]?'<p class="warn">Doğrusu: '+q[1][q[2]]+'</p>':'')+'</div>').join('')}
+</div><div class="foot"><button class="go" data-go="onay" ${all?'':'disabled'}>Gönder</button></div>`},
+onay:()=>{later(()=>{st.scr='ana';go('ana')},2600);return sb+hd('Başvurun alındı')+bar(3)+`<div class="body" style="text-align:center"><div class="spin"></div><p><b>Belgelerin kontrol ediliyor</b></p><p class="tip">Gerçekte bu adım 24 saat içinde biter. Prototipte birkaç saniye.</p></div>`},
+ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<button class="sos" id="sos">SOS</button>'+hd('Merhaba '+st.name.split(' ')[0])+`<div class="body">
+<div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
+<div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
+<div class="lbl">Eve dönüş modu</div><div class="fld"><select id="home"><option value="">Kapalı</option>${['Üsküdar','Kadıköy','Ataşehir','Beşiktaş'].map(x=>'<option'+(x===st.home?' selected':'')+'>'+x+'</option>').join('')}</select></div>
+<p class="tip">${st.home?'Sadece '+st.home+' yönüne giden işler gelir.':'Açarsan sadece seçtiğin semte giden işler gelir.'}</p>
+<div class="map" style="height:150px;margin-top:10px">${mini()}</div>
+<div class="toast"></div>
+</div>`+tabs()},
+aktif:()=>{const c=st.stops[0];const isT=c.k==='teslim';const exLock=st.stops.some(s=>s.j.ex)&&!c.j.ex;
+const list=st.stops.map((s,i)=>{const lk=i>0&&s.k==='teslim'&&!s.j.ex&&st.stops.some(x=>x.j.ex&&x.k==='teslim');return '<div class="stop'+(i===0?' cur':'')+(lk?' held':'')+'"><span class="k">'+(s.k==='alis'?'Alış':'Teslim')+'</span><span>'+(s.k==='alis'?s.j.from:s.j.to)+' · '+s.j.pkg+(s.j.ex?'<span class="tagx">EXPRESS</span>':'')+(lk?'<br><small>Express sonrası</small>':'')+'</span></div>'}).join('');
+let act='';
+if(st.phase==='git')act='<div class="row"><button class="go out" id="nav">Navigasyon</button><button class="go" id="vardim">Vardım</button></div>';
+else if(!isT)act='<div class="photo" id="ph">'+(st.photo?'Alış fotoğrafı çekildi ✓':'Paketin fotoğrafını çek')+'</div><button class="go" id="aldim" '+(st.photo?'':'disabled')+'>Paketi aldım</button><button class="chip" id="snap" style="margin-top:8px;width:100%">'+(st.photo?'Yeniden çek':'Fotoğraf çek')+'</button>';
+else act=(c.j.msg?'<div class="msg"><b>Müşteriden:</b> '+c.j.msg+'</div>':'')+'<div class="lbl" style="text-align:center">Alıcının PIN kodu</div><div class="pin">'+[0,1,2,3].map(i=>'<input maxlength="1" inputmode="numeric" data-pin="'+i+'" aria-label="PIN '+(i+1)+'">').join('')+'</div><p class="tip" style="text-align:center">Örnek PIN: '+c.j.pin+'</p><div class="row"><button class="go out" id="call">Alıcıyı ara</button><button class="go" id="teslim">Teslim et</button></div>';
+return sb+'<button class="sos" id="sos">SOS</button>'+hd(c.j.ex&&isT?'Express teslimat':isT?'Teslimata':'Alışa')+`<div class="body">
+<div class="map" style="height:150px">${mini()}</div>
+${c.j.ex&&isT?'<p class="tip" style="margin:0 0 6px"><b>Navigasyon kilitli:</b> önce Express teslim edilir.</p>':''}
+<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${st.phase==='git'?(isT?'Teslim noktasına':'Alış noktasına'):'Vardın'}</b><span class="plate" style="font-size:12px;padding:3px 8px">KP-48${c.j.id}1</span></div>${list}</div>
+${act}<div class="toast"></div></div>`},
+bitti:()=>{const d=st.done.at(-1);return sb+hd('Teslim edildi')+`<div class="body" style="text-align:center"><p class="tip" style="margin-top:20px">Bu işten net kazancın</p><div class="net">${tl(net(d.p)+d.tip)}</div>
+<div class="sum" style="text-align:left;margin-top:10px"><div><span>Anlaşılan fiyat</span><span>${tl(d.p)}</span></div><div><span>Komisyon %15</span><span>−${tl(d.p-net(d.p))}</span></div>${d.tip?'<div><span>Bahşiş (kesintisiz)</span><span>+'+tl(d.tip)+'</span></div>':''}<div class="tot"><span>Net</span><span>${tl(net(d.p)+d.tip)}</span></div></div>
+<p class="tip">Ödeme yarın IBAN ··12'ye yatar.</p></div><div class="foot"><button class="go" id="cont">${st.stops.length?'Sıradaki durağa geç':'İşlere dön'}</button></div>`}
+};
+function kaz(){return sb+hd('Kazanç')+`<div class="body"><div class="card" style="text-align:center"><small class="tip">Bugün net</small><div class="net">${tl(earn())}</div><p class="tip">Yarın IBAN ··12'ye yatacak</p></div>
+${st.done.length?st.done.map(d=>'<div class="ern"><span>'+d.j.from.split(',')[0]+' → '+d.j.to.split(',')[0]+(d.j.ex?' <span class="tagx">EXPRESS</span>':'')+'</span><span>'+tl(net(d.p)+d.tip)+'</span></div>').join('')+'<div class="ern"><span>Toplam komisyon</span><span>'+tl(st.done.reduce((a,d)=>a+d.p-net(d.p),0))+'</span></div><div class="ern"><span>Bahşiş</span><span>'+tl(st.done.reduce((a,d)=>a+d.tip,0))+'</span></div>':'<p class="tip" style="text-align:center">Henüz tamamlanan iş yok. Çevrimiçi ol, ilk iş birkaç saniyede gelir.</p>'}
+<p class="tip" style="margin-top:10px">Bir cezaya itiraz etmek için işe dokun. 24 saatte insan karar verir.</p></div>`+tabs()}
+function offer(){const j=JOBS[st.ji];if(!j)return;const host=S;const d=document.createElement('div');d.className='job'+(j.ex?' ex':'');let left=15;
+const p=j.ex?j.price:j.offer;const body=()=>`<div style="display:flex;justify-content:space-between;align-items:center"><b>${j.ex?'Express iş':'Teklifli iş'}</b><span class="tip">${left} sn</span></div><div class="cd"><i style="width:${left/15*100}%"></i></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><small class="tip">Net kazancın</small><div class="net">${tl(net(st.offerTo||p))}</div></div><div style="text-align:right"><small class="tip">Müşteri ${j.ex?'öder':'teklifi'}</small><div><b>${tl(st.offerTo||p)}</b></div>${j.ex?'':'<small class="tip">Önerilen '+tl(j.sug)+'</small>'}</div></div>
+<div class="sum" style="margin:10px 0"><div><span>Alış</span><span>${j.from} · 1,2 km</span></div><div><span>Teslim</span><span>${j.to}</span></div><div><span>Rota</span><span>${j.km} km · ${j.pkg}</span></div></div>
+${j.ex?'<p class="tip" style="margin-bottom:8px">Express: navigasyon teslim adresine kilitlenir. Yol üstü alım teklifleri gelebilir.</p>':'<div class="lbl">Karşı teklif (bir kez)</div><div class="chips">'+[j.sug,j.sug+10,j.sug+20].map(v=>'<button class="chip'+(st.offerTo===v?' on':'')+'" data-ct="'+v+'">'+tl(v)+'</button>').join('')+'</div><div class="chips" style="margin-top:6px">'+['Köprü trafiği yoğun','Paket hassas','Uzak alış'].map(r=>'<button class="chip'+(st.why===r?' on':'')+'" data-why="'+r+'" style="font-size:12px">'+r+'</button>').join('')+'</div>'}
+<div class="row" style="margin-top:12px"><button class="go red" id="rej">Reddet</button><button class="go${j.ex?' ex':''}" id="acc">${st.offerTo?'Karşı teklifi gönder':'Kabul et'}</button></div><p class="tip" style="text-align:center">Reddetmek puanını etkilemez.</p>`;
+d.innerHTML=body();host.appendChild(d);
+const tick=()=>{left--;if(left<=0){d.remove();toast('Süre doldu, iş başka kuryeye geçti.');st.ji++;if(st.online)later(offer,3000);return}const i=d.querySelector('.cd i');if(i)i.style.width=left/15*100+'%';const sp=d.querySelector('.tip');if(sp)sp.textContent=left+' sn';later(tick,1000)};later(tick,1000);
+d.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.ct){st.offerTo=st.offerTo===+t.dataset.ct?null:+t.dataset.ct;d.innerHTML=body();return}
+if(t.dataset.why){st.why=t.dataset.why;d.innerHTML=body();return}
+if(t.id==='rej'){clear();d.remove();st.ji++;st.offerTo=null;toast('İş reddedildi. Puanın değişmedi.');if(st.online)later(offer,3000);return}
+if(t.id==='acc'){clear();if(st.offerTo){d.innerHTML='<div class="spin"></div><p style="text-align:center"><b>Karşı teklifin müşteriye gitti</b></p><p class="tip" style="text-align:center">Müşteri diğer kuryelerin teklifleriyle birlikte görüyor…</p>';setTimeout(()=>{j.final=st.offerTo;start(j)},2400)}else{j.final=p;start(j)}}})}
+function start(j){st.stops=[{k:'alis',j},{k:'teslim',j}];st.phase='git';st.photo=false;st.offerTo=null;st.why=null;st.ji++;go('aktif');setTimeout(()=>toast(j.ex?'Express kabul edildi. Navigasyon teslim adresine kilitlenecek.':'Anlaşma tamam: '+tl(j.final)+'. Müşteri canlı takipte.'),300)}
+function go(s){clear();st.scr=s;S.innerHTML=R[s]();if(s==='ana'&&st.online&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
+S.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.job'))return;
+if(t.dataset.go){go(t.dataset.go);return}
+if(t.dataset.veh){st.veh=t.dataset.veh;go('basvuru');return}
+if(t.dataset.tab){st.tab=t.dataset.tab;go('ana');return}
+if(t.id==='fill'){DOCS.forEach(d=>st.docs[d[0]]=1);go('belge');return}
+if(t.id==='sos'){toast('SOS: konumun operasyon ekibine ve acil kişine gönderildi (prototip).');return}
+if(t.id==='nav'){toast('Google Maps / Yandex / Waze açılır (prototip).');return}
+if(t.id==='vardim'){st.phase='var';go('aktif');return}
+if(t.id==='snap'){st.photo=true;go('aktif');return}
+if(t.id==='aldim'){const c=st.stops.shift();st.phase='git';st.photo=false;go('aktif');toast('Paket alındı. Müşteri ve alıcıya bildirim gitti.');if(c.j.ex&&!st.side){st.side=true;setTimeout(sideReq,1500)}if(c.j.id==='A'&&!st.addr){st.addr=true;setTimeout(addrReq,2000)}return}
+if(t.id==='call'){toast('Maskeli arama: alıcı santral numarasını görür, ikinizin numarası gizli.');return}
+if(t.id==='teslim'){const c=st.stops[0];const v=[...S.querySelectorAll('[data-pin]')].map(i=>i.value).join('');if(v!==c.j.pin){toast('PIN hatalı. Alıcıdan 4 haneli kodu iste.');return}
+st.stops.shift();st.phase='git';const tip=c.j.id==='A'?20:0;st.done.push({j:c.j,p:c.j.final+(c.j.extra||0),tip});go('bitti');
+if(c.j.ex&&st.stops.length)setTimeout(()=>{},0);return}
+if(t.id==='cont'){if(st.stops.length){go('aktif');if(st.done.at(-1).j.ex)setTimeout(()=>toast('Express teslim edildi. Kalan paketler için rota yeniden hesaplandı.'),300)}else{st.tab='is';go('ana')}return}});
+S.addEventListener('change',e=>{const t=e.target;
+if(t.id==='name'||t.id==='phone'){st[t.id]=t.value}
+if(t.dataset.doc&&t.files&&t.files.length){st.docs[t.dataset.doc]=1;go('belge')}
+if(t.dataset.q){st.ans[+t.dataset.q]=+t.value;go('egitim')}
+if(t.id==='on'){st.online=t.checked;go('ana')}
+if(t.id==='home'){st.home=t.value;go('ana')}});
+S.addEventListener('input',e=>{const t=e.target;if(t.dataset.pin!=null&&t.value){const n=S.querySelector('[data-pin="'+(+t.dataset.pin+1)+'"]');if(n)n.focus()}});
+function sheet(html,onOk,onNo){const d=document.createElement('div');d.className='sheet';d.innerHTML='<div class="in">'+html+'<div class="row" style="margin-top:12px"><button class="go red" data-a="no">Reddet</button><button class="go" data-a="ok">Kabul et</button></div></div>';S.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;d.remove();(b.dataset.a==='ok'?onOk:onNo)()})}
+function addrReq(){if(st.scr!=='aktif')return;const j=st.stops[0].j;sheet('<b style="font-size:16px">Müşteri teslim adresini değiştirmek istiyor</b><div class="sum" style="margin-top:10px"><div><span>Yeni adres</span><span>Moda Sahil, Kadıköy</span></div><div><span>Ek mesafe</span><span>+1,4 km</span></div><div><span>Ek kazancın</span><span>+'+tl(net(30))+'</span></div></div><p class="tip">Müşteri farkı uygulamada ödedi. Reddetmek cezasız.</p>',()=>{j.to='Moda Sahil, Kadıköy';j.extra=30;st.phase='git';go('aktif');toast('Yeni adres onaylandı, rota güncellendi.')},()=>toast('Reddettin. Teslim eski adrese yapılacak.'))}
+function sideReq(){if(st.scr!=='aktif')return;sheet('<span class="tagx">YOL ÜSTÜ ALIM</span><p style="margin-top:8px"><b>'+SIDE.from+'</b> · '+SIDE.pkg+'</p><div class="sum" style="margin-top:8px"><div><span>Rotana uzaklık</span><span>350 m</span></div><div><span>Ek süre</span><span>+4 dk</span></div><div><span>Ek kazancın</span><span>+'+tl(net(SIDE.price))+'</span></div></div><p class="tip">Sadece alım. Bu paketi Express teslim edildikten sonra teslim edersin.</p>',()=>{const c={...SIDE,final:SIDE.price,ex:false};st.stops.splice(0,0,{k:'alis',j:c});st.stops.push({k:'teslim',j:c});go('aktif');toast('Yol üstü alım eklendi. Express hâlâ ilk teslim.')},()=>toast('Alımı reddettin. Puanın değişmedi.'))}
+reset();go('basvuru');
+document.getElementById('ctaTry').addEventListener('click',()=>{reset();go('basvuru')});
+}
+</script>
+</body>
+</html>
