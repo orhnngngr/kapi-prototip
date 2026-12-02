@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KAPI">
+<link rel="manifest" href="kurye.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="Kazancını işi almadan gör. Kurye uygulaması prototipi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KAPI · Kurye ol">
+<meta property="og:description" content="Kazancını işi almadan gör. Kurye uygulaması prototipi.">
+<meta property="og:image" content="https://orhnngngr.github.io/kapi-prototip/og.png">
+<meta property="og:url" content="https://orhnngngr.github.io/kapi-prototip/kurye.html">
+<meta name="twitter:card" content="summary_large_image">
 <title>KAPI Kurye Ol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -197,6 +210,21 @@ summary{cursor:pointer;font-weight:600;font-size:17px}
 details p{color:var(--muted);margin-top:8px;max-width:70ch}
 .req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 @media(max-width:900px){.req{grid-template-columns:minmax(0,1fr)}}
+
+/* mobil: uygulama tam ekran, gerçek uygulama gibi */
+@media(max-width:600px){
+nav .wrap{min-height:56px;padding-block:8px}
+.hero.band{padding-top:0}
+.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "t" "r";row-gap:24px}
+.hero .pw{margin-inline:calc(-1*max(5vw,16px));justify-self:stretch;width:auto}
+.phone{width:100%;height:calc(100svh - 56px);min-height:560px;border-radius:0;padding:0;background:none;box-shadow:none}
+.scr{border-radius:0}
+.sb{display:none}
+.ph{padding-top:12px}
+.foot{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.tabs{padding-bottom:env(safe-area-inset-bottom)}
+.note{text-align:left}
+}
 </style>
 </head>
 <body>
