@@ -1,8 +1,10 @@
-.git
-.github
+.git/
+.git/**
+.github/
+.wrangler/
+node_modules/
 wrangler.jsonc
 .assetsignore
 README.md
 YAPILACAKLAR.md
 LICENSE
-node_modules
