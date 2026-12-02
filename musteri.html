@@ -176,6 +176,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .opt .t,.offer .t,.tg .t{min-width:0}
 .opt .t small{display:block;overflow-wrap:anywhere}
 .chip{max-width:100%;text-align:left}
+.opt .pr{min-width:76px;text-align:right}
+.opt .t b{line-height:1.25}
 /* mobil: uygulama tam ekran, gerçek uygulama gibi */
 @media(max-width:600px){
 nav .wrap{min-height:56px;padding-block:8px}
@@ -295,7 +297,7 @@ const V=[
 {k:'oto',n:'Otomobil',w:150,base:150,km:18,ic:'<path d="M3 16v-4l3-5h12l3 5v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'},
 {k:'minivan',n:'Minivan',w:300,base:320,km:25,ic:'<path d="M2 16V7h13l5 4v5zM15 7v4h5"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'},
 {k:'panel',n:'Panelvan',w:800,base:700,km:35,ic:'<path d="M1 16V5h14v11zM15 9h4l3 4v3h-7"/><circle cx="5" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>'},
-{k:'kamyon',n:'Kamyon (3,5 t üstü)',w:5000,base:1900,km:55,heavy:1,ic:'<path d="M1 15V4h13v11zM14 8h5l4 4v3h-9"/><circle cx="5" cy="17" r="2"/><circle cx="10" cy="17" r="2"/><circle cx="19" cy="17" r="2"/>'}];
+{k:'kamyon',n:'Kamyon',sub:'3,5 t üstü',w:5000,base:1900,km:55,heavy:1,ic:'<path d="M1 15V4h13v11zM14 8h5l4 4v3h-9"/><circle cx="5" cy="17" r="2"/><circle cx="10" cy="17" r="2"/><circle cx="19" cy="17" r="2"/>'}];
 const T=[
 {n:'Evrak',lo:0,hi:2,x:0,d:'',mv:0},
 {n:'Çiçek',lo:0,hi:15,x:15,d:'dik taşıma',mv:0},
@@ -375,7 +377,7 @@ ${st.mode==='teklif'?(()=>{const mn=Math.ceil(cheap()*0.8/5)*5;if(st.offer==null
 </div><div class="foot"><button class="go" data-go="arac">Devam · ${st.mode==='teklif'?'teklifin '+tl(st.offer):tl(cheap())+'\'den'}</button></div>`,
 arac:()=>{if(!ok(V.find(v=>v.k===st.veh))){const f=V.find(ok);if(f)st.veh=f.k}return sb+hd('Araç seç','paket')+bar(2)+`<div class="body">
 ${condBox()}
-${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg></span><span class="t"><b>'+v.n+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
+${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg></span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
 <div class="tg"><span class="t"><b>Express</b><small>Önce senin paketin teslim edilir · +%40</small></span><input class="sw" type="checkbox" id="ex" ${st.ex?'checked':''} aria-label="Express"></div>
 ${st.ex?'<div class="tg"><span class="t"><b>Sapmasız</b><small>Kurye yolda hiç alım yapmaz · +60 TL</small></span><input class="sw" type="checkbox" id="nod" '+(st.nod?'checked':'')+' aria-label="Sapmasız Express"></div>':''}
 </div><div class="foot"><button class="go${st.ex?' ex':''}" data-go="fiyat">Devam · ${tl(price())}</button></div>`},
