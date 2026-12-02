@@ -43,7 +43,7 @@ jobs:
         if: steps.keys.outputs.ok == 'true'
         run: |
           mkdir -p dist/yonetim
-          cp index.html musteri.html kurye.html yonetim.html manifest.webmanifest kurye.webmanifest icon-192.png icon-512.png og.png dist/
+          cp index.html musteri.html kurye.html manifest.webmanifest kurye.webmanifest icon-192.png icon-512.png og.png dist/
           cp yonetim/index.html dist/yonetim/
           test -s dist/index.html && test -s dist/musteri.html && test -s dist/kurye.html && test -s dist/yonetim/index.html
       - name: Pages projesini oluştur (varsa geç)
