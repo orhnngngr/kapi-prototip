@@ -191,6 +191,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .stop.cur{font-weight:600}
 .stop.held{opacity:.55}
 .tagx{display:inline-block;background:#ffc61a;color:#0c1426;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:4px}
+.fat{height:8px;border-radius:4px;background:#e1e6ef;overflow:hidden;margin:6px 0 2px}.fat i{display:block;height:100%;background:#1f48a8}.fat i.w{background:#c98a00}.fat i.r{background:#b3261e}
+.bbx li{margin:0 0 8px;font-size:13px}.bbx li b{display:inline-block;min-width:44px}
 .msg{background:#eef2fa;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px}
 .pin{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .pin input{width:48px;height:54px;text-align:center;font:700 22px Inter,sans-serif;border:1.5px solid #d6dce8;border-radius:12px}
@@ -204,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .q label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;cursor:pointer}
 .ern{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid #eef1f6}
 .ern span:last-child{white-space:nowrap}
-.sos{position:absolute;right:14px;top:52px;background:#b3261e;color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 12px;font:700 12px Inter,sans-serif;cursor:pointer}
+.sos{position:absolute;right:14px;top:47px;background:#b3261e;color:#fff;border:0;border-radius:10px;min-height:36px;padding:0 12px;font:700 12px Inter,sans-serif;cursor:pointer}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px}
 details p{color:var(--muted);margin-top:8px;max-width:70ch}
@@ -231,7 +233,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 .phone{width:100%;height:calc(100svh - 56px);min-height:560px;border-radius:0;padding:0;background:none;box-shadow:none}
 .scr{border-radius:0}
 .sb{display:none}
-.sos{top:14px;right:16px}
+.sos{top:14px;right:16px;min-height:40px}
 .ph{padding-top:12px}
 .foot{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 .tabs{padding-bottom:env(safe-area-inset-bottom)}
@@ -248,7 +250,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 00:10</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 00:25</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -266,7 +268,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <div class="req">
 <div class="box"><h3>Herkes için</h3><ul><li>18 yaş üstü, T.C. kimlik veya çalışma izni</li><li>Adli sicil kaydı</li><li>Akıllı telefon (Android veya iPhone)</li><li>Adına kayıtlı IBAN</li></ul></div>
 <div class="box"><h3>Motorlu araçla</h3><ul><li>Geçerli ehliyet ve araç ruhsatı</li><li>P1 yetki belgesi (kendi adına ya da bağlı olduğun firmanın)</li><li>Kurye faaliyet belgesi ve SRC</li><li>Üzerinde "KURYE" yazan reflektif yelek</li></ul></div>
-<div class="box"><h3>Yaya ve bisiklet</h3><ul><li>Kimlik, adli sicil ve IBAN yeterli</li><li>2 km'ye kadar yaya, 5 kg'a kadar bisiklet işleri</li><li>Çanta ve yelek ilk ay hediye</li></ul></div>
+<div class="box"><h3>Yaya ve bisiklet</h3><ul><li>Kimlik, adli sicil ve IBAN yeterli</li><li id="kYaya">2 km'ye kadar yaya, 5 kg'a kadar bisiklet işleri</li><li>Boğaz geçişi olan işler yaya ve bisiklete düşmez</li><li>Çanta ve yelek ilk ay hediye</li></ul></div>
 </div>
 <p class="muted" style="margin-top:16px;font-size:14px">Belge şartları mevzuata göre güncellenir; başvuru ekranı her zaman güncel listeyi gösterir.</p>
 </div></section>
@@ -283,7 +285,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <h2>Sık sorulanlar</h2>
 <div style="margin-top:16px">
 <details><summary>Ödemem ne zaman yatar?</summary><p>Tamamlanan işlerin kazancı ertesi iş günü IBAN'ına yatar. Kapıda nakit tahsil ettiysen o tutar kazancından mahsup edilir.</p></details>
-<details><summary>Vardiya ya da minimum saat var mı?</summary><p>Yok. Çevrimiçi anahtarını açtığında iş gelir, kapattığında gelmez. İstediğin saatte, istediğin kadar çalışırsın.</p></details>
+<details><summary>Vardiya ya da minimum saat var mı?</summary><p>Yok. Çevrimiçi anahtarını açtığında iş gelir, kapattığında gelmez. İstediğin saatte çalışırsın. Tek sınır güvenliğin için: <span id="kYor">4 saat kesintisiz çalışınca 15 dk mola istenir, günde 10 saati doldurunca yeni iş gelmez</span>. Bekleme de çalışmadan sayılır.</p></details>
 <details><summary>Teklifli işte nasıl pazarlık ederim?</summary><p>Müşterinin teklifini görürsün. Kabul edebilir ya da bir kez karşı teklif verebilirsin. Müşteri seçerse fiyat kilitlenir; sonradan ancak uygulamadan onaylanan bir değişiklikle artar.</p></details>
 <details><summary>Kaza yaparsam ne olur?</summary><p>İş sırasında olan kazalar için ferdi kaza sigortan ilk günden aktif, primini KAPI öder. SOS düğmesi konumunu operasyona ve acil kişine gönderir; aktif işin başka kuryeye devredilir, kazancın kesilmez.</p></details>
 <details><summary>Alıcı evde yoksa ne yaparım?</summary><p>Teslimattan önce alıcıya "evde misin?" sorusu otomatik gider, cevabı ekranında görürsün. Kimse yoksa paketi en yakın emanet noktasına (bakkal, eczane, kırtasiye) bırakırsın; kazancın tam ödenir, emanet ücretini KAPI öder.</p></details>
@@ -293,6 +295,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 
 <footer class="band"><div class="wrap"><span class="plate" style="background:var(--co2);box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;font-size:20px">KAPI</span><span>Kurye destek: kurye@kapi.app (örnek)</span><a href="musteri.html" style="color:#fff">Müşteri sayfası</a></div></footer>
 
+<script src="kurallar.js"></script>
 <script>
 {
 const S=document.getElementById('scr');
@@ -306,9 +309,12 @@ const SIDE={ans:'Cevap yok · evde olmayabilir',route:'Express rotası üzerinde
 let st,timers=[];
 const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const net=p=>Math.round(p*0.85);
+const Y=()=>KURAL.yorgunluk;const hm=x=>Math.floor(x)+' sa '+Math.round(x%1*60)+' dk';
+const tired=()=>st.work>=Y().gunlukSaat?'gun':st.mola?'mola':st.cont>=Y().molaSaat?'ara':'';
+const fatCard=()=>{const t=tired(),g=Y().gunlukSaat,pc=Math.min(100,st.work/g*100);return '<div class="card"'+(t==='gun'?' style="border-color:#b3261e"':t?' style="border-color:#c98a00"':'')+'><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(t==='gun'?'Bugünlük bu kadar':t==='mola'?'Moladasın':t==='ara'?Y().molaDk+' dk mola zamanı':'Çalışma süren')+'</b><span class="tip">'+hm(st.work)+' / '+g+' sa</span></div><div class="fat"><i class="'+(pc>=100?'r':pc>=85?'w':'')+'" style="width:'+pc+'%"></i></div><div class="tip">'+(t==='gun'?'Günlük sınırı doldurdun. Yeni iş gelmez; elindeki iş varsa bitir, sonra '+Y().dinlenmeSaat+' saat dinlen. Bu kural seni ve yoldakileri korur.':t==='mola'?'Mola sürerken iş gelmez. Kazancın etkilenmez, puanın düşmez.':t==='ara'?hm(st.cont)+' kesintisiz çalıştın. '+Y().molaDk+' dk mola ver, sonra işler kaldığı yerden gelir.':'Kesintisiz '+hm(st.cont)+' · '+Y().molaSaat+' saatte '+Y().molaDk+' dk mola istenir.')+'</div>'+(t==='ara'?'<button class="go" id="molaBas" style="margin-top:8px">Molaya başla</button>':t==='mola'?'<button class="go" id="molaBit" style="margin-top:8px">Molayı bitir (prototip: süre atlanır)</button>':'')+(t==='gun'?'<button class="chip" id="yeniGun" style="margin-top:8px;width:100%">Yeni güne geç (prototip)</button>':'<button class="chip" id="saatIleri" style="margin-top:8px;width:100%">Saati 1 saat ileri al (prototip)</button>')+'</div>'};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const clear=()=>{timers.forEach(clearTimeout);timers=[]};
-const reset=()=>{const CR0=[{yer:'Arabalı vapur · Harem → Sirkeci',t:0,saat:'Dün 19:42',src:'GPS: deniz geçişi doğrulandı',dur:'Fiş bekleniyor',fis:1,ok:false}];JOBS[0].to='Moda, Kadıköy';JOBS.forEach(j=>{delete j.comp;delete j.extra});st={bolge:'Üsküdar',cr:CR0,scr:'basvuru',name:'Mert Kaya',phone:'0555 555 12 34',veh:'Motor',docs:{},ans:{},online:false,home:'',ji:0,offerTo:null,done:[],stops:[],phase:'git',tab:'is',addr:false,side:false,toastQ:''}};
+const reset=()=>{const CR0=[{yer:'Arabalı vapur · Harem → Sirkeci',t:0,saat:'Dün 19:42',src:'GPS: deniz geçişi doğrulandı',dur:'Fiş bekleniyor',fis:1,ok:false}];JOBS[0].to='Moda, Kadıköy';JOBS.forEach(j=>{delete j.comp;delete j.extra});st={bolge:'Üsküdar',cr:CR0,scr:'basvuru',name:'Mert Kaya',phone:'0555 555 12 34',veh:'Motor',docs:{},ans:{},online:false,home:'',work:8.7,cont:3.6,mola:false,ji:0,offerTo:null,done:[],stops:[],phase:'git',tab:'is',addr:false,side:false,toastQ:''}};
 const sb='<div class="sb"><span>11:42</span><span>5G ▮▮▮</span></div>';
 const back='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0c1426" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>';
 const hd=(t,b)=>'<div class="ph">'+(b?'<button class="back" data-go="'+b+'" aria-label="Geri">'+back+'</button>':'<span class="plate" style="font-size:16px;padding:4px 10px">KAPI</span>')+'<b>'+t+'</b></div>';
@@ -338,9 +344,10 @@ ${QS.map((q,i)=>'<div class="q"><b>'+q[0]+'</b>'+q[1].map((o,j)=>'<label><input 
 </div><div class="foot"><button class="go" data-go="onay" ${all?'':'disabled'}>Gönder</button></div>`},
 onay:()=>{later(()=>{st.scr='ana';go('ana')},2600);return sb+hd('Başvurun alındı')+bar(3)+`<div class="body" style="text-align:center"><div class="spin"></div><p><b>Belgelerin kontrol ediliyor</b></p><p class="tip">Gerçekte bu adım 24 saat içinde biter. Prototipte birkaç saniye.</p></div>`},
 ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<button class="sos" id="sos">SOS</button>'+hd('Merhaba '+st.name.split(' ')[0])+`<div class="body">
-<div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
+<div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(tired()==='gun'?'Günlük sınır doldu, yeni iş gelmiyor':tired()==='mola'?'Moladasın: yeni iş gelmiyor':tired()?'Mola zamanı: yeni iş gelmiyor':j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
 <div class="msg"><b>Yol durumu:</b> Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza. Yağmur farkı işlerde kesintisiz senin. Valilik yasağı yok; ilan edilirse yeni işler otomatik durur, aktif işin için destek seni arar.</div>
 <div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
+${fatCard()}
 <div class="msg"><b>Ferdi kaza sigortan aktif.</b> İş sırasında olan kazaları karşılar, primini KAPI öder.</div>
 <div class="lbl">Bölgem (mahallenin kuryesi)</div><div class="fld"><select id="bolge">${['Üsküdar','Kadıköy','Ataşehir','Ümraniye'].map(x=>'<option'+(x===st.bolge?' selected':'')+'>'+x+'</option>').join('')}</select></div><p class="tip">${st.bolge} esnafının işleri önce sana gelir · 12 düzenli esnaf, bu hafta 41 iş.</p>
 <div class="lbl">Eve dönüş modu</div><div class="fld"><select id="home"><option value="">Kapalı</option>${['Üsküdar','Kadıköy','Ataşehir','Beşiktaş'].map(x=>'<option'+(x===st.home?' selected':'')+'>'+x+'</option>').join('')}</select></div>
@@ -361,7 +368,7 @@ ${c.j.ex&&isT?'<p class="tip" style="margin:0 0 6px"><b>Navigasyon kilitli:</b> 
 ${act}<div class="toast"></div></div>`},
 bitti:()=>{const d=st.done.at(-1);return sb+hd('Teslim edildi')+`<div class="body" style="text-align:center"><p class="tip" style="margin-top:20px">Bu işten net kazancın</p><div class="net">${tl(nd(d))}</div>
 <div class="sum" style="text-align:left;margin-top:10px"><div><span>Anlaşılan fiyat</span><span>${tl(d.p)}</span></div><div><span>Komisyon %15 (hava ve geçiş hariç)</span><span>−${tl(d.p-nj(d.p,d.j))}</span></div>${d.j.rain?'<div><span>Yağmur farkı (kesintisiz)</span><span>'+tl(d.j.rain)+'</span></div>':''}${d.j.comp?'<div><span>Güzergah telafisi (platform)</span><span>+'+tl(d.j.comp)+'</span></div>':''}${d.tip?'<div><span>Bahşiş (kesintisiz)</span><span>+'+tl(d.tip)+'</span></div>':''}<div class="tot"><span>Net kazanç</span><span>${tl(nd(d))}</span></div></div>${d.j.toll?'<div class="msg" style="text-align:left"><b>'+tl(d.j.toll)+' geçiş iadesi ayrıca yatar.</b> Avrasya Tüneli geçişin GPS ile kaydedildi; tünele ödediğin para sana geri döner, kazancına sayılmaz.</div>':''}
-<p class="tip">Ödeme yarın IBAN ··12'ye yatar.</p></div><div class="foot"><button class="go" id="cont">${st.stops.length?'Sıradaki durağa geç':'İşlere dön'}</button></div>`}
+<p class="tip">Ödeme yarın IBAN ··12'ye yatar.</p><button class="chip" id="bbx" style="width:100%;margin-top:6px">Kara kutu kaydedildi · gör</button></div><div class="foot"><button class="go" id="cont">${st.stops.length?'Sıradaki durağa geç':'İşlere dön'}</button></div>`}
 };
 function kaz(){return sb+hd('Kazanç')+`<div class="body"><div class="card" style="text-align:center"><small class="tip">Bugün net</small><div class="net">${tl(earn())}</div><p class="tip">Yarın IBAN ··12'ye yatacak</p></div>
 ${st.done.length?st.done.map(d=>'<div class="ern"><span>'+d.j.from.split(',')[0]+' → '+d.j.to.split(',')[0]+(d.j.ex?' <span class="tagx">EXPRESS</span>':'')+'</span><span>'+tl(nd(d))+'</span></div>').join('')+'<div class="ern"><span>Toplam komisyon</span><span>'+tl(st.done.reduce((a,d)=>a+d.p-nj(d.p,d.j),0))+'</span></div><div class="ern"><span>Yağmur farkı ve telafi (kazanca dahil)</span><span>'+tl(st.done.reduce((a,d)=>a+(d.j.rain||0)+(d.j.comp||0),0))+'</span></div><div class="ern"><span>Bahşiş</span><span>'+tl(st.done.reduce((a,d)=>a+d.tip,0))+'</span></div>':'<p class="tip" style="text-align:center">Henüz tamamlanan iş yok. Çevrimiçi ol, ilk iş birkaç saniyede gelir.</p>'}
@@ -369,7 +376,9 @@ ${st.done.length?st.done.map(d=>'<div class="ern"><span>'+d.j.from.split(',')[0]
 ${st.cr.map((c,i)=>'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+c.yer+'</b><span>'+(c.t?tl(c.t):'—')+'</span></div><div class="tip">'+c.saat+' · '+c.src+'</div><div class="tip" style="color:'+(c.ok?'#14915a':'#8a6a00')+';font-weight:600">'+c.dur+'</div>'+(c.fis&&!c.up?'<label class="up" style="display:inline-flex;align-items:center;margin-top:6px">Fiş fotoğrafı yükle<input type="file" accept="image/*" data-fis="'+i+'" hidden></label> <button class="chip" data-fisdemo="'+i+'" style="margin-top:6px">Örnek fiş</button>':'')+'</div>').join('')}
 <p class="tip">Köprü ve tünel geçişlerin GPS izinden otomatik kaydedilir, bir şey yapman gerekmez. Arabalı vapurda fişin fotoğrafını yükle. GPS'in görmediği geçiş iade edilmez; zorunlu sapmalarda (kaza, kapanma) gerçek ücret ödenir.</p>
 <p class="tip" style="margin-top:10px">Bir cezaya itiraz etmek için işe dokun. 24 saatte insan karar verir.</p></div>`+tabs()}
-function offer(){const j=JOBS[st.ji];if(!j)return;const host=S;const d=document.createElement('div');d.className='job'+(j.ex?' ex':'');let left=15;
+const VKY={Yaya:'yaya',Bisiklet:'bisiklet',Motor:'motor',Otomobil:'oto',Minivan:'minivan',Panelvan:'panel'};
+const jobBlk=j=>KURAL.engel(VKY[st.veh]||'motor',{bogaz:!!j.toll,km:parseFloat(String(j.km).replace(',','.'))||0});
+function offer(){while(JOBS[st.ji]&&jobBlk(JOBS[st.ji]))st.ji++;const j=JOBS[st.ji];if(!j||tired()||st.scr!=='ana')return;const host=S;const d=document.createElement('div');d.className='job'+(j.ex?' ex':'');let left=15;
 const p=j.ex?j.price:j.offer;const body=()=>`<div style="display:flex;justify-content:space-between;align-items:center"><b>${j.ex?'Express iş':'Teklifli iş'}</b><span class="tip">${left} sn</span></div><div class="cd"><i style="width:${left/15*100}%"></i></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><small class="tip">Net kazancın</small><div class="net">${tl(kz(st.offerTo||p,j))}</div>${j.toll?'<small class="tip">+ '+tl(j.toll)+' geçiş iadesi (tünele ödenecek)</small>':''}</div><div style="text-align:right"><small class="tip">Müşteri ${j.ex?'öder':'teklifi'}</small><div><b>${tl(st.offerTo||p)}</b></div>${j.ex?'':'<small class="tip">Önerilen '+tl(j.sug)+'</small>'}</div></div>
 <div class="sum" style="margin:10px 0"><div><span>Alış</span><span>${j.from} · 1,2 km</span></div><div><span>Teslim</span><span>${j.to}</span></div><div><span>Rota</span><span>${j.km} km · ${j.pkg}</span></div></div>
@@ -384,13 +393,18 @@ if(t.dataset.why){st.why=t.dataset.why;d.innerHTML=body();return}
 if(t.id==='rej'){clear();d.remove();st.ji++;st.offerTo=null;toast('İş reddedildi. Puanın değişmedi.');if(st.online)later(offer,3000);return}
 if(t.id==='acc'){clear();if(st.offerTo){d.innerHTML='<div class="spin"></div><p style="text-align:center"><b>Karşı teklifin müşteriye gitti</b></p><p class="tip" style="text-align:center">Müşteri diğer kuryelerin teklifleriyle birlikte görüyor…</p>';setTimeout(()=>{j.final=st.offerTo;start(j)},2400)}else{j.final=p;start(j)}}})}
 function start(j){st.stops=[{k:'alis',j},{k:'teslim',j}];st.phase='git';st.photo=false;st.offerTo=null;st.why=null;st.ji++;go('aktif');setTimeout(()=>toast(j.ex?'Express kabul edildi. Navigasyon teslim adresine kilitlenecek.':'Anlaşma tamam: '+tl(j.final)+'. Müşteri canlı takipte.'),300)}
-function go(s){clear();st.scr=s;S.innerHTML=R[s]();if(s==='ana'&&st.online&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
+function go(s){clear();st.scr=s;S.innerHTML=R[s]();if(s==='ana'&&st.online&&!tired()&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
 S.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.job'))return;
 if(t.dataset.go){go(t.dataset.go);return}
 if(t.dataset.veh){st.veh=t.dataset.veh;go('basvuru');return}
 if(t.dataset.fisdemo){const c=st.cr[+t.dataset.fisdemo];c.up=1;c.dur='Fiş alındı · 24 saatte onay';go('ana');return}
 if(t.dataset.tab){st.tab=t.dataset.tab;go('ana');return}
 if(t.id==='fill'){DOCS.forEach(d=>st.docs[d[0]]=1);go('belge');return}
+if(t.id==='molaBas'){st.mola=true;go('ana');toast(Y().molaDk+' dk mola başladı. İş teklifleri durdu.');return}
+if(t.id==='molaBit'){st.mola=false;st.cont=0;go('ana');toast('Mola bitti, işler yeniden geliyor.');return}
+if(t.id==='saatIleri'){st.work=Math.round((st.work+1)*10)/10;st.cont=Math.round((st.cont+1)*10)/10;go('ana');return}
+if(t.id==='yeniGun'){st.work=0;st.cont=0;st.mola=false;go('ana');toast('Yeni gün: sayaç sıfırlandı.');return}
+if(t.id==='bbx'){const d=st.done.at(-1);bbSheet(d);return}
 if(t.id==='sos'){toast('SOS: konumun operasyon ekibine ve acil kişine gönderildi (prototip).');return}
 if(t.id==='nav'){toast('Google Maps / Yandex / Waze açılır (prototip).');return}
 if(t.id==='vardim'){st.phase='var';go('aktif');return}
@@ -410,10 +424,12 @@ if(t.id==='on'){st.online=t.checked;go('ana')}
 if(t.id==='home'){st.home=t.value;go('ana')}
 if(t.id==='bolge'){st.bolge=t.value;go('ana')}});
 S.addEventListener('input',e=>{const t=e.target;if(t.dataset.pin!=null&&t.value){const n=S.querySelector('[data-pin="'+(+t.dataset.pin+1)+'"]');if(n)n.focus()}});
-function finish(c){st.stops.shift();st.phase='git';const tip=c.j.id==='A'?20:0;if(c.j.toll){st.cr.unshift({yer:'Avrasya Tüneli',t:c.j.toll,saat:'Bugün 11:58',src:'GPS: tünel girişi ve çıkışı',dur:'Otomatik onaylandı · yarın iade',ok:true});setTimeout(()=>toast('Avrasya Tüneli geçişin GPS ile kaydedildi: '+tl(c.j.toll)+' iade.'),400)}st.done.push({j:c.j,p:c.j.final+(c.j.extra||0),tip});go('bitti')}
+function finish(c){st.stops.shift();st.phase='git';const tip=c.j.id==='A'?20:0;if(c.j.toll){st.cr.unshift({yer:'Avrasya Tüneli',t:c.j.toll,saat:'Bugün 11:58',src:'GPS: tünel girişi ve çıkışı',dur:'Otomatik onaylandı · yarın iade',ok:true});setTimeout(()=>toast('Avrasya Tüneli geçişin GPS ile kaydedildi: '+tl(c.j.toll)+' iade.'),400)}st.done.push({j:c.j,p:c.j.final+(c.j.extra||0),tip});st.work=Math.round((st.work+.4)*10)/10;st.cont=Math.round((st.cont+.4)*10)/10;go('bitti')}
+function bbSheet(d){const j=d.j;const ev=[['11:31','Anlaşma kilitlendi',j.from.split(',')[0]+' → '+j.to.split(',')[0]+' · '+tl(j.final)],['11:36','Alışa vardın','konum adrese 18 m'],['11:38','Alış fotoğrafı','zaman damgalı, paket sağlam']].concat(j.extra?[['11:44','Adres değişikliği','müşteri uygulamadan istedi, sen onayladın · +'+tl(j.extra)]]:[]).concat(j.comp?[['11:49','Rota değişti','kaza · telafi +'+tl(j.comp)]]:[]).concat([['11:58',j.emanet?'Emanet noktası':'Teslim',j.emanet?'Yıldız Bakkal · karekod okutuldu · fotoğraf':'PIN doğru · konum adrese 40 m · fotoğraf']]);const x=document.createElement('div');x.className='sheet';x.innerHTML='<div class="in"><b style="font-size:16px">Kara kutu · KP-48'+j.id+'1</b><p class="tip">Her işte otomatik tutulur. Müşteri "yanlış yere gitti" ya da "paket hasarlı" derse bu kayıt seni korur. Kimse silemez, sen de müşteri de şirket de aynı kaydı görür.</p><ul class="bbx" style="list-style:none;padding:0;margin:8px 0">'+ev.map(e=>'<li><b>'+e[0]+'</b> '+e[1]+'<br><span class="tip">'+e[2]+'</span></li>').join('')+'</ul><button class="go" data-x>Tamam</button></div>';S.appendChild(x);x.addEventListener('click',e=>{if(e.target.closest('[data-x]')||e.target===x)x.remove()})}
 function sheet(html,onOk,onNo){const d=document.createElement('div');d.className='sheet';d.innerHTML='<div class="in">'+html+'<div class="row" style="margin-top:12px"><button class="go red" data-a="no">Reddet</button><button class="go" data-a="ok">Kabul et</button></div></div>';S.appendChild(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;d.remove();(b.dataset.a==='ok'?onOk:onNo)()})}
 function addrReq(){if(st.scr!=='aktif')return;const j=st.stops[0].j;sheet('<b style="font-size:16px">Müşteri teslim adresini değiştirmek istiyor</b><div class="sum" style="margin-top:10px"><div><span>Yeni adres</span><span>Moda Sahil, Kadıköy</span></div><div><span>Ek mesafe</span><span>+1,4 km</span></div><div><span>Ek kazancın</span><span>+'+tl(net(30))+'</span></div></div><p class="tip">Müşteri farkı uygulamada ödedi. Reddetmek cezasız.</p>',()=>{j.to='Moda Sahil, Kadıköy';j.extra=30;st.phase='git';go('aktif');toast('Yeni adres onaylandı, rota güncellendi.')},()=>toast('Reddettin. Teslim eski adrese yapılacak.'))}
 function sideReq(){if(st.scr!=='aktif')return;sheet('<span class="tagx">YOL ÜSTÜ ALIM</span><p style="margin-top:8px"><b>'+SIDE.from+'</b> · '+SIDE.pkg+'</p><div class="sum" style="margin-top:8px"><div><span>Rotana uzaklık</span><span>350 m</span></div><div><span>Ek süre</span><span>+4 dk</span></div><div><span>Ek kazancın</span><span>+'+tl(net(SIDE.price))+'</span></div></div><p class="tip">Sadece alım. Bu paketi Express teslim edildikten sonra teslim edersin.</p>',()=>{const c={...SIDE,final:SIDE.price,ex:false};st.stops.splice(0,0,{k:'alis',j:c});st.stops.push({k:'teslim',j:c});go('aktif');toast('Yol üstü alım eklendi. Express hâlâ ilk teslim.');setTimeout(()=>{const b=JOBS.find(x=>x.id==='B');b.comp=12;if(st.scr==='aktif'){go('aktif');toast('Yolda yeni kaza: rota +1,1 km. Telafiyi platform öder.')}},2600)},()=>toast('Alımı reddettin. Puanın değişmedi.'))}
+(()=>{const a=KURAL.arac,y=KURAL.yorgunluk;const e1=document.getElementById('kYaya');if(e1)e1.textContent=a.yaya.maxKm+" km'ye kadar yaya, "+a.bisiklet.maxKg+" kg'a ve "+a.bisiklet.maxKm+" km'ye kadar bisiklet işleri";const e2=document.getElementById('kYor');if(e2)e2.textContent=y.molaSaat+' saat kesintisiz çalışınca '+y.molaDk+' dk mola istenir, günde '+y.gunlukSaat+' saati doldurunca yeni iş gelmez'})();
 reset();go('basvuru');
 document.getElementById('ctaTry').addEventListener('click',()=>{reset();go('basvuru')});
 }

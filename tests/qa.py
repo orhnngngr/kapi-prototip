@@ -78,7 +78,13 @@ async def musteri(b, mobile):
     await scroll_all(pg, "müşteri", "takip", mobile)
     await click(s, '#chg'); await snap(pg, "müşteri", "adres değiştir", mobile); await click(s, '#xno')
     await click(s, '#fast'); await pg.wait_for_timeout(200); await scroll_all(pg, "müşteri", "teslim", mobile)
+    await click(s, '#kayit'); await scroll_all(pg, "müşteri", "kara kutu", mobile); await click(s, '[data-go=teslim]')
     await click(s, '#claim'); await scroll_all(pg, "müşteri", "hasar bildir", mobile)
+    await pg.close()
+    pg = await new(b, mobile, "musteri.html")
+    s = pg.locator('#scr')
+    await click(s, '[data-biz="1"]'); await scroll_all(pg, "müşteri", "işletme ana", mobile)
+    await click(s, '[data-again="0"]'); await scroll_all(pg, "müşteri", "dünkünün aynısı", mobile)
     await pg.close()
 
 async def kurye(b, mobile):
@@ -99,14 +105,18 @@ async def kurye(b, mobile):
     await click(s, '#vardim'); await scroll_all(pg, "kurye", "teslim noktası", mobile)
     await click(s, '#emanet'); await snap(pg, "kurye", "emanet", mobile); await click(s, '[data-a=ok]')
     await scroll_all(pg, "kurye", "teslim edildi", mobile)
+    await click(s, '#bbx'); await snap(pg, "kurye", "kara kutu", mobile); await click(s, '[data-x]')
     await click(s, '#cont'); await click(s, '[data-tab=kazanc]'); await scroll_all(pg, "kurye", "kazanç", mobile)
+    await click(s, '[data-tab=is]'); await scroll_all(pg, "kurye", "mola zamanı", mobile)
+    await click(s, '#molaBas'); await scroll_all(pg, "kurye", "molada", mobile)
+    await click(s, '#molaBit'); await click(s, '#saatIleri'); await scroll_all(pg, "kurye", "günlük sınır", mobile)
     await pg.close()
 
 async def panel(b, mobile):
     pg = await new(b, mobile, "panel/index.html")
     await snap(pg, "panel", "giriş", mobile)
     await pg.locator('[data-demo=yonetici]').click(); await pg.locator('#lform button[type=submit]').click(); await pg.wait_for_timeout(300)
-    for h in ['canli', 'siparis', 'mahalle', 'kurye', 'destek', 'itiraz', 'muhasebe', 'gecis', 'fiyat', 'rapor', 'ekip']:
+    for h in ['canli', 'siparis', 'mahalle', 'kurye', 'destek', 'itiraz', 'muhasebe', 'gecis', 'fiyat', 'kural', 'rapor', 'ekip']:
         await pg.evaluate(f"location.hash='#{h}'"); await pg.wait_for_timeout(200)
         await snap(pg, "panel", h, mobile)
     for t in ['hak', 'cari']:
@@ -114,6 +124,13 @@ async def panel(b, mobile):
         await pg.locator(f'[data-mt={t}]').click(); await snap(pg, "panel", "muhasebe " + t, mobile)
     await pg.evaluate("location.hash='#siparis'"); await pg.wait_for_timeout(150)
     await pg.locator('tr.click').first.click(); await snap(pg, "panel", "sipariş detayı", mobile)
+    await pg.locator('.drawer [data-bb]').click(); await snap(pg, "panel", "kara kutu sipariş", mobile); await pg.locator('.drawer [data-close]').click()
+    await pg.evaluate("location.hash='#destek'"); await pg.wait_for_timeout(150)
+    await pg.locator('[data-bb^=claim]').click(); await snap(pg, "panel", "kara kutu hasar", mobile); await pg.locator('.drawer [data-close]').click()
+    await pg.evaluate("location.hash='#itiraz'"); await pg.wait_for_timeout(150)
+    await pg.locator('[data-bb^=obj]').first.click(); await snap(pg, "panel", "kara kutu itiraz", mobile); await pg.locator('.drawer [data-close]').click()
+    await pg.evaluate("location.hash='#kural'"); await pg.wait_for_timeout(150)
+    await pg.locator('[data-kr=bisiklet][data-kf=maxKm]').fill('6'); await pg.locator('[data-kr=bisiklet][data-kf=maxKm]').dispatch_event('change'); await snap(pg, "panel", "kural değişti", mobile)
     await pg.close()
 
 async def giris(b, mobile):

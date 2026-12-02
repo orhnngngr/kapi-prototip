@@ -1,0 +1,38 @@
+/* KAPI kural motoru: müşteri, kurye ve panel aynı tablodan okur.
+   Panelde "Kurallar" sayfasından değiştirilir; değişiklik bu tarayıcıda kaydedilir.
+   Gerçek uygulamada bu tablo sunucuda durur ve sipariş açılırken orada da kontrol edilir. */
+(function(){
+const VARSAYILAN={
+  surum:1,
+  arac:{
+    yaya:    {ad:'Yaya kurye', maxKg:2,    maxKm:2,  bogaz:false, kar:false, valilik:true},
+    bisiklet:{ad:'Bisiklet',   maxKg:5,    maxKm:10, bogaz:false, kar:false, valilik:true},
+    motor:   {ad:'Motor',      maxKg:20,   maxKm:0,  bogaz:true,  kar:true,  karMaxKm:8, valilik:true},
+    oto:     {ad:'Otomobil',   maxKg:150,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
+    minivan: {ad:'Minivan',    maxKg:300,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
+    panel:   {ad:'Panelvan',   maxKg:800,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
+    kamyon:  {ad:'Kamyon (3,5 t+)', maxKg:5000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true}
+  },
+  agirYasak:[[6,10],[16,22]],
+  gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli',arac:'FSM Köprüsü'},
+  yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8}
+};
+const ANAHTAR='kapi-kural';
+function oku(){try{const s=JSON.parse(localStorage.getItem(ANAHTAR)||'null');if(s&&s.surum===VARSAYILAN.surum)return birlestir(VARSAYILAN,s)}catch(e){}return JSON.parse(JSON.stringify(VARSAYILAN))}
+function birlestir(a,b){const o=JSON.parse(JSON.stringify(a));for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&o[k])o[k]=birlestir(o[k],b[k]);else o[k]=b[k]}return o}
+const K=oku();
+K.kaydet=function(){try{const c=JSON.parse(JSON.stringify(K));delete c.kaydet;delete c.sifirla;delete c.engel;delete c.agirSaatMi;localStorage.setItem(ANAHTAR,JSON.stringify(c));return true}catch(e){return false}};
+K.sifirla=function(){try{localStorage.removeItem(ANAHTAR)}catch(e){}};
+K.agirSaatMi=function(h){return K.agirYasak.some(([a,b])=>h>=a&&h<b)};
+/* Tek kapı: bir araç bu işe çıkabilir mi? Boş metin = çıkabilir, dolu = neden çıkamaz. */
+K.engel=function(arac,is){const r=K.arac[arac];if(!r)return 'bilinmeyen araç';
+  if(is.kg!=null&&is.kg>r.maxKg)return 'max '+r.maxKg.toLocaleString('tr-TR')+' kg';
+  if(is.bogaz&&!r.bogaz)return 'Boğaz geçişi: köprü ve tünele '+(arac==='yaya'?'yaya':arac==='bisiklet'?'bisiklet':r.ad.toLowerCase())+' giremez';
+  if(r.maxKm&&is.km>r.maxKm)return 'en fazla '+r.maxKm+' km';
+  if(is.kar&&!r.kar)return 'karda kapalı';
+  if(is.kar&&r.karMaxKm&&is.km>r.karMaxKm)return 'karda '+r.ad.toLowerCase()+' en fazla '+r.karMaxKm+' km';
+  if(r.agir&&is.saat!=null&&K.agirSaatMi(is.saat))return 'ağır vasıta yasak saati ('+K.agirYasak.map(([a,b])=>String(a).padStart(2,'0')+'-'+b).join(', ')+') · planlı gönder';
+  if(is.valilik&&r.valilik)return r.agir?'Valilik ağır taşıt yasağı':'Valilik kurye yasağı';
+  return ''};
+window.KURAL=K;
+})();
