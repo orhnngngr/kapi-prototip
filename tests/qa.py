@@ -1,0 +1,153 @@
+"""KAPI prototipi tasarım kontrolü.
+
+Her ekranı telefon (360 px) ve bilgisayar (1280 px) genişliğinde gezer ve şunları raporlar:
+  - taşma: kapsayıcısının (uygulama ekranı ya da sayfa) dışına çıkan öğe
+  - kesilen yazı: içeriği kutusuna sığmayan ve gizlenen öğe
+  - çakışma: üst üste binen dokunulabilir öğeler (düğme, bağlantı, alan)
+  - küçük dokunma alanı: telefonda 36 px'ten kısa düğme
+  - sayfa hatası: JavaScript hatası
+Kullanım: python3 tests/qa.py [klasör]   (varsayılan: deponun kökü)
+"""
+import asyncio, json, sys, pathlib
+from playwright.async_api import async_playwright
+
+ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent)
+URL = lambda f: ROOT.joinpath(f).resolve().as_uri()
+
+CHECK = r"""(mobile)=>{
+const out=[];const sc=document.querySelector('#scr');
+const root=sc||document.body;const R=(sc||document.documentElement).getBoundingClientRect();
+const right=sc?R.right:document.documentElement.clientWidth;
+const vis=e=>{const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+const inScroll=e=>!!e.closest('.scroll,.chips,.tabs')||(e.closest('#nav')&&mobile);
+const name=e=>(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+' "'+(e.textContent||e.value||'').trim().replace(/\s+/g,' ').slice(0,40)+'"');
+const all=[...root.querySelectorAll('*')].filter(vis);
+for(const e of all){const r=e.getBoundingClientRect();
+ if(r.right>right+1&&!inScroll(e)&&!e.closest('svg'))out.push(['taşma',name(e),Math.round(r.right-right)+'px']);
+ const s=getComputedStyle(e);
+ if(['hidden','clip'].includes(s.overflowX)&&e.scrollWidth>e.clientWidth+2&&!e.matches('.body,.scr,.map,.photo,body,html,.phone')&&!e.closest('svg'))out.push(['kesilen yazı',name(e),e.scrollWidth-e.clientWidth+'px']);
+ if(s.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1)out.push(['kesilen yazı',name(e),'...']);
+}
+const modal=e=>e.closest('.job,.sheet,.drawer,dialog,.login');
+const clipOk=e=>{const r=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==document.body){const st=getComputedStyle(p);if(['auto','scroll','hidden'].includes(st.overflowY)){const q=p.getBoundingClientRect();if(r.top<q.top-1||r.bottom>q.bottom+1)return false}p=p.parentElement}return true};
+const topModal=[...document.querySelectorAll('.job,.sheet,.drawer,dialog[open]')].filter(vis).pop();
+const tap=all.filter(e=>e.matches('button,a,input:not([type=hidden]),select,textarea,label.chip,label.up')&&!e.closest('svg')&&clipOk(e)&&(!topModal||topModal.contains(e)));
+for(let i=0;i<tap.length;i++){const a=tap[i].getBoundingClientRect();
+ if(mobile&&tap[i].matches('button,select')&&a.height<36&&!tap[i].closest('.links2,.stars'))out.push(['küçük dokunma alanı',name(tap[i]),Math.round(a.height)+'px']);
+ for(let j=i+1;j<tap.length;j++){if(tap[i].contains(tap[j])||tap[j].contains(tap[i]))continue;const b=tap[j].getBoundingClientRect();
+  const w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+  if(w>4&&h>4){const top=document.elementFromPoint(Math.max(a.left,b.left)+w/2,Math.max(a.top,b.top)+h/2);
+   if(top&&(top===tap[i]||top===tap[j]||tap[i].contains(top)||tap[j].contains(top)))out.push(['çakışma',name(tap[i])+' × '+name(tap[j]),Math.round(w)+'×'+Math.round(h)]);}}}
+return out}"""
+
+results = []
+
+async def snap(pg, page, screen, mobile):
+    issues = await pg.evaluate(CHECK, mobile)
+    for k, what, extra in issues:
+        results.append({"sayfa": page, "ekran": screen, "genişlik": "telefon" if mobile else "bilgisayar", "sorun": k, "öğe": what, "ayrıntı": extra})
+
+async def scroll_all(pg, page, screen, mobile):
+    """Uygulama ekranını aşağı kaydırarak her bölümü kontrol et."""
+    h = await pg.evaluate("()=>{const b=document.querySelector('#scr .body');return b?b.scrollHeight:0}")
+    y = 0
+    while True:
+        await pg.evaluate(f"()=>{{const b=document.querySelector('#scr .body');if(b)b.scrollTop={y}}}")
+        await snap(pg, page, screen, mobile)
+        y += 400
+        if y >= h:
+            break
+
+async def click(s, sel):
+    await s.locator(sel).first.click()
+
+async def musteri(b, mobile):
+    pg = await new(b, mobile, "musteri.html")
+    s = pg.locator('#scr')
+    await scroll_all(pg, "müşteri", "ana", mobile)
+    await click(s, 'button.go'); await scroll_all(pg, "müşteri", "paket", mobile)
+    await click(s, '#own'); await scroll_all(pg, "müşteri", "paket teklif", mobile); await click(s, '#own')
+    await click(s, 'button.go'); await scroll_all(pg, "müşteri", "araç", mobile)
+    await click(s, 'button.go'); await scroll_all(pg, "müşteri", "fiyat", mobile)
+    await click(s, '[data-mode=teklif]'); await scroll_all(pg, "müşteri", "fiyat teklif", mobile)
+    await click(s, 'button.go'); await pg.wait_for_timeout(4300); await scroll_all(pg, "müşteri", "teklifler", mobile)
+    await click(s, '[data-pick="1"]'); await scroll_all(pg, "müşteri", "eşleşti", mobile)
+    await pg.wait_for_timeout(3400)
+    for i in range(2):
+        await click(s, '#fast'); await pg.wait_for_timeout(150)
+    await scroll_all(pg, "müşteri", "takip", mobile)
+    await click(s, '#chg'); await snap(pg, "müşteri", "adres değiştir", mobile); await click(s, '#xno')
+    await click(s, '#fast'); await pg.wait_for_timeout(200); await scroll_all(pg, "müşteri", "teslim", mobile)
+    await click(s, '#claim'); await scroll_all(pg, "müşteri", "hasar bildir", mobile)
+    await pg.close()
+
+async def kurye(b, mobile):
+    pg = await new(b, mobile, "kurye.html")
+    s = pg.locator('#scr')
+    await scroll_all(pg, "kurye", "başvuru", mobile)
+    await click(s, 'button.go'); await scroll_all(pg, "kurye", "belgeler", mobile)
+    await click(s, '#fill'); await click(s, 'button.go')
+    for i in range(3):
+        await s.locator(f'input[name=q{i}][value="1"]').check()
+    await scroll_all(pg, "kurye", "eğitim", mobile)
+    await click(s, 'button.go'); await pg.wait_for_timeout(2900); await scroll_all(pg, "kurye", "ana", mobile)
+    await click(s, '#on'); await pg.wait_for_timeout(2600); await snap(pg, "kurye", "iş teklifi", mobile)
+    await click(s, '#acc'); await pg.wait_for_timeout(300); await scroll_all(pg, "kurye", "alışa", mobile)
+    await click(s, '#vardim'); await scroll_all(pg, "kurye", "alış noktası", mobile)
+    await click(s, '#snap'); await click(s, '#aldim'); await pg.wait_for_timeout(2300)
+    await snap(pg, "kurye", "adres değişikliği", mobile); await click(s, '[data-a=ok]')
+    await click(s, '#vardim'); await scroll_all(pg, "kurye", "teslim noktası", mobile)
+    await click(s, '#emanet'); await snap(pg, "kurye", "emanet", mobile); await click(s, '[data-a=ok]')
+    await scroll_all(pg, "kurye", "teslim edildi", mobile)
+    await click(s, '#cont'); await click(s, '[data-tab=kazanc]'); await scroll_all(pg, "kurye", "kazanç", mobile)
+    await pg.close()
+
+async def panel(b, mobile):
+    pg = await new(b, mobile, "panel/index.html")
+    await snap(pg, "panel", "giriş", mobile)
+    await pg.locator('[data-demo=yonetici]').click(); await pg.locator('#lform button[type=submit]').click(); await pg.wait_for_timeout(300)
+    for h in ['canli', 'siparis', 'mahalle', 'kurye', 'destek', 'itiraz', 'muhasebe', 'gecis', 'fiyat', 'rapor', 'ekip']:
+        await pg.evaluate(f"location.hash='#{h}'"); await pg.wait_for_timeout(200)
+        await snap(pg, "panel", h, mobile)
+    for t in ['hak', 'cari']:
+        await pg.evaluate("location.hash='#muhasebe'"); await pg.wait_for_timeout(150)
+        await pg.locator(f'[data-mt={t}]').click(); await snap(pg, "panel", "muhasebe " + t, mobile)
+    await pg.evaluate("location.hash='#siparis'"); await pg.wait_for_timeout(150)
+    await pg.locator('tr.click').first.click(); await snap(pg, "panel", "sipariş detayı", mobile)
+    await pg.close()
+
+async def giris(b, mobile):
+    pg = await new(b, mobile, "index.html")
+    await snap(pg, "giriş", "rol seçimi", mobile)
+    await pg.close()
+
+async def new(b, mobile, f):
+    vp = {'width': 360, 'height': 760} if mobile else {'width': 1280, 'height': 860}
+    pg = await b.new_page(viewport=vp, is_mobile=mobile, has_touch=mobile)
+    pg.on('pageerror', lambda e: results.append({"sayfa": f, "ekran": "-", "genişlik": "telefon" if mobile else "bilgisayar", "sorun": "sayfa hatası", "öğe": str(e)[:120], "ayrıntı": ""}))
+    await pg.goto(URL(f)); await pg.wait_for_timeout(300)
+    return pg
+
+async def main():
+    async with async_playwright() as p:
+        import shutil
+        exe = shutil.which('google-chrome') or shutil.which('chromium')
+        b = await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
+        for mobile in (True, False):
+            for fn in (giris, musteri, kurye, panel):
+                try:
+                    await fn(b, mobile)
+                except Exception as e:
+                    results.append({"sayfa": fn.__name__, "ekran": "akış", "genişlik": "telefon" if mobile else "bilgisayar", "sorun": "akış kırıldı", "öğe": str(e).splitlines()[0][:160], "ayrıntı": ""})
+        await b.close()
+    seen = set(); uniq = []
+    for r in results:
+        k = (r["sayfa"], r["sorun"], r["öğe"], r["genişlik"])
+        if k not in seen:
+            seen.add(k); uniq.append(r)
+    for r in uniq:
+        print(f'[{r["genişlik"]}] {r["sayfa"]} / {r["ekran"]}: {r["sorun"]} — {r["öğe"]} {r["ayrıntı"]}')
+    print(f'\nToplam {len(uniq)} sorun.')
+    sys.exit(1 if uniq else 0)
+
+asyncio.run(main())
