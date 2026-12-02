@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="kapi-surum" content="2026-12-03-0130">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173a8a">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KAPI · Paketin yolda">
+<meta property="og:description" content="Kuryeni canlı izle, teslim PIN'ini gör. Uygulama indirmen gerekmez.">
+<meta property="og:image" content="https://orhnngngr.github.io/kapi-prototip/og.png">
+<link rel="icon" href="icon-192.png">
+<title>KAPI · Paketin yolda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Alıcı sayfası: WhatsApp linkiyle açılır, uygulama yok, tek elle kullanılır. */
+:root{color-scheme:light;--co:#1f48a8;--co2:#173a8a;--y:#ffc61a;--ink:#0c1426;--muted:#566079;--line:#dde3ee;--card:#fff;--bg:#f2f5fb;--grn:#14915a;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.top{background:var(--co2);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.plate{display:inline-flex;align-items:center;background:var(--co2);color:#fff;border-radius:9px;padding:3px 10px;box-shadow:inset 0 0 0 2px var(--co2),inset 0 0 0 4px #fff;font:800 20px "Barlow Semi Condensed",sans-serif;letter-spacing:.04em}
+.top small{opacity:.85;font-size:13px;margin-left:auto;text-align:right}
+main{max-width:460px;margin:0 auto;padding:14px 14px 40px}
+h1{font:700 28px/1.1 "Barlow Semi Condensed",sans-serif;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.map{height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:#e9eef6}
+.map svg{width:100%;height:100%;display:block}
+.eta{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.eta b{font:800 34px "Barlow Semi Condensed",sans-serif}
+.bar{height:6px;border-radius:3px;background:#e1e6ef;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--co);transition:width .6s}
+.kur{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:#eef2fa;display:grid;place-items:center;font:700 18px Inter,sans-serif;color:var(--co);flex:none}
+.kur .t{flex:1}.kur small{display:block;color:var(--muted);font-size:13px}
+.pin{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
+.pin span{width:52px;height:60px;border-radius:12px;background:var(--co);color:#fff;display:grid;place-items:center;font:800 32px "Barlow Semi Condensed",sans-serif}
+.tip{color:var(--muted);font-size:13px;margin:6px 0 0}
+.lbl{font-size:13px;font-weight:700;margin:0 0 8px}
+.rad{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer;min-height:52px}
+.rad i{width:20px;height:20px;border-radius:50%;border:2px solid #b8c2d6;flex:none}
+.rad.on{border-color:var(--co);background:#eef3ff}.rad.on i{border:6px solid var(--co)}
+.rad small{display:block;color:var(--muted);font-size:12px}
+.fld{display:flex;gap:8px}
+.fld input{flex:1;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 16px;font:700 15px Inter,sans-serif;background:var(--co);color:#fff;cursor:pointer}
+.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.w{width:100%}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.photo{height:150px;border-radius:12px;background:repeating-linear-gradient(135deg,#e3e9f4 0 12px,#eef2f9 12px 24px);display:grid;place-items:center;color:var(--muted);font-size:13px;margin-bottom:10px;text-align:center;padding:10px}
+.ok{color:var(--grn);font-weight:700}
+.stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.stars button{width:46px;height:46px;border:0;background:none;font-size:32px;color:#c9d1e0;cursor:pointer}
+.stars button.on{color:#f2b600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,420px);transition:.2s;pointer-events:none;z-index:9;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+.demo{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.demo button{border:1px dashed #9aa6bf;background:transparent;border-radius:20px;min-height:40px;padding:0 12px;font:500 13px Inter,sans-serif;color:var(--muted);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><span class="plate">KAPI</span><small>Gönderi KP-4800-7700<br>Lale Çiçekçilik'ten</small></div>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const A=document.getElementById('app');
+const ANS=[['evde','Evdeyim','Kurye kapıya gelsin'],['gec','5 dk geç ineceğim','Kurye bekler, ilk 10 dk ücretsiz'],['kapici','Kapıcıya bırakın','Fotoğraflı teslim'],['emanet','Emanet noktasına bırakın','Yıldız Bakkal · 120 m · PIN ile alırsın']];
+let s={ph:0,ans:null,code:'',rate:0,tm:null};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map=()=>{const p=Math.min(s.ph,6)/6;const x=40+p*250,y=170-p*120+Math.sin(p*6)*10;return '<svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kuryenin canlı konumu"><rect width="340" height="200" fill="#e9eef6"/><path d="M250 0 C230 60 290 120 262 200 L340 200 L340 0Z" fill="#cfe0f5"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M0 60H340M0 140H340M70 0V200M170 0V200"/></g><g stroke="#fff" stroke-width="4" fill="none"><path d="M0 100H340M120 0V200M215 0V200"/></g><path d="M40 170 C100 150 140 120 180 100 S260 60 290 50" fill="none" stroke="#1f48a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 7"/><rect x="280" y="40" width="22" height="22" rx="5" fill="#ffc61a" stroke="#0c1426" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="17" fill="#1f48a8" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#0c1426" stroke="#fff" stroke-width="3"/></svg>'};
+function render(){
+if(s.ph>=7){A.innerHTML=`<h1>Paketin teslim edildi</h1><p class="sub">${s.ans==='emanet'?'Yıldız Bakkal\'da seni bekliyor. Bakkala PIN\'ini söyle.':s.ans==='kapici'?'Kapıcına fotoğraflı teslim edildi.':'Kapında teslim edildi.'} · 11:58</p>
+<div class="card"><div class="photo">Teslim fotoğrafı · 11:58${s.ans==='emanet'?' · Yıldız Bakkal':s.ans==='kapici'?' · kapıcı':''}</div><div class="row"><button class="btn" id="aldim">Teslim aldım</button><button class="btn o" id="sorun">Sorun var</button></div><p class="tip">Sorun varsa fotoğrafla bildir; gönderenin hasar dosyasına eklenir, 72 saatte karar verilir.</p></div>
+<div class="card" style="text-align:center"><div class="lbl">Kurye Mert'i puanla</div><div class="stars">${[1,2,3,4,5].map(i=>'<button data-r="'+i+'" class="'+(i<=s.rate?'on':'')+'" aria-label="'+i+' yıldız">★</button>').join('')}</div>${s.rate?'<p class="tip">Teşekkürler. Puanın kuryenin kazancını etkilemez, kaliteyi ölçmemize yarar.</p>':''}</div>
+<p class="foot">Bu sayfa sadece bu gönderi içindir ve 24 saat sonra kapanır.</p>`;return}
+const eta=Math.max(1,12-s.ph*2);
+A.innerHTML=`<h1>${s.ph<2?'Kurye paketini aldı':s.ph<5?'Paketin yolda':'Kurye yaklaştı'}</h1><p class="sub">Çiçek · Altunizade'den Moda'ya. Uygulama indirmen gerekmez.</p>
+<div class="map">${map()}</div>
+<div class="card"><div class="eta"><span>Tahmini varış</span><b>~${eta} dk</b></div><div class="bar"><i style="width:${Math.min(100,s.ph/7*100)}%"></i></div><p class="tip">Trafik ve hava hesaba katıldı. Fiyat gönderen tarafından ödendi, kapıda ödeme yok.</p></div>
+<div class="card kur"><span class="av" aria-hidden="true">MK</span><span class="t"><b>Mert K.</b><small>Motor · 34 ABC 123 · ★ 4,9</small></span><button class="btn o" id="ara" style="min-height:44px">Ara</button></div>
+<div class="card" style="text-align:center"><div class="lbl">Teslim PIN'in</div><div class="pin">${'4827'.split('').map(d=>'<span>'+d+'</span>').join('')}</div><p class="tip">Paketi alırken kuryeye söyle. PIN'i başka kimseyle paylaşma.</p></div>
+<div class="card"><div class="lbl">Evde misin?</div>${ANS.map(([k,n,d])=>'<button class="rad'+(s.ans===k?' on':'')+'" data-a="'+k+'"><i></i><span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')}
+<div class="lbl" style="margin-top:6px">Kapı kodu ya da tarif (isteğe bağlı)</div><div class="fld"><input id="code" maxlength="40" placeholder="Örn. bina kodu 1234, 3. kat" value="${esc(s.code)}"><button class="btn" id="send">Gönder</button></div><p class="tip">Telefon numarası ve hesap bilgileri otomatik gizlenir.</p></div>
+<p class="foot">Gönderi kodunu KAPI WhatsApp hattına yazarak da durumu sorabilirsin. Bu sayfa sadece bu gönderi içindir ve teslimden 24 saat sonra kapanır.</p>
+<div class="demo"><button id="ileri">Prototip: kuryeyi ilerlet</button><button id="bitir">Prototip: teslim et</button></div>`}
+A.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.a){s.ans=b.dataset.a;render();toast(s.ans==='emanet'?'Kurye paketi Yıldız Bakkal\'a bırakacak. PIN\'inle alırsın.':s.ans==='kapici'?'Kurye kapıcına fotoğraflı teslim edecek.':s.ans==='gec'?'Kuryeye iletildi: 5 dk geç ineceksin.':'Kuryeye iletildi: evdesin.');return}
+if(b.id==='send'){const v=(document.getElementById('code').value||'').trim();if(!v){toast('Önce kodu ya da tarifi yaz.');return}const clean=v.replace(/(\+?90|0)?\s?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/g,'[gizlendi]').replace(/TR\d{2}[\d\s]{10,}/gi,'[gizlendi]');s.code=clean;render();toast('Kuryeye iletildi: "'+clean+'"');return}
+if(b.id==='ara'){toast('Maskeli arama: kurye senin numaranı, sen onunkini görmezsin.');return}
+if(b.id==='ileri'){s.ph=Math.min(6,s.ph+1);render();return}
+if(b.id==='bitir'){s.ph=7;render();return}
+if(b.id==='aldim'){toast('Teşekkürler, iyi günlerde kullan.');return}
+if(b.id==='sorun'){toast('Sorun bildirimi açıldı: fotoğraf ekleme ekranı (prototip).');return}
+if(b.dataset.r){s.rate=+b.dataset.r;render();return}});
+render();
+s.tm=setInterval(()=>{if(s.ph<6){s.ph++;render()}else clearInterval(s.tm)},6000);
+}
+</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+</body>
+</html>

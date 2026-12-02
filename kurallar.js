@@ -15,7 +15,9 @@ const VARSAYILAN={
   },
   agirYasak:[[6,10],[16,22]],
   gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli',arac:'FSM Köprüsü'},
-  yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8}
+  yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8},
+  yasakli:['Silah, mermi, bıçak','İlaç ve reçeteli ürün','Nakit para, altın, döviz','Yanıcı, patlayıcı, gaz tüpü','Uyuşturucu ve yasa dışı her şey','Canlı hayvan','Alkol ve tütün (yaş doğrulaması olmadan)'],
+  musteri:{onOdemeAlti:3.5,yuksekDeger:5000}
 };
 const ANAHTAR='kapi-kural';
 function oku(){try{const s=JSON.parse(localStorage.getItem(ANAHTAR)||'null');if(s&&s.surum===VARSAYILAN.surum)return birlestir(VARSAYILAN,s)}catch(e){}return JSON.parse(JSON.stringify(VARSAYILAN))}

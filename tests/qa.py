@@ -67,6 +67,7 @@ async def musteri(b, mobile):
     s = pg.locator('#scr')
     await scroll_all(pg, "müşteri", "ana", mobile)
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "paket", mobile)
+    await s.locator('#nb').check(); await pg.wait_for_timeout(100)
     await click(s, '#own'); await scroll_all(pg, "müşteri", "paket teklif", mobile); await click(s, '#own')
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "araç", mobile)
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "fiyat", mobile)
@@ -103,9 +104,10 @@ async def kurye(b, mobile):
     await click(s, '#vardim'); await scroll_all(pg, "kurye", "alış noktası", mobile)
     await click(s, '#snap'); await click(s, '#aldim'); await pg.wait_for_timeout(2300)
     await snap(pg, "kurye", "adres değişikliği", mobile); await click(s, '[data-a=ok]')
-    await click(s, '#vardim'); await scroll_all(pg, "kurye", "teslim noktası", mobile)
+    await click(s, '#vardim'); await click(s, '#sig'); await scroll_all(pg, "kurye", "teslim noktası (sinyal yok)", mobile)
     await click(s, '#emanet'); await snap(pg, "kurye", "emanet", mobile); await click(s, '[data-a=ok]')
     await scroll_all(pg, "kurye", "teslim edildi", mobile)
+    await click(s, '[data-mr="2"]'); await click(s, '[data-mrt="Beklettiler"]'); await scroll_all(pg, "kurye", "müşteriyi puanla", mobile)
     await click(s, '#bbx'); await snap(pg, "kurye", "kara kutu", mobile); await click(s, '[data-x]')
     await click(s, '#cont'); await click(s, '[data-tab=kazanc]'); await scroll_all(pg, "kurye", "kazanç", mobile)
     await click(s, '[data-tab=is]'); await scroll_all(pg, "kurye", "mola zamanı", mobile)
@@ -134,6 +136,17 @@ async def panel(b, mobile):
     await pg.locator('[data-kr=bisiklet][data-kf=maxKm]').fill('6'); await pg.locator('[data-kr=bisiklet][data-kf=maxKm]').dispatch_event('change'); await snap(pg, "panel", "kural değişti", mobile)
     await pg.close()
 
+async def pages(b, mobile):
+    for f, n in [("alici.html", "alıcı"), ("yatirim.html", "birim ekonomisi")]:
+        pg = await new(b, mobile, f)
+        h = await pg.evaluate("document.documentElement.scrollHeight")
+        y = 0
+        while y < h:
+            await pg.evaluate(f"scrollTo(0,{y})"); await snap(pg, n, "sayfa", mobile); y += 700
+        if f == "alici.html":
+            await pg.locator('[data-a=emanet]').click(); await pg.locator('#bitir').click(); await snap(pg, n, "teslim edildi", mobile)
+        await pg.close()
+
 async def giris(b, mobile):
     pg = await new(b, mobile, "index.html")
     await snap(pg, "giriş", "rol seçimi", mobile)
@@ -152,7 +165,7 @@ async def main():
         exe = shutil.which('google-chrome') or shutil.which('chromium')
         b = await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
         for mobile in (True, False):
-            for fn in (giris, musteri, kurye, panel):
+            for fn in (giris, musteri, kurye, panel, pages):
                 try:
                     await fn(b, mobile)
                 except Exception as e:

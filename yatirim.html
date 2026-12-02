@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="kapi-surum" content="2026-12-03-0130">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173a8a">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KAPI · Birim ekonomisi">
+<meta property="og:description" content="Bir siparişte para nereye gider, kaç siparişte başa baş olunur. Varsayımları değiştir, sonucu gör.">
+<meta property="og:image" content="https://orhnngngr.github.io/kapi-prototip/og.png">
+<link rel="icon" href="icon-192.png">
+<title>KAPI · Birim ekonomisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--co:#1f48a8;--co2:#173a8a;--y:#ffc61a;--ink:#0c1426;--muted:#566079;--line:#dde3ee;--bg:#fff;--card:#f4f6fb;--grn:#14915a;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+.plate{display:inline-flex;align-items:center;background:var(--co2);color:#fff;border-radius:10px;padding:4px 12px;box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;font:800 24px "Barlow Semi Condensed",sans-serif;letter-spacing:.04em}
+header{background:var(--co);color:#fff;padding-block:clamp(32px,5vw,64px)}
+header h1{font-size:clamp(38px,5.4vw,64px);max-width:16ch;margin-top:18px;text-wrap:balance}
+header p{max-width:58ch;margin:14px 0 0;opacity:.95;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:28px}
+.stat{background:var(--co2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 34px "Barlow Semi Condensed",sans-serif}
+.stat small{opacity:.85;font-size:14px}
+section{padding-block:clamp(32px,5vw,56px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.flow{display:flex;height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.flow div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;padding:0 6px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;margin-top:14px;font-size:15px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}
+.legend b{margin-left:auto}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h3{font-size:22px;margin-bottom:10px}
+.in{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.in label{font-size:14px;font-weight:600}
+.in input[type=number]{border:1px solid var(--line);border-radius:10px;min-height:42px;padding:0 10px;font:16px Inter,sans-serif;text-align:right;background:#fff;color:var(--ink);width:100%}
+.in input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--co)}
+.out{width:100%;border-collapse:collapse;font-size:15px}
+.out td{padding:7px 0;border-bottom:1px solid var(--line)}
+.out td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.out tr.t td{font-weight:800;font-size:17px;border-bottom:0;padding-top:12px}
+.neg{color:var(--red)}.pos{color:var(--grn)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.big div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.big b{display:block;font:800 30px "Barlow Semi Condensed",sans-serif}
+.big small{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:8px;border-bottom:1px solid var(--line);position:relative}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.bars .b i{width:100%;max-width:70px;border-radius:6px 6px 0 0;display:block}
+.bars .b small{position:absolute;bottom:-22px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bars .b em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.why div{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.why b{display:block;font:700 20px "Barlow Semi Condensed",sans-serif;margin-bottom:4px}
+.why p{margin:0;color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--co);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+footer{background:var(--co2);color:#fff;padding-block:28px;font-size:14px}
+footer a{color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.flow div{font-size:12px}.big b{font-size:24px}}
+@media print{header,footer{background:#fff;color:#000}.stat{background:#eef2fa;color:#000}.btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="plate">KAPI</span>
+<h1>Kuryeyi, müşteriyi ve şirketi aynı anda koruyan kurye platformu</h1>
+<p>İstanbul içi kapıdan kapıya teslimat. Fiyat baştan belli, ödeme gönderi anında alınır, her işin değiştirilemez kaydı tutulur. Aşağıdaki rakamlar varsayımdır; varsayımları değiştir, sonucu anında gör.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Bir siparişte para nereye gider</h2>
+<p class="lead" id="flowLead"></p>
+<div class="flow" id="flow" role="img" aria-label="Sipariş tutarının dağılımı"></div>
+<div class="legend" id="legend"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Hesaplayıcı</h2>
+<p class="lead">Varsayımları değiştir. Sabit giderler aylıktır, değişken giderler ciroya oranlıdır. Kurye başına günde 12 iş varsayılır.</p>
+<div class="calc">
+<div class="box"><h3>Varsayımlar</h3><div id="ins"></div><h3 style="margin-top:18px">Aylık sabit giderler (TL)</h3><div id="fix"></div><button class="btn o" id="reset" type="button">Varsayılana dön</button></div>
+<div><div class="big" id="big"></div><div class="box"><h3>Aylık tablo</h3><table class="out" id="out"></table></div>
+<div class="box" style="margin-top:16px"><h3>Günlük sipariş sayısına göre aylık sonuç</h3><div class="bars" id="bars"></div><p class="note" style="margin-top:30px">Yeşil kâr, kırmızı zarar. Diğer varsayımlar sabit.</p></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Neden farklı</h2>
+<p class="lead">Rakipler fiyatla yarışıyor. KAPI'nın farkı güven: kurye kalır, müşteri geri gelir, şirket batık alacak taşımaz.</p>
+<div class="why">
+<div><b>Vadeli çalışma yok</b><p>Her gönderinin ücreti o an karttan alınır. Tahsil bekleyen alacak her zaman sıfır. İşletme sadece fatura şeklini seçer.</p></div>
+<div><b>Kara kutu</b><p>Her işte fotoğraflar, GPS izi, bekleme ve mesaj kaydı. Hasar ve itiraz kayda göre çözülür; tazminat maliyeti düşer.</p></div>
+<div><b>Kural motoru</b><p>Köprü, tünel, ağır vasıta saatleri, Valilik yasakları tek tabloda. Kural dışı iş açılmaz, ceza yemeyiz.</p></div>
+<div><b>Kurye yorgunluk sınırı</b><p>Mola ve günlük üst sınır. Kaza riski ve sigorta primi düşer; iyi kurye platformda kalır.</p></div>
+<div><b>Müşteriye de puan</b><p>Kuryeyi yoran müşteriye bekleme ücreti peşin. Kuryeler arasında ağızdan ağıza yayılan bir avantaj.</p></div>
+<div><b>Numara yok, WhatsApp kodu var</b><p>Telefonlar maskeli, alıcı linkten izler. Destek yükü azalır, kurye rahat çalışır.</p></div>
+</div>
+<p class="note">Bu sayfa bir prototiptir. Rakamlar pilot öncesi varsayımdır, yatırım tavsiyesi değildir; pilot verisiyle güncellenecektir.</p>
+<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">Prototipi dene</a><button class="btn o" type="button" onclick="print()">Yazdır / PDF</button></p>
+</div></section>
+<footer><div class="wrap">KAPI · İstanbul · <a href="index.html">Müşteri ve kurye prototipi</a></div></footer>
+
+<script>
+{
+const D={gun:300,fiyat:175,kom:15,odeme:2.2,hasar:1,kamp:2,sig:900};
+const DF=[['Ekip (4 kişi)',220000],['Ofis',35000],['Yazılım ve sunucu',30000],['Maskeli santral + WhatsApp',15000],['Pazarlama',60000],['Muhasebe ve hukuk',20000]];
+let V={...D},F=DF.map(x=>[...x]);
+const IN=[['gun','Günlük sipariş',20,2000,10],['fiyat','Ortalama sipariş tutarı (TL)',80,600,5],['kom','Komisyon (%)',5,30,1],['odeme','Ödeme kuruluşu kesintisi (ciro %)',0,5,0.1],['hasar','Hasar ve sigorta fonu (ciro %)',0,5,0.1],['kamp','Kampanya ve kupon (ciro %)',0,10,0.5],['sig','Kurye ferdi kaza sigortası (kurye/ay)',0,3000,50]];
+const tl=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('tr-TR')+' TL';
+const nf=n=>Math.round(n).toLocaleString('tr-TR');
+const $=s=>document.querySelector(s);
+function calc(v=V){const n=v.gun*30,g=n*v.fiyat,kur=g*(1-v.kom/100),kom=g*v.kom/100,od=g*v.odeme/100,ha=g*v.hasar/100,ka=g*v.kamp/100,kc=Math.ceil(v.gun/12),si=kc*v.sig,deg=od+ha+ka+si,kat=kom-deg,fix=F.reduce((a,x)=>a+x[1],0),net=kat-fix,per=kat/n,be=per>0?Math.ceil(fix/per/30):Infinity;return{n,g,kur,kom,od,ha,ka,kc,si,deg,kat,fix,net,per,be}}
+function inputs(){$('#ins').innerHTML=IN.map(([k,n,mi,ma,st])=>'<div class="in"><label for="i_'+k+'">'+n+'</label><input type="number" id="i_'+k+'" data-k="'+k+'" min="'+mi+'" max="'+ma+'" step="'+st+'" value="'+V[k]+'"><input type="range" data-k="'+k+'" min="'+mi+'" max="'+ma+'" step="'+st+'" value="'+V[k]+'" aria-label="'+n+'"></div>').join('');
+$('#fix').innerHTML=F.map(([n,v],i)=>'<div class="in"><label for="f_'+i+'">'+n+'</label><input type="number" id="f_'+i+'" data-f="'+i+'" min="0" step="1000" value="'+v+'"></div>').join('')}
+function fitFlow(){document.querySelectorAll('#flow div').forEach(c=>{c.textContent=c.title;if(c.scrollWidth>c.clientWidth+1)c.textContent=''})}
+addEventListener('resize',fitFlow);
+function draw(){const r=calc();const o=V.fiyat,kurP=o*(1-V.kom/100),od=o*V.odeme/100,ha=o*V.hasar/100,ka=o*V.kamp/100,si=r.si/r.n,kt=o*V.kom/100-od-ha-ka-si;
+const parts=[['Kuryeye',kurP,'#1f48a8'],['Ödeme kuruluşu',od,'#7b8bb0'],['Hasar ve sigorta fonu',ha,'#9aa6bf'],['Kampanya',ka,'#c2cadb'],['Kurye kaza sigortası',si,'#5d6e94'],['KAPI katkı payı',kt,kt>=0?'#14915a':'#b3261e']];
+$('#flowLead').textContent=tl(o)+' tutarındaki bir siparişte kuryeye '+tl(kurP)+' gider. Komisyondan giderler düşünce KAPI\'ya sipariş başına '+tl(kt)+' katkı kalır.';
+$('#flow').innerHTML=parts.filter(p=>p[1]>0).map(p=>'<div style="flex:'+p[1]+';background:'+p[2]+'" title="'+p[0]+'">'+p[0]+'</div>').join('');
+fitFlow();
+$('#legend').innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+tl(p[1])+'</b></span>').join('');
+$('#stats').innerHTML=[[nf(V.gun),'günlük sipariş varsayımı'],['%'+Math.round((1-V.kom/100)*100),'sipariş tutarı kuryeye'],[tl(r.per),'sipariş başına katkı'],[isFinite(r.be)?nf(r.be):'—','günlük siparişte başa baş']].map(s=>'<div class="stat"><b>'+s[0]+'</b><small>'+s[1]+'</small></div>').join('');
+$('#big').innerHTML='<div><small>Aylık net sonuç</small><b class="'+(r.net>=0?'pos':'neg')+'">'+tl(r.net)+'</b></div><div><small>Başa baş</small><b>'+(isFinite(r.be)?nf(r.be)+' sipariş/gün':'katkı negatif')+'</b></div>';
+const rows=[['Aylık sipariş',nf(r.n)],['Ciro (müşterilerin ödediği)',tl(r.g)],['Kuryelere geçen',tl(r.kur)],['KAPI komisyon geliri',tl(r.kom)],['Ödeme kuruluşu kesintisi','−'+tl(r.od)],['Hasar ve sigorta fonu','−'+tl(r.ha)],['Kampanya ve kupon','−'+tl(r.ka)],['Kurye kaza sigortası ('+r.kc+' aktif kurye)','−'+tl(r.si)],['Katkı payı',tl(r.kat)],['Sabit giderler','−'+tl(r.fix)]];
+$('#out').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'<tr class="t"><td>Aylık net</td><td class="'+(r.net>=0?'pos':'neg')+'">'+tl(r.net)+'</td></tr>';
+const sc=[100,300,600,1000,1500].map(g=>[g,calc({...V,gun:g}).net]);const mx=Math.max(...sc.map(x=>Math.abs(x[1])),1);
+$('#bars').innerHTML=sc.map(([g,n])=>'<div class="b"><em class="'+(n>=0?'pos':'neg')+'">'+(n>=0?'+':'−')+Math.round(Math.abs(n)/1000).toLocaleString('tr-TR')+' bin</em><i style="height:'+Math.max(3,Math.abs(n)/mx*120)+'px;background:'+(n>=0?'#14915a':'#b3261e')+'"></i><small>'+nf(g)+'/gün</small></div>').join('')}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){const k=t.dataset.k;V[k]=Math.max(+t.min,Math.min(+t.max,+t.value||0));document.querySelectorAll('[data-k="'+k+'"]').forEach(x=>{if(x!==t)x.value=V[k]});draw()}if(t.dataset.f!=null){F[+t.dataset.f][1]=Math.max(0,+t.value||0);draw()}});
+$('#reset').addEventListener('click',()=>{V={...D};F=DF.map(x=>[...x]);inputs();draw()});
+inputs();draw();
+}
+</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+</body>
+</html>
