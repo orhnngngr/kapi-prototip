@@ -214,7 +214,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">İstanbul içinde yaya kuryeden panelvana kadar. Fiyatı sen teklif et ya da sabit fiyatla hemen gönder. Kurye paketi fotoğrafla alır, alıcı PIN ile teslim alır, numaralar hiçbir zaman paylaşılmaz.</p>
 <div class="badges"><span class="plate">Fiyat baştan belli</span><span class="plate">Her gönderi sigortalı</span><span class="plate">Canlı takip</span><span class="plate">Numaralar gizli</span></div>
 <div class="cta"><a class="btn y" href="#uygulama" id="ctaTry">Uygulamayı dene</a><a class="btn w" href="kurye.html">Kurye olarak başvur</a></div>
-<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 00:00</b></p>
+<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 00:10</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -303,7 +303,7 @@ const S=document.getElementById('scr');
 const P={'Altunizade, Üsküdar':[3,5],'Moda, Kadıköy':[4,10],'Ataşehir Merkez':[9,8],'Ümraniye Çarşı':[8,2],'Levent, Beşiktaş':[-4,1]};
 const V=[
 {k:'yaya',n:'Yaya kurye',w:2,base:70,km:0,max:2,ic:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7l-3 6M12 15l3 6M8 12h8"/>'},
-{k:'bisiklet',n:'Bisiklet',w:5,base:80,km:9,ic:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l5-7h5l2 7M11 9l-1-3h-2"/>'},
+{k:'bisiklet',n:'Bisiklet',w:5,base:80,km:9,max:10,ic:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l5-7h5l2 7M11 9l-1-3h-2"/>'},
 {k:'motor',n:'Motor',w:20,base:95,km:12,ic:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-3 6M17 11l-1-4h-2M3 11h6v3"/>'},
 {k:'oto',n:'Otomobil',w:150,base:150,km:18,ic:'<path d="M3 16v-4l3-5h12l3 5v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'},
 {k:'minivan',n:'Minivan',w:300,base:320,km:25,ic:'<path d="M2 16V7h13l5 4v5zM15 7v4h5"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'},
@@ -346,7 +346,7 @@ const cf=v=>{let pm=car(v)?[1,1.08,1.18,1.3][C.t]:isM(v)?[1,1.02,1.05,1.08][C.t]
 if(C.w==='yagmur'){pm*=car(v)?1.05:1.12;tm*=car(v)?1.1:1.15}
 if(C.w==='kar'){if(soft(v))blk='karda kapalı';else if(isM(v)){pm*=1.2;tm*=1.35;if(km()>8)blk='karda motor en fazla 8 km'}else{pm*=1.1;tm*=1.3}}
 if(acc()){xk=car(v)?2:isM(v)?.5:.3;tm*=car(v)?1.15:1.03}
-if(cross()){if(soft(v))blk='Boğaz köprülerine yaya/bisiklet giremez';if(hv(v)){xk+=32;tm*=1.25}}
+if(cross()){if(soft(v))blk='Boğaz geçişi: köprü ve tünele yaya/bisiklet giremez';if(hv(v)){xk+=32;tm*=1.25}}
 if(hv(v)&&hvBan())blk='ağır vasıta yasak saati (06-10, 16-22) · planlı gönder';
 if(C.ban&&(isM(v)||soft(v)||hv(v)))blk=hv(v)?'Valilik ağır taşıt yasağı':'Valilik kurye yasağı';
 return{pm:Math.min(pm,1.5),tm,xk,blk}};
