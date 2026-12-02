@@ -328,8 +328,8 @@ const chipsHtml=()=>T.filter(fits).map(t=>'<button class="chip'+(t.n===st.type?'
 const ws=()=>st.kg<=5?0:st.kg<=20?15:st.kg<=100?40:90;
 let st={};let timers=[];let C={w:'yagmur',t:2,acc:true,h:'11:42',ban:false};
 const condBox=()=>'<div class="card" style="background:#eef3ff;border-color:#c9d6f3"><b style="font-size:13px">Yol durumu</b><div class="tip" style="margin:2px 0 6px">'+condTxt()+'</div><div class="chips"><select id="cw" class="chip" aria-label="Hava">'+[['acik','Açık'],['yagmur','Yağmur'],['kar','Kar']].map(([k,n])=>'<option value="'+k+'"'+(C.w===k?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="ct" class="chip" aria-label="Trafik">'+TRF.map((n,i)=>'<option value="'+i+'"'+(C.t===i?' selected':'')+'>'+n+'</option>').join('')+'</select><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cacc" '+(C.acc?'checked':'')+'> Kaza</label><select id="ch" class="chip" aria-label="Saat">'+['08:30','11:42','17:30','23:10'].map(h=>'<option'+(C.h===h?' selected':'')+'>'+h+'</option>').join('')+'</select><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cban" '+(C.ban?'checked':'')+'> Valilik yasağı</label></div><p class="tip">Gerçekte trafik, hava ve resmi duyurulardan otomatik gelir. Prototipte sen seç. Geçiş ücretleri örnektir.</p></div>';
-const PLANS=[];const AWAY={emanet:['Emanet noktasına','Yıldız Bakkal · 120 m · alıcı PIN ile alır'],kapici:['Kapıcıya bıraksın','Fotoğraflı teslim'],iade:['Bana geri getirsin','İade ücreti alınır']};const REP={tek:'Tek sefer',hafta:'Hafta içi 09:00',gun:'Her gün 09:00',hafta1:'Pazartesi 09:00'};
-const reset=()=>{st={away:'emanet',rep:'tek',ans:null,scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
+const CK=[['hasar','Hasarlı geldi'],['eksik','Eksik ürün var'],['kayip','Paket hiç gelmedi'],['yanlis','Yanlış adrese teslim'],['diger','Başka bir sorun']];const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const PLANS=[];const AWAY={emanet:['Emanet noktasına','Yıldız Bakkal · 120 m · alıcı PIN ile alır'],kapici:['Kapıcıya bıraksın','Fotoğraflı teslim'],iade:['Bana geri getirsin','İade ücreti alınır']};const REP={tek:'Tek sefer',hafta:'Hafta içi 09:00',gun:'Her gün 09:00',hafta1:'Pazartesi 09:00'};
+const reset=()=>{st={claim:null,ck:null,cph:0,cdesc:'',away:'emanet',rep:'tek',ans:null,scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
 const clear=()=>{timers.forEach(clearTimeout);timers=[]};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const km=()=>{const a=P[st.from],b=P[st.to];return Math.max(1,Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])*1.3*10)/10)};
@@ -422,12 +422,20 @@ ${ph>=2?'<div class="photo">Alış fotoğrafı · 11:47</div>':''}
 <div class="qm"><button data-qm="Kapı kodu 1234">Kapı kodu 1234</button><button data-qm="Kapıcıya bırakın">Kapıcıya bırakın</button><button data-qm="5 dk geç ineceğim">5 dk geç ineceğim</button><button id="free" ${st.free?'':'disabled'}>Serbest mesaj yaz</button></div>
 <div class="toast"></div>
 </div><div class="foot" style="display:flex;gap:8px"><button class="go" id="chg" style="background:#fff;color:#1f48a8;border:1.5px solid #1f48a8">Adres değiştir</button><button class="go" id="fast">Hızlandır ›</button></div>`},
+hasar:()=>sb+hd('Hasar / kayıp bildir','teslim')+`<div class="body">
+<div class="card" style="background:#eef3ff;border-color:#c9d6f3"><b style="font-size:13px">Kanıtlar dosyada hazır</b><div class="tip">Alış fotoğrafı 11:47 · teslim fotoğrafı 11:58 · ${st.ans==='emanet'?'emanet noktası kaydı':'PIN onayı'} · GPS izi</div></div>
+<div class="lbl">Ne oldu?</div><div class="rads">${CK.map(([k,n])=>'<button class="rad'+(st.ck===k?' on':'')+'" data-ck="'+k+'"><i></i><span><b>'+n+'</b></span></button>').join('')}</div>
+<div class="lbl">Fotoğraf ekle</div><div class="fld" style="padding:8px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="chip" style="cursor:pointer">${st.cph?'Fotoğraf eklendi ✓':'Fotoğraf seç'}<input type="file" accept="image/*" id="cph" hidden></label><button class="chip" id="cphdemo">Örnek fotoğraf</button></div>
+<div class="lbl">Açıklama</div><div class="fld"><textarea id="cdesc" rows="3" placeholder="Örn. pastanın kutusu yan yatmış, üstü ezik" style="flex:1;border:0;background:transparent;font:16px Inter,sans-serif;color:#0c1426;resize:vertical;padding:8px 0">${esc(st.cdesc||'')}</textarea></div>
+<div class="sum" style="margin-top:10px"><div><span>Beyan değeri</span><span>${tl(st.val)}</span></div><div><span>Teminat</span><span>${st.val>2500?'Ek sigorta':'2.500 TL\'ye kadar dahil'}</span></div><div><span>Karar süresi</span><span>72 saat</span></div></div>
+<p class="tip">Onaylanan tazminat 5 iş gününde kartına iade edilir. Kuryenin kusuru yoksa kuryeye yansımaz.</p>
+</div><div class="foot"><button class="go" id="csend" ${st.ck&&st.cph?'':'disabled'}>Dosyayı aç</button></div>`,
 teslim:()=>sb+hd('Teslim edildi')+`<div class="body">
 <div class="photo">${st.ans==='emanet'?'Emanet fotoğrafı · 11:58 · Yıldız Bakkal':st.ans==='kapici'?'Teslim fotoğrafı · 11:58 · kapıcıya':'Teslim fotoğrafı · 11:58 · '+st.to}</div>
 <div class="sum"><div><span>${st.ans==='emanet'?'Emanet noktası':st.ans==='kapici'?'Kapıcıya teslim':'Alıcı PIN onayı'}</span><span>${st.ans==='emanet'?'Yıldız Bakkal · alıcı PIN ile alacak':st.ans==='kapici'?'✓ fotoğraflı':'✓ 4 haneli PIN'}</span></div><div><span>Kurye</span><span>${st.picked.n}</span></div><div><span>Anlaşılan fiyat</span><span>${tl(st.picked.p)}</span></div>${st.extra?'<div><span>Adres değişikliği</span><span>'+tl(st.extra)+'</span></div>':''}${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)?'<div><span>Köprü/tünel geçişi (fiyata dahil, GPS ile doğrulandı)</span><span>'+tl(toll(v))+'</span></div>':''})()}<div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>Ödenen</span><span>${tl(total())}</span></div></div>
 <div class="lbl" style="text-align:center">Kuryeyi puanla</div>
 <div class="stars">${[1,2,3,4,5].map(i=>'<button data-rate="'+i+'" class="'+(i<=st.rate?'on':'')+'" aria-label="'+i+' yıldız">★</button>').join('')}</div>
-<p class="tip" style="text-align:center">Bir sorun mu var? <u>Hasar / kayıp bildir</u></p>
+${st.claim?'<div class="card" style="border-color:#c9d6f3;background:#eef3ff"><b>Hasar dosyan açık: '+st.claim.id+'</b><div class="tip">'+st.claim.k+' · 72 saat içinde karar · şu an: inceleniyor</div></div>':'<button class="rad" id="claim" style="margin-top:6px"><i style="border:0;width:auto;height:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></i><span><b>Hasar ya da kayıp bildir</b><small>Fotoğraflar dosyaya otomatik eklenir · 72 saatte karar</small></span></button>'}
 </div><div class="foot"><button class="go" id="again">Yeni gönderi</button></div>`
 };
 function mapSvg(){const ph=st.phase;const cx=ph<=1?(ph===1?118:70):ph===2?150:ph===3?232:300;const cy=ph<=1?(ph===1?150:186):ph===2?140:ph===3?96:66;
@@ -462,8 +470,13 @@ if(t.id==='cancel'){reset();go('home');return}
 if(t.id==='free'){st.free=Math.max(0,st.free-1);const lb=S.querySelectorAll('.lbl');lb[lb.length-1].textContent='Kuryeye hazır mesaj (serbest mesaj hakkı: '+st.free+')';if(!st.free)t.disabled=true;toast('Serbest mesaj gönderildi. Numara ve hesap adları otomatik gizlenir.');return}
 if(t.id==='chg'){sheet();return}
 if(t.id==='fast'){adv();return}
+if(t.id==='claim'){st.ck=null;st.cph=0;st.cdesc='';go('hasar');return}
+if(t.dataset.ck){st.ck=t.dataset.ck;st.cdesc=(S.querySelector('#cdesc')||{}).value||st.cdesc;go('hasar');return}
+if(t.id==='cphdemo'){st.cph=1;st.cdesc=(S.querySelector('#cdesc')||{}).value||st.cdesc;go('hasar');return}
+if(t.id==='csend'){st.claim={id:'HD-119',k:CK.find(x=>x[0]===st.ck)[1]};go('teslim');setTimeout(()=>toast('Dosya HD-119 açıldı. Destek ekibi 72 saat içinde karar verecek.'),200);return}
 if(t.id==='again'){reset();go('home')}});
 S.addEventListener('change',e=>{const t=e.target;
+if(t.id==='cph'&&t.files&&t.files.length){st.cph=1;st.cdesc=(S.querySelector('#cdesc')||{}).value||st.cdesc;go('hasar');return}
 if(t.id==='from'||t.id==='to'){st[t.id]=t.value;go('home')}
 if(t.id==='val'){st.val=Math.max(0,+t.value||0);go('paket')}
 if(t.id==='ex'){st.ex=t.checked;if(!st.ex)st.nod=false;if(st.ex)st.mode='sabit';go('arac')}
