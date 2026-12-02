@@ -153,13 +153,15 @@ let ALERTS=[
 {id:2,k:'red',t:'Kurye 6 dk hareketsiz',d:'Burak D. · KP-4911-7739 · Alışa gidiyor',act:'call'},
 {id:3,k:'',t:'Rota sapması',d:'Elif S. anlaşılan rotadan 1,8 km ayrıldı (Express yol üstü alım değil)',act:'call'},
 {id:4,k:'',t:'Teslim edilemedi, iade başladı',d:'KP-5022-7778 · alıcıya ulaşılamadı · yasal süre içinde göndericiye dönüyor',act:'ack'},
+{id:6,k:'',t:'Yağmur başladı',d:'Motor ve bisiklet işlerinde %12 yağmur farkı devrede (kuryeye kesintisiz). Motorlarda Boğaz geçişi Avrasya Tüneli\'ne yönlendiriliyor.',act:'ack'},
+{id:7,k:'',t:'Kaza: Kadıköy sahil yolu',d:'4 aktif işin rotası değişti. Anlaşılmış fiyatlar sabit; kuryelere toplam 38 TL güzergah telafisi yazıldı.',act:'ack'},
 {id:5,k:'ok',t:'Yoğunluk artışı: Kadıköy',d:'Son 15 dk talep %40 arttı. Katsayı 1,2 öneriliyor (üst sınır 1,5)',act:'surge'}];
 const APPS=[{n:'Yusuf K.',v:'Motor',at:'2 sa önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':0,'Adli sicil':1,IBAN:1},quiz:'3/3'},{n:'Gizem T.',v:'Bisiklet',at:'5 sa önce',docs:{Kimlik:1,'Adli sicil':1,IBAN:1},quiz:'3/3'},{n:'Serkan Ü.',v:'Panelvan',at:'1 gün önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':1,'Adli sicil':1,IBAN:1},quiz:'2/3'}];
 const EXP=[['Emre T.','P1 yetki belgesi','12 gün'],['Can Y.','Araç ruhsatı','25 gün']];
 let CLAIMS=[{id:'HD-118',code:'KP-4874-7726',cust:'Moda Pastanesi',what:'Pasta ezik teslim edildi',val:850,kur:'Selin A.',h:61,alis:'Alış: kutu sağlam',tes:'Teslim: kutu köşesi ezik'},{id:'HD-117',code:'KP-4948-7752',cust:'Ayşe Y.',what:'Kulaklık kutusu eksik',val:2400,kur:'Deniz G.',h:30,alis:'Alış: bantlı kutu',tes:'Teslim: bant sağlam'},{id:'HD-115',code:'KP-4985-7765',cust:'Butik Nar',what:'Paket yağmurda ıslandı',val:1200,kur:'Ali R.',h:8,alis:'Alış: kâğıt poşet',tes:'Teslim: poşet ıslak'}];
 let OBJ=[{id:'IT-41',kur:'Burak D.',why:'Müşteri iptal etti ama iptal kuryeye yazıldı',pen:'Puan −0,1',h:20},{id:'IT-40',kur:'Kerem A.',why:'Alıcı kapıyı açmadı, 15 dk bekledim',pen:'Bekleme ücreti ödenmedi',h:9}];
-let PR=[{k:'Yaya',base:70,km:0},{k:'Bisiklet',base:80,km:9},{k:'Motor',base:95,km:12},{k:'Otomobil',base:150,km:18},{k:'Minivan',base:320,km:25},{k:'Panelvan',base:700,km:35}];
-let CFG={com:15,surge:1.0,smax:1.5,floor:80,ex:40,dist:5};
+let PR=[{k:'Yaya',base:70,km:0},{k:'Bisiklet',base:80,km:9},{k:'Motor',base:95,km:12},{k:'Otomobil',base:150,km:18},{k:'Minivan',base:320,km:25},{k:'Panelvan',base:700,km:35},{k:'Kamyon (3,5 t+)',base:1900,km:55}];
+let CFG={com:15,surge:1.0,smax:1.5,floor:80,ex:40,dist:5,ban:false,comp:10};
 const BIZ=[{n:'Lale Çiçekçilik',c:46,amt:6120,inv:'Ödendi'},{n:'Moda Pastanesi',c:38,amt:5480,inv:'Fatura kesildi'},{n:'Butik Nar',c:21,amt:2790,inv:'Vadesi 3 gün'},{n:'Eczane Deniz',c:17,amt:1985,inv:'Fatura kesildi'},{n:'Ofis Matbaa',c:12,amt:2640,inv:'Gecikti 4 gün'}];
 const TEAM=[{n:'Orhan G.',r:'Yönetici',p:'Her şey'},{n:'Operasyon 1',r:'Operasyon',p:'Canlı harita, atama, kurye onayı'},{n:'Destek 1',r:'Destek',p:'Sohbetler, hasar dosyaları, itirazlar'},{n:'Muhasebe 1',r:'Muhasebe',p:'Hakediş, fatura, gelir-gider'}];
 const DAYS=[112,128,141,96,149,156,134,152,163,171,104,166,180,174];
@@ -206,10 +208,24 @@ V.fiyat=()=>{const m=PR[2],p=Math.round((m.base+Math.max(0,CFG.dist-3)*m.km)*CFG
 <div class="fld"><label for="c_surge">Yoğunluk katsayısı</label><input id="c_surge" type="number" step="0.1" value="${CFG.surge}"></div>
 <div class="fld"><label for="c_floor">Teklif alt sınırı (%)</label><input id="c_floor" type="number" value="${CFG.floor}"></div>
 <div class="fld"><label for="c_ex">Express farkı (%)</label><input id="c_ex" type="number" value="${CFG.ex}"></div></div>
-<p class="note">Yoğunluk katsayısı ${CFG.smax}'i geçemez: müşteriye "fiyat baştan belli" sözü verdik.</p></div>
+<p class="note">Yoğunluk katsayısı ${CFG.smax}'i geçemez: müşteriye "fiyat baştan belli" sözü verdik. Trafik ve hava katsayıları da bu tavanın içinde kalır.</p></div>
 <div class="panel"><h2>Örnek: ${CFG.dist} km motor işi</h2><div class="calc"><small class="note" style="margin:0">Müşteri öder</small><div class="num">${tl(p)}</div>
 <div class="kv"><span>Komisyon %${CFG.com}</span><span>${tl(c)}</span><span>Kuryeye net</span><span><b>${tl(p-c)}</b></span><span>Teklif alt sınırı</span><span>${tl(p*CFG.floor/100)}</span><span>Express olursa</span><span>${tl(p*(1+CFG.ex/100))}</span></div></div>
-<div class="fld" style="margin-top:10px"><label for="c_dist">Mesafe: ${CFG.dist} km</label><input id="c_dist" type="range" min="1" max="25" value="${CFG.dist}" style="min-height:30px;padding:0"></div></div></div>`};
+<div class="fld" style="margin-top:10px"><label for="c_dist">Mesafe: ${CFG.dist} km</label><input id="c_dist" type="range" min="1" max="25" value="${CFG.dist}" style="min-height:30px;padding:0"></div></div></div>
+<div class="grid2" style="margin-top:16px"><div class="panel scroll"><h2>Trafik ve hava katsayıları</h2><table><thead><tr><th>Durum</th><th class="n">Motor</th><th class="n">Otomobil / van / kamyon</th><th class="n">Yaya / bisiklet</th></tr></thead><tbody>
+<tr><td>Orta trafik</td><td class="n">+%2</td><td class="n">+%8</td><td class="n">—</td></tr>
+<tr><td>Yoğun trafik</td><td class="n">+%5</td><td class="n">+%18</td><td class="n">—</td></tr>
+<tr><td>Kilit trafik</td><td class="n">+%8</td><td class="n">+%30</td><td class="n">—</td></tr>
+<tr><td>Yağmur</td><td class="n">+%12 kuryeye</td><td class="n">+%5</td><td class="n">+%12 kuryeye</td></tr>
+<tr><td>Kar</td><td class="n">+%20, en fazla 8 km</td><td class="n">+%10</td><td class="n">kapalı</td></tr>
+<tr><td>Kaza (rota uzarsa)</td><td class="n">ek km</td><td class="n">ek km</td><td class="n">ek km</td></tr></tbody></table>
+<p class="note">Katsayılar sipariş anında fiyata girer, sonra fiyat kilitlenir. Anlaşmadan sonra kaza ya da kapanma yüzünden rota uzarsa müşteri fiyatı değişmez; kuryeye km başı <b>${CFG.comp} TL</b> güzergah telafisini platform öder.</p></div>
+<div class="panel"><h2>Resmi kurallar</h2>
+<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" id="c_ban" ${CFG.ban?'checked':''} style="margin-top:4px"><span><b>Valilik kurye ve ağır taşıt yasağı</b><br><span class="note" style="margin:0">Kar, fırtına gibi duyurularda açılır. Motor, bisiklet, yaya ve kamyon işleri anında durur; aktif işler için kuryeler aranır.</span></span></label>
+<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Ağır vasıta saatleri</b> <span class="pill grn">otomatik</span><br><span class="note" style="margin:0">3,5 ton üstü araçlar şehir içinde 06:00-10:00 ve 16:00-22:00 arası iş almaz; müşteriye planlı saat önerilir.</span></div>
+<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Köprü ve tünel sınıfları</b> <span class="pill grn">rotaya işli</span><br><span class="note" style="margin:0">Ağır vasıta Yavuz Sultan Selim Köprüsü'ne; 2. sınıf kamyonet ve otomobil FSM'ye; yaya ve bisiklet Boğaz geçişi almaz; motor kötü havada Avrasya Tüneli'ne yönlendirilir. Geçiş ücreti fiyata eklenir, kuryeye iade edilir.</span></div>
+<div style="padding:8px 0"><b>Bayram ve özel gün kısıtlamaları</b> <span class="pill blu">duyuruya göre</span><br><span class="note" style="margin:0">Valilik ve UKOME duyuruları operasyon ekibine düşer; tarih aralığı girilince ilgili araç sınıfı o saatlerde kapanır.</span></div>
+<p class="note">Kurallar UKOME ve Valilik kararlarıyla değişir; kurallar tablosu operasyon ekibinin sorumluluğundadır ve her değişiklik kayıt altına alınır.</p></div></div>`};
 V.rapor=()=>{const mx=Math.max(...DAYS);return `<div class="top"><div><h1>Raporlar</h1><p>Pilot bölge, son 14 gün · örnek veri</p></div></div>
 <div class="kpis">${kpi('Tamamlama oranı','%95,8','hedef %95 üstü')}${kpi('İptal oranı','%3,1')}${kpi('Haftalık tekrar eden işletme','64','kuzey yıldızı · +9 geçen hafta')}${kpi('30 günde tekrar sipariş','%41')}${kpi('Kurye 30 gün elde tutma','%78')}</div>
 <div class="panel"><h2>Günlük sipariş: son gün ${DAYS.at(-1)}, en yüksek ${mx}</h2><div class="bars">${DAYS.map((d,i)=>'<div><b>'+d+'</b><i class="'+(i===DAYS.length-1?'last':'')+'" style="height:'+d/mx*100+'%"></i><span>'+(19+i>30?19+i-30+' Ara':19+i+' Kas')+'</span></div>').join('')}</div><p class="note">Pazar günleri (22 ve 29 Kasım) düşüş belirgin: esnafın çoğu kapalı.</p></div>`};
@@ -269,6 +285,7 @@ if(t.id==='savePr'){toast('Tarife kaydedildi. Yeni siparişlere uygulanıyor.');
 if(t.id==='invite'){toast('Davet e-postası gönderilir; rolü sen seçersin (prototip).');return}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.pr){PR[+t.dataset.pr][t.dataset.f]=Math.max(0,+t.value||0);render();return}
+if(t.id==='c_ban'){CFG.ban=t.checked;if(CFG.ban)ALERTS.unshift({id:99,k:'red',t:'Valilik yasağı devrede',d:'Motor, bisiklet, yaya ve kamyon işleri durduruldu. 9 aktif işte kurye destek tarafından aranıyor.',act:'ack'});else ALERTS=ALERTS.filter(x=>x.id!==99);toast(CFG.ban?'Yasak devrede: ilgili araç sınıfları yeni iş almıyor.':'Yasak kaldırıldı.');render();return}
 const m={c_com:'com',c_surge:'surge',c_floor:'floor',c_ex:'ex',c_dist:'dist'}[t.id];if(m){let v=+t.value||0;if(m==='surge'){if(v>CFG.smax){v=CFG.smax;toast('Yoğunluk katsayısı en fazla '+CFG.smax+' olabilir.')}if(v<1)v=1}CFG[m]=v;render()}});
 render();
 }
