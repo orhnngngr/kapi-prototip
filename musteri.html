@@ -232,7 +232,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <div class="cols3">
 <div class="box"><h3>Gönderen için</h3><ul><li>Her gönderide teminat, değerli paketlere ek sigorta</li><li>Alış ve teslim fotoğrafı, alıcıya PIN</li><li>Hasar dosyasına 72 saatte karar</li><li>Fiyat anlaşınca değişmez</li></ul></div>
 <div class="box"><h3>Kurye için</h3><ul><li>Müşteri iptal ederse yol ücreti ödenir</li><li>Adres değişikliği sadece uygulamadan ve ücretli</li><li>Her cezaya itiraz, 24 saatte insan kararı</li><li>Numaran hiçbir müşteriye görünmez</li></ul></div>
-<div class="box"><h3>Alıcı için</h3><ul><li>Uygulama indirmeden takip linki</li><li>WhatsApp hattından kodla durum sorgusu</li><li>Kapıda maskeli arama, gerçek numara gizli</li><li>Teslimde fotoğraf ve saat</li></ul></div>
+<div class="box"><h3>Alıcı için</h3><ul><li>Uygulama indirmeden takip linki</li><li>WhatsApp hattından kodla durum sorgusu</li><li>Evde değilsen paket mahalle emanet noktasında bekler</li><li>Kapıda maskeli arama, gerçek numara gizli</li><li>Teslimde fotoğraf ve saat</li></ul></div>
 </div></div></section>
 
 <section class="band" style="background:var(--card)"><div class="wrap split">
@@ -262,7 +262,9 @@ nav .wrap{min-height:56px;padding-block:8px}
 <section class="band" id="isletme"><div class="wrap split">
 <div><h2>Esnaf için tek ekran</h2><p class="muted" style="margin-top:12px;max-width:52ch">Çiçekçi, pastane, eczane, butik. Günlük gönderilerini tek ekrandan aç, ay sonunda tek fatura al.</p></div>
 <ul class="list">
+<li>Tekrar eden gönderi: bir kez kur, her sabah kurye kendiliğinden gelsin</li>
 <li>Excel ile toplu sipariş, kayıtlı şube ve rotalar</li>
+<li>Mahallenin kuryesi: bölgeni bilen, tanıdığın kurye</li>
 <li>Haftalık ya da aylık toplu e-fatura, cari hesap</li>
 <li>Trendyol, Shopify, ikas siparişlerini otomatik kuryeye çevirme</li>
 <li>Alıcıya senin logonla takip sayfası</li>
@@ -302,7 +304,8 @@ const chipsHtml=()=>T.filter(fits).map(t=>'<button class="chip'+(t.n===st.type?'
 const ws=()=>st.kg<=5?0:st.kg<=20?15:st.kg<=100?40:90;
 let st={};let timers=[];let C={w:'yagmur',t:2,acc:true,h:'11:42',ban:false};
 const condBox=()=>'<div class="card" style="background:#eef3ff;border-color:#c9d6f3"><b style="font-size:13px">Yol durumu</b><div class="tip" style="margin:2px 0 6px">'+condTxt()+'</div><div class="chips"><select id="cw" class="chip" aria-label="Hava">'+[['acik','Açık'],['yagmur','Yağmur'],['kar','Kar']].map(([k,n])=>'<option value="'+k+'"'+(C.w===k?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="ct" class="chip" aria-label="Trafik">'+TRF.map((n,i)=>'<option value="'+i+'"'+(C.t===i?' selected':'')+'>'+n+'</option>').join('')+'</select><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cacc" '+(C.acc?'checked':'')+'> Kaza</label><select id="ch" class="chip" aria-label="Saat">'+['08:30','11:42','17:30','23:10'].map(h=>'<option'+(C.h===h?' selected':'')+'>'+h+'</option>').join('')+'</select><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cban" '+(C.ban?'checked':'')+'> Valilik yasağı</label></div><p class="tip">Gerçekte trafik, hava ve resmi duyurulardan otomatik gelir. Prototipte sen seç. Geçiş ücretleri örnektir.</p></div>';
-const reset=()=>{st={scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
+const PLANS=[];const AWAY={emanet:'Emanet noktasına · Yıldız Bakkal, 120 m',kapici:'Kapıcıya bıraksın',iade:'Bana geri getirsin (iade ücreti)'};const REP={tek:'Tek sefer',hafta:'Hafta içi her gün 09:00',gun:'Her gün 09:00',hafta1:'Her pazartesi 09:00'};
+const reset=()=>{st={away:'emanet',rep:'tek',ans:null,scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
 const clear=()=>{timers.forEach(clearTimeout);timers=[]};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const km=()=>{const a=P[st.from],b=P[st.to];return Math.max(1,Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])*1.3*10)/10)};
@@ -345,6 +348,7 @@ home:()=>sb+hd('Ne gönderiyorsun?')+bar(0)+`<div class="body">
 <div class="lbl">Alış adresi</div><div class="fld"><span class="dot" style="background:#1f48a8"></span><select id="from">${opts(st.from)}</select></div>
 <div class="lbl">Teslim adresi</div><div class="fld"><span class="dot" style="background:#ffc61a;border:2px solid #0c1426"></span><select id="to">${opts(st.to)}</select></div>
 ${st.from===st.to?'<p class="warn">Alış ve teslim aynı olamaz.</p>':'<p class="tip">Rota yaklaşık '+km()+' km</p>'}
+${PLANS.length?'<div class="lbl">Planlı gönderilerim</div>'+PLANS.map((p,i)=>'<div class="card" style="display:flex;align-items:center;gap:8px"><span style="flex:1"><b>'+p.r+'</b><div class="tip">'+p.w+' · '+tl(p.p)+'</div></span><button class="chip" data-stop="'+i+'">Durdur</button></div>').join(''):''}
 <div class="lbl">Son gönderiler</div>
 <div class="card"><b>Altunizade → Moda</b><div class="tip">Çiçek · Motor · 125 TL</div></div>
 <div class="card"><b>Ataşehir → Altunizade</b><div class="tip">Evrak · Bisiklet · 104 TL</div></div>
@@ -371,12 +375,15 @@ ${st.ex?'<p class="tip" style="margin-bottom:8px">Express gönderilerde fiyat sa
 ${st.mode==='teklif'?'<div class="lbl">Teklifin (TL)</div><div class="fld"><input id="offer" type="number" inputmode="numeric" value="'+st.offer+'"></div>'+(bad?'<p class="warn">En az '+tl(min)+' teklif edebilirsin.</p>':'<p class="tip">Alt sınır '+tl(min)+' (önerilenin %80\'i)</p>'):''}
 <div class="lbl">Özet</div><div class="sum"><div><span>${st.from} → ${st.to}</span><span>${km()} km</span></div><div><span>${V.find(v=>v.k===st.veh).n}${st.ex?' · Express':''}${st.nod?' · Sapmasız':''}</span><span>${st.mode==='sabit'?tl(p):tl(st.offer)}</span></div><div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>${st.mode==='sabit'?'Toplam':'Teklif toplamı'}</span><span>${tl((st.mode==='sabit'?p:st.offer)+ins())}</span></div></div>
 <p class="tip">Ödeme: kayıtlı kart ·· 4417</p>
+<div class="lbl">Alıcı evde yoksa</div><div class="chips">${Object.entries(AWAY).map(([k,n])=>'<button class="chip'+(st.away===k?' on':'')+'" data-away="'+k+'">'+n+'</button>').join('')}</div>
+<div class="lbl">Tekrarla</div><div class="chips">${Object.entries(REP).map(([k,n])=>'<button class="chip'+(st.rep===k?' on':'')+'" data-rep="'+k+'">'+n+'</button>').join('')}</div>${st.rep!=='tek'?'<p class="tip">Kurye her seferinde kendiliğinden çağrılır, fiyat aynı kalır. İstediğin an durdurursun.</p>':''}
 </div><div class="foot"><button class="go${st.ex?' ex':''}" data-go="ara" ${bad?'disabled':''}>${st.mode==='sabit'?'Kurye çağır':'Teklifi gönder'}</button></div>`},
 ara:()=>{const p=price();if(st.mode==='sabit'){later(()=>{st.picked={n:'Mert K.',r:4.9,eta:4,p,pl:'34 ABC 123'};go('eslesti')},2600);return sb+hd('Kurye aranıyor','fiyat')+'<div class="body" style="text-align:center"><div class="spin"></div><p><b>Yakında 7 kurye var</b></p><p class="tip">En uygun 3 kuryeye teklif gönderildi. Kabul süresi 15 sn.</p></div>'}
 const list=st.offers||[];const html=list.map((o,i)=>'<div class="card offer"><span class="av">'+o.n[0]+'</span><span class="t"><b>'+o.n+' · ★ '+o.r+'</b><small>'+o.eta+' dk uzakta'+(o.why?' · '+o.why:'')+'</small></span><button class="sel" data-pick="'+i+'">'+tl(o.p)+' seç</button></div>').join('');
 return sb+hd('Teklifler','fiyat')+`<div class="body"><div class="sum" style="margin-bottom:10px"><div><span>Senin teklifin</span><span><b>${tl(st.offer)}</b></span></div><div><span>Önerilen fiyat</span><span>${tl(p)}</span></div></div>${html||'<div class="spin"></div>'}<p class="tip">${list.length<3?'Kuryeler teklifini inceliyor…':'Birini seç ya da teklifini bir kez yükselt.'}</p></div><div class="foot"><button class="go" id="raise" ${st.raised?'disabled':''}>Teklifi yükselt (+${tl(20)})</button></div>`},
-eslesti:()=>{const o=st.picked;later(()=>{st.phase=1;go('takip')},3200);return sb+hd('Anlaşma tamam')+`<div class="body">
+eslesti:()=>{const o=st.picked;if(st.rep!=='tek'&&!st.planned){st.planned=1;PLANS.push({r:st.from.split(',')[0]+' → '+st.to.split(',')[0],w:REP[st.rep],p:o.p})}later(()=>{st.phase=1;go('takip')},3200);return sb+hd('Anlaşma tamam')+`<div class="body">
 <div class="card offer"><span class="av">${o.n[0]}</span><span class="t"><b>${o.n} · ★ ${o.r}</b><small>${o.pl} · Motor</small></span><span class="pr">${tl(o.p)}</span></div>
+<div class="msg" style="background:#eef3ff;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px"><b>Mahallenin kuryesi:</b> ${o.n} Üsküdar bölgesinde 230 teslimat yaptı · ferdi kaza sigortalı</div>${st.rep!=='tek'?'<div class="msg" style="background:#fff8dc;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px"><b>Tekrarlayan gönderi kuruldu:</b> '+REP[st.rep]+'. Ana ekrandan durdurabilirsin.</div>':''}
 <div class="lbl">Gönderi kodun</div><div class="code"><span class="plate">KP-4821-7735</span></div>
 <p class="tip" style="text-align:center">Kodu WhatsApp hattına yazarak durumu öğrenebilirsin. Kuryenin numarası paylaşılmaz.</p>
 <div class="map">${mapSvg()}<div class="lock"><span><b>Canlı takip kurye alışa çıkınca açılır</b><br>Kurye hazırlanıyor…</span></div></div>
@@ -385,14 +392,15 @@ takip:()=>{const ph=st.phase;const L=['Anlaşma yapıldı','Kurye alışa gidiyo
 <div class="map">${mapSvg()}</div>
 <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${ph<2?'Alışa varış':'Teslime varış'} ~${ph<2?4:eta(V.find(v=>v.k===st.veh))} dk</b><span class="plate" style="font-size:13px;padding:3px 8px">KP-4821</span></div>
 <ul class="tl" style="margin-top:6px">${L.map((l,i)=>'<li class="'+(i<ph?'done':i===ph?'now':'')+'"><i></i>'+l+(i===2&&ph>=2?' · fotoğraf ✓':'')+'</li>').join('')}</ul>${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)&&ph>=3?'<p class="tip" style="margin-top:4px">Boğaz geçişi'+rnote(v)+': GPS ile kaydedildi. Geçiş ücreti fiyatına dahildi, ek ücret yok.</p>':''})()}</div>
+${ph>=3?'<div class="card"><b style="font-size:13px">Alıcıya WhatsApp gitti</b><div class="tip">"Kuryeniz yaklaşık 10 dakika içinde geliyor, evde misiniz?"</div>'+(st.ans?'<div class="tip" style="color:#14915a;font-weight:600;margin-top:4px">Alıcı cevabı: '+{evde:'Evdeyim',kapici:'Kapıcıya bırakın',emanet:'Emanet noktasına bırakın'}[st.ans]+'</div>':'<div class="chips" style="margin-top:6px"><span class="tip" style="width:100%">Alıcının cevabını dene:</span><button class="chip" data-ans="evde">Evdeyim</button><button class="chip" data-ans="kapici">Kapıcıya bırakın</button><button class="chip" data-ans="emanet">Emanet noktasına</button></div>')+'</div>':''}
 ${ph>=2?'<div class="photo">Alış fotoğrafı · 11:47</div>':''}
 <div class="lbl">Kuryeye hazır mesaj (serbest mesaj hakkı: ${st.free})</div>
 <div class="qm"><button data-qm="Kapı kodu 1234">Kapı kodu 1234</button><button data-qm="Kapıcıya bırakın">Kapıcıya bırakın</button><button data-qm="5 dk geç ineceğim">5 dk geç ineceğim</button><button id="free" ${st.free?'':'disabled'}>Serbest mesaj yaz</button></div>
 <div class="toast"></div>
 </div><div class="foot" style="display:flex;gap:8px"><button class="go" id="chg" style="background:#fff;color:#1f48a8;border:1.5px solid #1f48a8">Adres değiştir</button><button class="go" id="fast">Hızlandır ›</button></div>`},
 teslim:()=>sb+hd('Teslim edildi')+`<div class="body">
-<div class="photo">Teslim fotoğrafı · 11:58 · ${st.to}</div>
-<div class="sum"><div><span>Alıcı PIN onayı</span><span>✓ 4 haneli PIN</span></div><div><span>Kurye</span><span>${st.picked.n}</span></div><div><span>Anlaşılan fiyat</span><span>${tl(st.picked.p)}</span></div>${st.extra?'<div><span>Adres değişikliği</span><span>'+tl(st.extra)+'</span></div>':''}${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)?'<div><span>Köprü/tünel geçişi (fiyata dahil, GPS ile doğrulandı)</span><span>'+tl(toll(v))+'</span></div>':''})()}<div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>Ödenen</span><span>${tl(total())}</span></div></div>
+<div class="photo">${st.ans==='emanet'?'Emanet fotoğrafı · 11:58 · Yıldız Bakkal':st.ans==='kapici'?'Teslim fotoğrafı · 11:58 · kapıcıya':'Teslim fotoğrafı · 11:58 · '+st.to}</div>
+<div class="sum"><div><span>${st.ans==='emanet'?'Emanet noktası':st.ans==='kapici'?'Kapıcıya teslim':'Alıcı PIN onayı'}</span><span>${st.ans==='emanet'?'Yıldız Bakkal · alıcı PIN ile alacak':st.ans==='kapici'?'✓ fotoğraflı':'✓ 4 haneli PIN'}</span></div><div><span>Kurye</span><span>${st.picked.n}</span></div><div><span>Anlaşılan fiyat</span><span>${tl(st.picked.p)}</span></div>${st.extra?'<div><span>Adres değişikliği</span><span>'+tl(st.extra)+'</span></div>':''}${(()=>{const v=V.find(x=>x.k===st.veh);return toll(v)?'<div><span>Köprü/tünel geçişi (fiyata dahil, GPS ile doğrulandı)</span><span>'+tl(toll(v))+'</span></div>':''})()}<div><span>Sigorta</span><span>${ins()?tl(ins()):'Dahil'}</span></div><div class="tot"><span>Ödenen</span><span>${tl(total())}</span></div></div>
 <div class="lbl" style="text-align:center">Kuryeyi puanla</div>
 <div class="stars">${[1,2,3,4,5].map(i=>'<button data-rate="'+i+'" class="'+(i<=st.rate?'on':'')+'" aria-label="'+i+' yıldız">★</button>').join('')}</div>
 <p class="tip" style="text-align:center">Bir sorun mu var? <u>Hasar / kayıp bildir</u></p>
@@ -419,6 +427,10 @@ if(t.dataset.type){st.type=t.dataset.type;st.tnote='';go('paket');return}
 if(t.dataset.veh){st.veh=t.dataset.veh;go('arac');return}
 if(t.dataset.mode){st.mode=t.dataset.mode;go('fiyat');return}
 if(t.dataset.pick){const o=st.offers[+t.dataset.pick];st.picked={...o};go('eslesti');return}
+if(t.dataset.away){st.away=t.dataset.away;go('fiyat');return}
+if(t.dataset.rep){st.rep=t.dataset.rep;go('fiyat');return}
+if(t.dataset.ans){st.ans=t.dataset.ans;toast(st.ans==='emanet'?'Kurye paketi Yıldız Bakkal\'a bırakacak. Alıcı PIN ile alacak.':st.ans==='kapici'?'Kurye kapıcıya fotoğraflı teslim edecek.':'Kurye kapıya geliyor.');go('takip');return}
+if(t.dataset.stop){const x=PLANS.splice(+t.dataset.stop,1)[0];toast('Planlı gönderi durduruldu: '+x.r);go('home');return}
 if(t.dataset.qm){toast('Kuryeye iletildi: "'+t.dataset.qm+'". Kurye durunca görecek.');return}
 if(t.dataset.rate){st.rate=+t.dataset.rate;go('teslim');return}
 if(t.id==='raise'){st.offer+=20;st.raised=true;st.offers=st.offers.map(o=>o.p<st.offer?{...o,p:st.offer,why:'yeni teklifini kabul etti'}:o);go('ara');return}
