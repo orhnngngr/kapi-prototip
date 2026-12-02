@@ -165,6 +165,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 @media(max-width:420px){.phone{width:calc(100vw - 24px);height:680px;border-radius:36px;padding:8px}.scr{border-radius:30px}.grid4{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
 
+
+/* hizalama düzeltmeleri */
+.sum div{align-items:flex-start}
+.sum div span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.sum div span:last-child{flex:none;text-align:right;padding-left:8px}
+.sum small{display:block;color:#5d677d;font-size:11.5px;line-height:1.35;margin-top:1px}
+.body{scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.opt .t,.offer .t,.tg .t{min-width:0}
+.opt .t small{display:block;overflow-wrap:anywhere}
+.chip{max-width:100%;text-align:left}
 /* mobil: uygulama tam ekran, gerçek uygulama gibi */
 @media(max-width:600px){
 nav .wrap{min-height:56px;padding-block:8px}
@@ -335,7 +346,7 @@ const vq=v=>{const c=cf(v);return Math.round((vp(v,km()+c.xk)+TS[st.type][0]+ws(
 const vq0=v=>Math.round((vp(v)+TS[st.type][0]+ws())/5)*5;
 const rec=v=>ok(v)&&!(st.type==='Pasta'&&v.k==='bisiklet')&&!(st.type==='Elektronik'&&v.k==='yaya');
 const cheap=()=>{const v=V.find(rec);return v?vq(v):0};
-const estHtml=()=>{const v=V.find(rec);if(!v)return '<p class="warn">Bu paket için uygun araç yok.</p>';const t=TS[st.type];return '<div class="sum"><div><span>'+v.n+' ile '+km()+' km</span><span>'+tl(Math.round(vp(v)/5)*5)+'</span></div><div><span>Paket türü'+(t[1]?' · '+t[1]:'')+'</span><span>'+(t[0]?'+'+tl(t[0]):'—')+'</span></div><div><span>Ağırlık · '+st.kg+' kg</span><span>'+(ws()?'+'+tl(ws()):'—')+'</span></div>'+(vq(v)-toll(v)>vq0(v)?'<div><span>Yol ve hava · '+condTxt()+'</span><span>+'+tl(vq(v)-toll(v)-vq0(v))+'</span></div>':'')+(toll(v)?'<div><span>Köprü/tünel geçişi'+rnote(v)+'</span><span>+'+tl(toll(v))+'</span></div>':'')+'<div class="tot"><span>Önerilen fiyat</span><span>'+tl(vq(v))+'</span></div></div>'+(C.w!=='acik'&&!car(v)?'<p class="tip">Hava farkının tamamı kuryeye gider.</p>':'')};
+const estHtml=()=>{const v=V.find(rec);if(!v)return '<p class="warn">Bu paket için uygun araç yok.</p>';const t=TS[st.type];return '<div class="sum"><div><span>'+v.n+' ile '+km()+' km</span><span>'+tl(Math.round(vp(v)/5)*5)+'</span></div><div><span>Paket türü'+(t[1]?'<small>'+t[1]+'</small>':'')+'</span><span>'+(t[0]?'+'+tl(t[0]):'—')+'</span></div><div><span>Ağırlık · '+st.kg+' kg</span><span>'+(ws()?'+'+tl(ws()):'—')+'</span></div>'+(vq(v)-toll(v)>vq0(v)?'<div><span>Yol ve hava<small>'+condTxt()+'</small></span><span>+'+tl(vq(v)-toll(v)-vq0(v))+'</span></div>':'')+(toll(v)?'<div><span>Köprü/tünel geçişi<small>'+rnote(v).replace(' · ','')+'</small></span><span>+'+tl(toll(v))+'</span></div>':'')+'<div class="tot"><span>Önerilen fiyat</span><span>'+tl(vq(v))+'</span></div></div>'+(C.w!=='acik'&&!car(v)?'<p class="tip">Hava farkının tamamı kuryeye gider.</p>':'')};
 const price=()=>{const v=V.find(x=>x.k===st.veh);let p=vq(v);if(st.ex)p*=1.4;if(st.ex&&st.nod)p+=60;return Math.round(p/5)*5};
 const total=()=>(st.picked?st.picked.p:price())+ins()+st.extra;
 const sb='<div class="sb"><span>11:42</span><span>5G ▮▮▮</span></div>';
