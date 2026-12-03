@@ -86,6 +86,7 @@ async def musteri(b, mobile):
     await pg.close()
     pg = await new(b, mobile, "musteri.html")
     s = pg.locator('#scr')
+    await click(s, '#ucak'); await scroll_all(pg, "müşteri", "uçak kargo", mobile); await click(s, '#ucok')
     await click(s, '#ozel'); await scroll_all(pg, "müşteri", "özel kurye", mobile)
     await click(s, '[data-ozh="8"]'); await click(s, '#ozok'); await click(s, '#ozadd'); await scroll_all(pg, "müşteri", "özel kurye ayarlandı", mobile)
     await click(s, '#again')
