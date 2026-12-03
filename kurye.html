@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-1215">
+<meta name="kapi-surum" content="2026-12-03-1230">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -251,7 +251,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 12:15</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 12:30</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -285,6 +285,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <section class="band" id="sss"><div class="wrap" style="max-width:860px">
 <h2>Sık sorulanlar</h2>
 <div style="margin-top:16px">
+<details><summary>Konumum ne zaman kaydedilir?</summary><p>Sadece uygulamada çevrimiçiyken. İş sırasındaki rota, duruşlar ve buluşmalar kara kutuya yazılır; bu kayıt hem müşteri itirazında seni korur hem de platformun kötüye kullanılmasını önler. Uygulama dışı paket ya da eşya taşımak sözleşmeye göre yasaktır ve hesap kalıcı kapanır. Çevrimdışıyken konumun alınmaz.</p></details>
 <details><summary>Hakedişim yasal olarak nasıl ödenir?</summary><p>Şahıs şirketin varsa her hafta e-Arşiv faturanı uygulama senin adına hazırlar, sen onaylarsın. Esnaf muaflığın varsa (vergiden muaf esnaf belgesi) gider pusulası düzenlenir. İkisi de yoksa başvuruda "yardım et" de, muhasebeci ortağımız kurulumda yardım eder. Belge olmadan ödeme yapılmaz.</p></details>
 <details><summary>Ödemem ne zaman yatar?</summary><p>Tamamlanan işlerin kazancı ertesi iş günü IBAN'ına yatar. KAPI'da nakit yok: müşteri kartla öder, kapıda para almazsın. Biri nakit vermeye çalışırsa alma, uygulamadan bildir.</p></details>
 <details><summary>Vardiya ya da minimum saat var mı?</summary><p>Yok. Çevrimiçi anahtarını açtığında iş gelir, kapattığında gelmez. İstediğin saatte çalışırsın. Tek sınır güvenliğin için: <span id="kYor">4 saat kesintisiz çalışınca 15 dk mola istenir, günde 10 saati doldurunca yeni iş gelmez</span>. Bekleme de çalışmadan sayılır.</p></details>
@@ -346,7 +347,7 @@ ${QS.map((q,i)=>'<div class="q"><b>'+q[0]+'</b>'+q[1].map((o,j)=>'<label><input 
 </div><div class="foot"><button class="go" data-go="onay" ${all?'':'disabled'}>Gönder</button></div>`},
 onay:()=>{later(()=>{st.scr='ana';go('ana')},2600);return sb+hd('Başvurun alındı')+bar(3)+`<div class="body" style="text-align:center"><div class="spin"></div><p><b>Belgelerin kontrol ediliyor</b></p><p class="tip">Gerçekte bu adım 24 saat içinde biter. Prototipte birkaç saniye.</p></div>`},
 ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<button class="sos" id="sos">SOS</button>'+hd('Merhaba '+st.name.split(' ')[0])+`<div class="body">
-<div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(tired()==='gun'?'Günlük sınır doldu, yeni iş gelmiyor':tired()==='mola'?'Moladasın: yeni iş gelmiyor':tired()?'Mola zamanı: yeni iş gelmiyor':j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
+<div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(tired()==='gun'?'Günlük sınır doldu, yeni iş gelmiyor':tired()==='mola'?'Moladasın: yeni iş gelmiyor':tired()?'Mola zamanı: yeni iş gelmiyor':j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar. Çevrimiçiyken konumun kaydedilir (kara kutu ve güvenlik); kapalıyken takip yok.'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
 <div class="msg"><b>Yol durumu:</b> Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza. Yağmur farkı işlerde kesintisiz senin. Valilik yasağı yok; ilan edilirse yeni işler otomatik durur, aktif işin için destek seni arar.</div>
 <div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
 ${fatCard()}
