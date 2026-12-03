@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-1130">
+<meta name="kapi-surum" content="2026-12-03-1215">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -215,7 +215,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">İstanbul içinde yaya kuryeden panelvana kadar. Fiyatı sen teklif et ya da sabit fiyatla hemen gönder. Kurye paketi fotoğrafla alır, alıcı PIN ile teslim alır, numaralar hiçbir zaman paylaşılmaz.</p>
 <div class="badges"><span class="plate">Fiyat baştan belli</span><span class="plate">Her gönderi sigortalı</span><span class="plate">Canlı takip</span><span class="plate">Numaralar gizli</span></div>
 <div class="cta"><a class="btn y" href="#uygulama" id="ctaTry">Uygulamayı dene</a><a class="btn w" href="kurye.html">Kurye olarak başvur</a></div>
-<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 11:30</b></p>
+<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 12:15</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -399,11 +399,11 @@ paket:()=>sb+hd('Paket','home')+bar(1)+`<div class="body">
 <div class="lbl">Tür <span style="font-weight:400">· bu ağırlığa uygun olanlar</span></div><div class="chips" id="chips">${chipsHtml()}</div><p class="tip" id="tnote">${st.tnote||''}</p>
 <div class="lbl">Beyan değeri (TL)</div><div class="fld"><input id="val" type="number" inputmode="numeric" min="0" value="${st.val}"></div>
 <p class="tip">${st.val>2500?'2.500 TL üstü için ek sigorta: '+tl(ins()):'2.500 TL\'ye kadar teminat fiyata dahil.'}</p>
-<label class="tg" style="background:#fff;border-color:${st.nb?'#d6dce8':'#e7b4b0'};cursor:pointer;margin-top:10px"><input type="checkbox" id="nb" ${st.nb?'checked':''} style="width:22px;height:22px;accent-color:#1f48a8;flex:none"><span class="t"><b>Pakette yasaklı ürün yok</b><small style="color:#5d677d">${KURAL.yasakli.join(' · ')}. Kurye paketi alırken içeriğe bakabilir; şüphelenirse taşımayı reddeder, ücret iade edilmez.</small></span></label>
+<label class="tg" style="background:#fff;border-color:${st.nb?'#d6dce8':'#e7b4b0'};cursor:pointer;margin-top:10px"><input type="checkbox" id="nb" ${st.nb?'checked':''} style="width:22px;height:22px;accent-color:#1f48a8;flex:none"><span class="t"><b>Pakette yasaklı ürün yok</b><small style="color:#5d677d">${KURAL.yasakli.join(' · ')}. Kurye paketi alırken içeriğe bakabilir; şüphelenirse taşımayı reddeder. Bu durumda kuryenin yol ücreti blokeden kesilir. Yasaklı ürün gönderen hesap kapatılır, ağır durumlarda yetkililere bildirilir.</small></span></label>
 <div class="lbl">Fiyat</div><div id="est">${estHtml()}</div>
 <div class="tg" style="background:#fff;border-color:#d6dce8"><span class="t"><b>Fiyatı ben belirleyeyim</b><small style="color:#5d677d">Kuryeler kabul eder ya da karşı teklif verir</small></span><input class="sw" type="checkbox" id="own" ${st.mode==='teklif'?'checked':''} aria-label="Fiyatı ben belirleyeyim"></div>
 ${st.mode==='teklif'?(()=>{const mn=Math.ceil(cheap()*0.8/5)*5;if(st.offer==null)st.offer=Math.round(cheap()*0.94/10)*10;return '<div class="lbl">Teklifin (TL)</div><div class="fld"><input id="offer" type="number" inputmode="numeric" value="'+st.offer+'"></div>'+(st.offer<mn?'<p class="warn">En az '+tl(mn)+' teklif edebilirsin.</p>':'<p class="tip">Alt sınır '+tl(mn)+'. Seçeceğin araca göre önerilen fiyat değişebilir.</p>')})():''}
-</div><div class="foot"><button class="go" data-go="arac" ${st.nb?'':'disabled'}>${st.nb?'':'Yasaklı ürün onayı gerekli · '}Devam · ${st.mode==='teklif'?'teklifin '+tl(st.offer):tl(cheap())+'\'den'}</button></div>`,
+</div><div class="foot"><button class="go" data-go="arac" ${st.nb?'':'disabled'}>${st.nb?'Devam · '+(st.mode==='teklif'?'teklifin '+tl(st.offer):tl(cheap())+'\'den'):'Önce yasaklı ürün onayını ver'}</button></div>`,
 arac:()=>{if(!ok(V.find(v=>v.k===st.veh))){const f=V.find(ok);if(f)st.veh=f.k}return sb+hd('Araç seç','paket')+bar(2)+`<div class="body">
 ${condBox()}
 ${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg></span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
