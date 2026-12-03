@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-1545b">
+<meta name="kapi-surum" content="2026-12-03-2230">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -320,10 +320,10 @@ V.ekip=()=>`<div class="top"><div><h1>Ofis ve ekip</h1><p>Herkes sadece işinin 
 // ---------- map
 function drawMap(){const m=$('#map');if(!m)return;const W=m.clientWidth,H=m.clientHeight,sx=W/800,sy=H/460;let s=`<svg viewBox="0 0 ${W} ${H}"><path d="M${330*sx} 0 C${300*sx} ${120*sy} ${360*sx} ${230*sy} ${320*sx} ${330*sy} S${300*sx} ${430*sy} ${330*sx} ${H} L${380*sx} ${H} C${350*sx} ${400*sy} ${400*sx} ${300*sy} ${380*sx} ${200*sy} S${370*sx} ${60*sy} ${390*sx} 0Z" style="fill:light-dark(#cfe0f5,#13294d)"/>`;
 s+=`<g style="stroke:light-dark(#ffffff,#1a2a46)" stroke-width="6" fill="none"><path d="M0 ${110*sy}H${W}M0 ${250*sy}H${W}M0 ${390*sy}H${W}M${120*sx} 0V${H}M${560*sx} 0V${H}M${720*sx} 0V${H}"/></g>`;
-for(const[k,[x,y]]of Object.entries(ZONES))s+=`<text x="${x*sx}" y="${y*sy-28}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--muted)" font-family="Inter" style="paint-order:stroke;stroke:light-dark(#e9eef6,#0e1a2e);stroke-width:4px">${k}</text>`;
 seed=11;for(let i=0;i<26;i++){const z=Object.values(ZONES)[i%6],busy=i%3!==0,x=(z[0]+(rnd()-.5)*140)*sx,y=(z[1]+(rnd()-.5)*90)*sy,cx=x+Math.sin(st.t/9+i)*6*busy,cy=y+Math.cos(st.t/11+i)*5*busy;s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${busy?'var(--co)':'var(--grn)'}" stroke="var(--bg)" stroke-width="2"/>`}
-s+=`<rect x="${600*sx-8}" y="${260*sy-8}" width="16" height="16" rx="4" fill="var(--y)" stroke="#0c1426" stroke-width="2"/><rect x="${430*sx-8}" y="${300*sy-8}" width="16" height="16" rx="4" fill="var(--y)" stroke="#0c1426" stroke-width="2"/>`;
+s+=`<rect x="${610*sx-8}" y="${350*sy-8}" width="16" height="16" rx="4" fill="var(--y)" stroke="#0c1426" stroke-width="2"/><rect x="${420*sx-8}" y="${385*sy-8}" width="16" height="16" rx="4" fill="var(--y)" stroke="#0c1426" stroke-width="2"/>`;
 if(ALERTS.some(a=>a.act==='assign'))s+=`<circle cx="${455*sx}" cy="${200*sy}" r="${14+Math.sin(st.t/3)*4}" fill="var(--red)" opacity=".2"/><circle cx="${455*sx}" cy="${200*sy}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+for(const[k,[x,y]]of Object.entries(ZONES))s+=`<text x="${x*sx}" y="${y*sy-28}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--muted)" font-family="Inter" style="paint-order:stroke;stroke:light-dark(#e9eef6,#0e1a2e);stroke-width:4px">${k}</text>`;
 m.innerHTML=s+'</svg>'}
 // ---------- kural motoru
 const KLOG=(()=>{try{return JSON.parse(localStorage.getItem('kapi-kural-log')||'[]')}catch(e){return[]}})();

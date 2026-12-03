@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-1545b">
+<meta name="kapi-surum" content="2026-12-03-2230">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -216,7 +216,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">İstanbul içinde yaya kuryeden panelvana kadar. Fiyatı sen teklif et ya da sabit fiyatla hemen gönder. Kurye paketi fotoğrafla alır, alıcı PIN ile teslim alır, numaralar hiçbir zaman paylaşılmaz.</p>
 <div class="badges"><span class="plate">Fiyat baştan belli</span><span class="plate">Her gönderi sigortalı</span><span class="plate">Canlı takip</span><span class="plate">Numaralar gizli</span></div>
 <div class="cta"><a class="btn y" href="#uygulama" id="ctaTry">Uygulamayı dene</a><a class="btn w" href="kurye.html">Kurye olarak başvur</a></div>
-<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 15:45</b></p>
+<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 3 Ara 2026 · 22:30</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -472,7 +472,7 @@ ucak:()=>{const u=st.uc,c=UCS[u.c],ap=EU(st.from)?'İstanbul Havalimanı (IST)':
 <div class="lbl">Uçakla gönderilemez</div><p class="tip" style="margin-top:0">Lityum pil ve powerbank (cihaz içinde değilse), yanıcı sıvı, aerosol ve parfüm, gaz tüpü, mıknatıs, bozulabilir gıda (soğuk zincir yoksa) ve KAPI yasaklı ürün listesindeki her şey. Havayolu paketi X-ray'den geçirir; beyan zorunludur.</p>
 </div><div class="foot"><button class="go" id="ucok">Ön kayıt ol · açılınca haber ver</button></div>`},
 ozelok:()=>{const o=st.oz,v=OZV[o.veh];return sb+hd('Özel kurye ayarlandı')+`<div class="body">
-<div class="card offer"><span class="av">M</span><span class="t"><b>Mert K. · ★ 4,9</b><small>34 ABC 123 · ${v[0]}</small></span><span class="pr">${tl(ozP())}</span></div>
+${(()=>{const K={motor:['Mert K.','4,9','34 ABC 123'],oto:['Selin A.','4,8','34 KPL 58'],minivan:['Can T.','4,9','34 DKM 412'],panel:['Okan B.','4,7','34 PNL 77'],kamyon:['Hasan Y.','4,8','34 KMY 903']}[o.veh];return '<div class="card offer"><span class="av">'+K[0][0]+'</span><span class="t"><b>'+K[0]+' · ★ '+K[1]+'</b><small>'+K[2]+' · '+v[0]+'</small></span>'})()}<span class="pr">${tl(ozP())}</span></div>
 <div class="sum"><div><span>Başlangıç</span><span>${o.start==='simdi'?'şimdi, ~12 dk sonra yanında':'yarın 09:00'}</span></div><div><span>Süre</span><span>${o.h} saat · ${OZH[o.h]} km dahil</span></div><div><span>Kalan süre</span><span>${o.h} sa 0 dk</span></div></div>
 <div class="lbl">İş ekle</div><p class="tip">Süre boyunca alış ve teslim adreslerini buradan eklersin; kurye sırayla yapar. Her teslimde PIN ve fotoğraf yine alınır, kara kutu kaydı tutulur.</p>
 <button class="chip" id="ozadd">+ Teslim ekle</button>${st.ozn?'<p class="tip" style="color:#14915a;font-weight:600">'+st.ozn+' teslim kuyrukta</p>':''}
@@ -517,7 +517,7 @@ if(t.dataset.go){if(t.dataset.go==='home'||t.dataset.go==='paket'||t.dataset.go=
 if(t.dataset.type){st.type=t.dataset.type;st.tnote='';go('paket');return}
 if(t.dataset.veh){st.veh=t.dataset.veh;if(st.pool&&!['motor','oto'].includes(st.veh))st.pool=false;go('arac');return}
 if(t.dataset.spd){st.ex=t.dataset.spd==='ex';st.pool=t.dataset.spd==='pool';if(!st.ex)st.nod=false;if(st.ex)st.mode='sabit';go('arac');return}
-if(t.id==='vadd'){st.via.push(Object.keys(P).find(k=>k!==(st.via.at(-1)||st.to))) ;st.ex=false;st.pool=false;go('home');return}
+if(t.id==='vadd'){st.via.push(Object.keys(P).find(k=>!pts().includes(k))||Object.keys(P).find(k=>k!==(st.via.at(-1)||st.to)));st.ex=false;st.pool=false;go('home');return}
 if(t.dataset.vdel){st.via.splice(+t.dataset.vdel,1);go('home');return}
 if(t.dataset.ext){st.ext[t.dataset.ext]=!st.ext[t.dataset.ext];go('fiyat');return}
 if(t.id==='favadd'){if(!FAV.includes(st.picked.n))FAV.push(st.picked.n);go('teslim');toast(st.picked.n+' favori kuryen oldu. Sonraki gönderilerde önce ona sorulur.');return}
