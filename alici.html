@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-0130">
+<meta name="kapi-surum" content="2026-12-03-1030">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="robots" content="noindex">
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offs
 <script>
 {
 const A=document.getElementById('app');
-const ANS=[['evde','Evdeyim','Kurye kapıya gelsin'],['gec','5 dk geç ineceğim','Kurye bekler, ilk 10 dk ücretsiz'],['kapici','Kapıcıya bırakın','Fotoğraflı teslim'],['emanet','Emanet noktasına bırakın','Yıldız Bakkal · 120 m · PIN ile alırsın']];
+const ANS=[['evde','Evdeyim','Kurye kapıya gelsin'],['gec','5 dk geç ineceğim','Kurye bekler, ilk 10 dk ücretsiz'],['kapici','Kapıcıya bırakın','Fotoğraflı teslim'],['emanet','Anlaşmalı emanet noktasına bırakın','Yıldız Bakkal E-014 · 120 m · nokta kodla onaylar, sen PIN ile alırsın']];
 let s={ph:0,ans:null,code:'',rate:0,tm:null};
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -31,3 +31,47 @@ Yönetim demo hesapları: `yonetici@`, `operasyon@`, `destek@`, `muhasebe@kapi.a
 9. UKOME/Valilik kural tablosunun güncel tutulması (operasyon ekibinin görevi)
 
 Kurgunun tamamı Claude'daki "Kurye Uygulaması — Ürün Kurgusu" dokümanında.
+
+## Yazılımcı notu
+
+Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıcıdaki kontrol sadece kullanıcıya erken haber verir.
+
+### Ana akış (müşteriden kuryenin hesabına)
+
+1. Müşteri alış ve teslim adreslerini girer (çoklu durakta en fazla 20). Paket türü, ağırlık ve beyan değerini yazar, yasaklı ürün onayını verir.
+2. Sunucu kural motorundan geçirir. Uymayan araç gri gelir, nedeni yazar. Fiyatı hesaplar: mesafe, tür, ağırlık, hava, trafik, yoğunluk (toplam artış en fazla %50) ve geçiş ücreti.
+3. Müşteri hızı (Havuz, Standart, Express), ek hizmetleri ve sabit fiyatla teklif arasında seçim yapar.
+4. Ödeme kuruluşu toplamın %20 fazlasını **ön provizyon** olarak bloke eder. Bloke olmazsa sipariş açılmaz.
+5. Eşleşme yapılır: önce favori kurye (30 sn), sonra en uygun 3 kurye (15 sn).
+6. Kurye alışa gider. Canlı takip açılır. Alıcıya WhatsApp'tan takip linki gider.
+7. Alışta GPS kontrolü (alış noktasına yakınlık) ve alış fotoğrafı alınır. Kurye paketi reddedebilir.
+8. Teslimde GPS kontrolü yapılır: işaretli noktaya 300 m'den uzaksa sapma akışı başlar. Teslim PIN ve fotoğrafla, emanet noktasında ise nokta kodu ve fotoğrafla kapanır.
+9. Ödeme kesinleşir: gerçek tutar çekilir, kalan bloke serbest bırakılır. Kara kutu kaydı kilitlenir.
+10. Ertesi iş günü kurye hakedişleri FAST ile toplu ödenir. Fatura belgesi (e-Arşiv ya da muafiyet) olmayan kuryenin ödemesi bekletilir.
+
+### Veritabanı (temel tablolar)
+
+| Tablo | Zorunlu alanlar |
+|---|---|
+| orders | order_id, customer_id, courier_id, vehicle_type, speed (pool/std/express), status, initial_price, final_price, blocked_amount, waiting_fee, extra_km_fee, toll_total, extras (json), otp_code, created_at |
+| order_stops | stop_id, order_id, seq, kind (pickup/drop), planned_lat_lng, actual_lat_lng, gps_distance_m, photo_url, otp_ok, arrived_at, done_at |
+| couriers | courier_id, vehicle_type, vehicle_plate, p1_license_url, tax_status (e-arsiv/muaf/eksik), tax_doc_url, iban, is_online, current_lat_lng, daily_work_minutes, continuous_minutes, rating |
+| customers | customer_id, type (bireysel/isletme), rating_by_couriers, verified_phone, invoice_pref (ay_sonu/tek), card_token |
+| favorites | customer_id, courier_id, created_at |
+| drop_points | point_id, name, contract_no, lat_lng, open_hours, is_active |
+| blackbox_events | event_id, order_id, ts, kind, payload (json), hash. Sadece ekleme yapılır, güncelleme ve silme yok |
+| transactions | tx_id, order_id, pos_auth_code, blocked_amount, captured_amount, released_amount, platform_commission, courier_net, payout_status |
+| rules | key, value (json), changed_by, changed_at. Kural motoru tablosu, her değişiklik kayıtlı |
+
+### Servisler ve entegrasyonlar
+
+- **Harita ve rota:** Google Routes API ya da Yandex. Trafik, rota, ETA ve geçiş tespiti (köprü ya da tünel geçilip geçilmediği) için.
+- **Hava durumu:** Meteoroloji ya da ticari bir hava API'si.
+- **Ödeme:** iyzico ya da PayTR pazaryeri. Ön provizyon, kısmi çekim, iade ve alt üye (kurye) hakediş özellikleri lazım.
+- **Toplu ödeme:** banka FAST/EFT toplu talimat dosyası ya da ödeme kuruluşunun payout API'si.
+- **e-Fatura / e-Arşiv:** GİB entegratörü (ay sonu toplu fatura, gönderi başı fatura, kurye adına e-Arşiv taslağı).
+- **Maskeli arama:** sanal santral (numara gizleme).
+- **WhatsApp:** WhatsApp Business API (gönderi kodu ile durum sorgulama, alıcıya takip linki).
+- **SMS / OTP:** yüksek değerli ilk gönderide telefon doğrulaması.
+- **Bildirim:** Firebase Cloud Messaging.
+- **Uygulama:** Flutter (kurye ve müşteri). Çevrimdışı PIN doğrulama ve fotoğraf kuyruğu kurye uygulamasında yerel tutulur.

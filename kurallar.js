@@ -5,19 +5,26 @@
 const VARSAYILAN={
   surum:1,
   arac:{
-    yaya:    {ad:'Yaya kurye', maxKg:2,    maxKm:2,  bogaz:false, kar:false, valilik:true},
-    bisiklet:{ad:'Bisiklet',   maxKg:5,    maxKm:10, bogaz:false, kar:false, valilik:true},
-    motor:   {ad:'Motor',      maxKg:20,   maxKm:0,  bogaz:true,  kar:true,  karMaxKm:8, valilik:true},
-    oto:     {ad:'Otomobil',   maxKg:150,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
-    minivan: {ad:'Minivan',    maxKg:300,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
-    panel:   {ad:'Panelvan',   maxKg:800,  maxKm:0,  bogaz:true,  kar:true,  valilik:false},
-    kamyon:  {ad:'Kamyon (3,5 t+)', maxKg:5000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true}
+    yaya:    {ad:'Yaya kurye', maxKg:2,    maxKm:2,  bogaz:false, kar:false, valilik:true,  avrasya:false},
+    bisiklet:{ad:'Bisiklet',   maxKg:5,    maxKm:10, bogaz:false, kar:false, valilik:true,  avrasya:false},
+    motor:   {ad:'Motor',      maxKg:20,   maxKm:0,  bogaz:true,  kar:true,  karMaxKm:8, valilik:true, avrasya:true},
+    oto:     {ad:'Otomobil',   maxKg:150,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
+    minivan: {ad:'Minivan',    maxKg:300,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
+    panel:   {ad:'Panelvan',   maxKg:800,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:false},
+    kamyon:  {ad:'Kamyon (3,5 t+)', maxKg:5000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false}
   },
   agirYasak:[[6,10],[16,22]],
-  gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli',arac:'FSM Köprüsü'},
+  gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli (karda)',arac:'FSM Köprüsü',hafif:'FSM Köprüsü'},
+  /* Tek yön geçiş ücretleri (TL). Köprüler: 1 Ocak 2026 tarifesi. Avrasya: 2026 tarifesi.
+     Yap-işlet-devret geçişlerinde yıl içinde ikinci güncelleme olabilir; panelden güncellenir.
+     Ağır vasıta YSS tutarı örnektir, sınıfa göre doğrulanacak. */
+  ucret:{fsm:{motor:25,oto:59,hafif:75},avrasya:{motor:257,oto:330,minibus:495},yss:{agir:260}},
+  /* Avrasya Tüneli: yalnız otomobil, minibüs ve motosiklet; 2,8 m yükseklik sınırı. Yüksek tavanlı panelvan girmez.
+     15 Temmuz: 1. sınıf; FSM: 1. ve 2. sınıf; 3-5. sınıf ve tehlikeli madde Yavuz Sultan Selim zorunlu. */
   yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8},
   yasakli:['Silah, mermi, bıçak','İlaç ve reçeteli ürün','Nakit para, altın, döviz','Yanıcı, patlayıcı, gaz tüpü','Uyuşturucu ve yasa dışı her şey','Canlı hayvan','Alkol ve tütün (yaş doğrulaması olmadan)'],
-  musteri:{onOdemeAlti:3.5,yuksekDeger:5000}
+  musteri:{onOdemeAlti:3.5,yuksekDeger:5000,provizyon:20},
+  emanet:[{kod:'E-014',ad:'Yıldız Bakkal',m:120},{kod:'E-022',ad:'Moda Kırtasiye',m:260}]
 };
 const ANAHTAR='kapi-kural';
 function oku(){try{const s=JSON.parse(localStorage.getItem(ANAHTAR)||'null');if(s&&s.surum===VARSAYILAN.surum)return birlestir(VARSAYILAN,s)}catch(e){}return JSON.parse(JSON.stringify(VARSAYILAN))}
