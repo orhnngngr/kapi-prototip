@@ -117,7 +117,13 @@ async def kurye(b, mobile):
     await click(s, '#snap'); await click(s, '#aldim'); await pg.wait_for_timeout(2300)
     await snap(pg, "kurye", "adres değişikliği", mobile); await click(s, '[data-a=ok]')
     await click(s, '#vardim'); await click(s, '#devx'); await snap(pg, "kurye", "adres sapması", mobile); await click(s, '.sheet [data-g]'); await click(s, '#sig'); await scroll_all(pg, "kurye", "teslim noktası (sinyal yok)", mobile)
-    await click(s, '#emanet'); await snap(pg, "kurye", "emanet", mobile); await click(s, '[data-a=ok]')
+    if await s.locator('#cashok').count():
+        await click(s, '#cashok'); await snap(pg, "kurye", "nakit tahsil", mobile)
+        pin = (await s.locator('p.tip', has_text='Örnek PIN').inner_text()).split(':')[1].strip()
+        for i, d in enumerate(pin): await s.locator('[data-pin]').nth(i).fill(d)
+        await click(s, '#teslim')
+    else:
+        await click(s, '#emanet'); await snap(pg, "kurye", "emanet", mobile); await click(s, '[data-a=ok]')
     await scroll_all(pg, "kurye", "teslim edildi", mobile)
     await click(s, '[data-mr="2"]'); await click(s, '[data-mrt="Beklettiler"]'); await scroll_all(pg, "kurye", "müşteriyi puanla", mobile)
     await click(s, '#bbx'); await snap(pg, "kurye", "kara kutu", mobile); await click(s, '[data-x]')

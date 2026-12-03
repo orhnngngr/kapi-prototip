@@ -24,6 +24,7 @@ const VARSAYILAN={
   yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8},
   yasakli:['Silah, mermi, bıçak','İlaç ve reçeteli ürün','Nakit para, altın, döviz','Yanıcı, patlayıcı, gaz tüpü','Uyuşturucu ve yasa dışı her şey','Canlı hayvan','Alkol ve tütün (yaş doğrulaması olmadan)'],
   musteri:{onOdemeAlti:3.5,yuksekDeger:5000,provizyon:20},
+  nakit:{max:1000,kuryeBorc:500,minIs:50},
   emanet:[{kod:'E-014',ad:'Yıldız Bakkal',m:120},{kod:'E-022',ad:'Moda Kırtasiye',m:260}]
 };
 const ANAHTAR='kapi-kural';

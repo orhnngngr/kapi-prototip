@@ -41,7 +41,7 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 1. Müşteri alış ve teslim adreslerini girer (çoklu durakta en fazla 20). Paket türü, ağırlık ve beyan değerini yazar, yasaklı ürün onayını verir.
 2. Sunucu kural motorundan geçirir. Uymayan araç gri gelir, nedeni yazar. Fiyatı hesaplar: mesafe, tür, ağırlık, hava, trafik, yoğunluk (toplam artış en fazla %50) ve geçiş ücreti.
 3. Müşteri hızı (Havuz, Standart, Express), ek hizmetleri ve sabit fiyatla teklif arasında seçim yapar.
-4. Ödeme kuruluşu toplamın %20 fazlasını **ön provizyon** olarak bloke eder. Bloke olmazsa sipariş açılmaz.
+4. Ödeme yöntemi seçilir: kart, KAPI cüzdanı ya da nakit (gönderen alışta ya da alıcı teslimde öder). Kart ve cüzdanda toplamın %20 fazlası **ön provizyon** olarak ayrılır; bloke olmazsa sipariş açılmaz. Nakit en fazla 1.000 TL; kurye nakdi alır, komisyon kuryenin cüzdanına borç yazılır ve kartlı hakedişinden düşülür. Borç 500 TL'yi aşan kuryeye nakit iş düşmez (Lalamove modeli).
 5. Eşleşme yapılır: önce favori kurye (30 sn), sonra en uygun 3 kurye (15 sn).
 6. Kurye alışa gider. Canlı takip açılır. Alıcıya WhatsApp'tan takip linki gider.
 7. Alışta GPS kontrolü (alış noktasına yakınlık) ve alış fotoğrafı alınır. Kurye paketi reddedebilir.
