@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-1030">
+<meta name="kapi-surum" content="2026-12-03-1130">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -251,7 +251,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 10:30</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 11:30</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -302,7 +302,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 {
 const S=document.getElementById('scr');
 const VEH=['Yaya','Bisiklet','Motor','Otomobil','Minivan','Panelvan'];
-const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap']];
+const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['src','SRC belgesi','Motorlu araçlar için · Motokurye SRC ya da ilgili tür · zorunlu'],['psiko','Psikoteknik belgesi','Motorlu araçlar için · geçerlilik tarihi okunur olsun · zorunlu'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap']];
 const QS=[['Müşteri sözlü olarak "şuraya da uğrar mısın" derse?',['Ücretsiz uğrarım','"Lütfen uygulamadan isteyin" mesajını gönderirim','İşi iptal ederim'],1],['Express taşırken yolda aldığın paketi ne zaman teslim edersin?',['Hemen, yol üstündeyse','Express teslim edildikten sonra','Müşteri ararsa'],1],['Teslim için ne gerekir?',['Sadece fotoğraf','Fotoğraf ve alıcının PIN kodu','Alıcının imzası'],1]];
 const JOBS=[
 {id:'A',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',pkg:'Çiçek · 3 kg',km:6.6,ex:false,offer:130,sug:140,pin:'4821',msg:'Kapı kodu 1234',ans:'Evdeyim',reg:'Lale Çiçekçilik · hafta içi her gün bu saatte',road:'Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza',route:'Kaza nedeniyle alternatif rota, +0,5 km. Motor trafikten az etkilenir.',rain:0,toll:0,mp:4.8,mn:46},
@@ -336,7 +336,7 @@ basvuru:()=>sb+hd('Kurye başvurusu')+bar(0)+`<div class="body">
 <p class="tip">Numaran müşterilere hiçbir zaman gösterilmez.</p>
 <div class="lbl">Aracın</div><div class="chips">${VEH.map(v=>'<button class="chip'+(v===st.veh?' on':'')+'" data-veh="'+v+'">'+v+'</button>').join('')}</div>
 </div><div class="foot"><button class="go" data-go="belge">Devam</button></div>`,
-belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
+belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1','src','psiko'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
 <p class="tip" style="margin-bottom:8px">${st.veh} ile çalışmak için ${need.length} belge gerekli. Fotoğraf seç ya da örnek yükle.</p>
 ${need.map(d=>'<div class="card"><span class="t"><b>'+d[1]+'</b><small>'+d[2]+'</small></span><label class="up'+(st.docs[d[0]]?' ok':'')+'">'+(st.docs[d[0]]?'Yüklendi ✓':'Yükle')+'<input type="file" accept="image/*,.pdf" data-doc="'+d[0]+'" hidden></label></div>').join('')}
 <button class="chip" id="fill" style="margin-top:4px">Hepsine örnek yükle</button>
@@ -350,6 +350,7 @@ ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<butto
 <div class="msg"><b>Yol durumu:</b> Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza. Yağmur farkı işlerde kesintisiz senin. Valilik yasağı yok; ilan edilirse yeni işler otomatik durur, aktif işin için destek seni arar.</div>
 <div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
 ${fatCard()}
+${st.online&&!st.ozAcc?'<div class="card" style="border-color:#c9d6f3;background:#eef3ff"><b>Özel kurye talebi</b><div class="tip" style="margin:4px 0 8px">Lale Çiçekçilik · yarın 09:00–17:00 · Motor · 8 saat, 120 km dahil · sadece onun işleri</div><div class="sum" style="margin:0 0 8px"><div><span>Garanti kazancın</span><span><b>'+tl(Math.round(2800*0.85))+'</b></span></div><div><span>Aşan km</span><span>'+tl(Math.round(9*0.85*10)/10)+'/km senin</span></div></div><div class="row"><button class="go out" id="ozNo">Geç</button><button class="go" id="ozYes">Kabul et</button></div><p class="tip">Bu işletmeye bu ay 2 gün özel kurye oldun (en fazla 8). Mola süresi pakete dahil.</p></div>':''}
 ${st.online?'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>Yoğunluk haritası</b><span class="tip">şimdi</span></div><svg viewBox="0 0 320 120" style="width:100%;height:auto;display:block;margin-top:6px;border-radius:10px;background:#eef2f8" role="img" aria-label="Yoğun bölgeler"><path d="M200 0 C185 40 230 80 210 120 L320 120 L320 0Z" fill="#dbe6f5"/><circle cx="250" cy="90" r="34" fill="#b3261e" opacity=".28"/><circle cx="290" cy="50" r="26" fill="#c98a00" opacity=".3"/><circle cx="235" cy="35" r="20" fill="#c98a00" opacity=".22"/><circle cx="90" cy="45" r="28" fill="#c98a00" opacity=".25"/><circle cx="250" cy="90" r="5" fill="#b3261e"/><circle cx="290" cy="50" r="5" fill="#c98a00"/><circle cx="90" cy="45" r="5" fill="#c98a00"/><text x="196" y="112" font-size="11" fill="#0c1426">Kadıköy ×1,2</text><text x="252" y="30" font-size="11" fill="#0c1426">Ataşehir ×1,1</text><text x="58" y="85" font-size="11" fill="#0c1426">Levent ×1,1</text></svg><p class="tip">Yoğun bölgelerde fiyat yükselir, farkın %85\'i senin. Yoğunluk 15 dk\'da bir güncellenir; boşa yol yapma diye gösteriyoruz, zorunlu değil.</p></div>':''}
 <div class="msg"><b>Ferdi kaza sigortan aktif.</b> İş sırasında olan kazaları karşılar, primini KAPI öder.</div>
 <div class="lbl">Bölgem (mahallenin kuryesi)</div><div class="fld"><select id="bolge">${['Üsküdar','Kadıköy','Ataşehir','Ümraniye'].map(x=>'<option'+(x===st.bolge?' selected':'')+'>'+x+'</option>').join('')}</select></div><p class="tip">${st.bolge} esnafının işleri önce sana gelir · 12 düzenli esnaf, bu hafta 41 iş.</p>
@@ -403,6 +404,8 @@ if(t.dataset.veh){st.veh=t.dataset.veh;go('basvuru');return}
 if(t.dataset.fisdemo){const c=st.cr[+t.dataset.fisdemo];c.up=1;c.dur='Fiş alındı · 24 saatte onay';go('ana');return}
 if(t.dataset.tab){st.tab=t.dataset.tab;go('ana');return}
 if(t.id==='fill'){DOCS.forEach(d=>st.docs[d[0]]=1);go('belge');return}
+if(t.id==='ozYes'){st.ozAcc=1;go('ana');toast('Yarın 09:00 Lale Çiçekçilik özel kurye işi takvimine eklendi.');return}
+if(t.id==='ozNo'){st.ozAcc=1;go('ana');toast('Talep geçildi. Puanın etkilenmez.');return}
 if(t.id==='molaBas'){st.mola=true;go('ana');toast(Y().molaDk+' dk mola başladı. İş teklifleri durdu.');return}
 if(t.id==='molaBit'){st.mola=false;st.cont=0;go('ana');toast('Mola bitti, işler yeniden geliyor.');return}
 if(t.id==='saatIleri'){st.work=Math.round((st.work+1)*10)/10;st.cont=Math.round((st.cont+1)*10)/10;go('ana');return}
