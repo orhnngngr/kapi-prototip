@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1">
+<meta name="kapi-surum" content="2026-12-05-1.1b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -140,6 +140,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .crash b{font:800 30px "Barlow Semi Condensed",sans-serif}.crash .n{font:800 64px "Barlow Semi Condensed",sans-serif;margin:8px 0}
 .crash button{width:100%;min-height:52px;border-radius:14px;font:700 16px Inter,sans-serif;margin-top:10px;cursor:pointer;border:0}
 .vbar{display:flex;gap:6px;margin-bottom:8px}.vbar button{flex:1}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vbtn{background:#fff;border:1.5px solid #dfe4ee;border-radius:12px;padding:6px 4px 8px;cursor:pointer;font:600 12px Inter,sans-serif;color:#0c1426;display:flex;flex-direction:column;align-items:center;gap:2px}.vbtn svg{width:100%;height:auto;max-height:44px}.vbtn.on{border-color:#1f48a8;background:#eef3ff;box-shadow:0 0 0 2px rgba(31,72,168,.15)}.scr.dk .vbtn{background:#121d33;border-color:#24324e;color:#e8edf7}
 .sheet{position:absolute;inset:0;background:rgba(12,20,38,.45);display:flex;align-items:flex-end}
 .sheet .in{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px}
 .stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
@@ -265,7 +266,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1 · 5 Ara 2026</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1b · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -313,6 +314,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <footer class="band"><div class="wrap"><span class="plate" style="background:var(--co2);box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;font-size:20px">KAPI</span><span>Kurye destek: kurye@kapi.app (örnek)</span><a href="musteri.html" style="color:#fff">Müşteri sayfası</a></div></footer>
 
 <script src="kurallar.js"></script>
+<script src="araclar.js"></script>
 <script>
 {
 const S=document.getElementById('scr');
@@ -359,7 +361,7 @@ basvuru:()=>sb+hd('Kurye başvurusu')+bar(0)+`<div class="body">
 <div class="lbl">Ad soyad</div><div class="fld"><input id="name" value="${st.name}" autocomplete="name"></div>
 <div class="lbl">Telefon</div><div class="fld"><input id="phone" value="${st.phone}" inputmode="tel"></div>
 <p class="tip">Numaran müşterilere hiçbir zaman gösterilmez.</p>
-<div class="lbl">Aracın</div><div class="chips">${VEH.map(v=>'<button class="chip'+(v===st.veh?' on':'')+'" data-veh="'+v+'">'+v+'</button>').join('')}</div>
+<div class="lbl">Aracın</div><div class="vgrid">${VEH.map(v=>{const k={Yaya:'yaya',Bisiklet:'bisiklet',Motor:'motor',Otomobil:'oto',Minivan:'minivan',Panelvan:'panel'}[v];return '<button class="vbtn'+(v===st.veh?' on':'')+'" data-veh="'+v+'" aria-pressed="'+(v===st.veh)+'">'+(window.ARAC?ARAC[k]:'')+'<span>'+v+'</span></button>'}).join('')}</div>
 </div><div class="foot"><button class="go" data-go="belge">Devam</button></div>`,
 belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1','src','psiko'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
 <p class="tip" style="margin-bottom:8px">${st.veh} ile çalışmak için ${need.length} belge gerekli. Fotoğraf seç ya da örnek yükle.</p>

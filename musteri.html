@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1">
+<meta name="kapi-surum" content="2026-12-05-1.1b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #dfe4ee;border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:#0c1426}
 .opt.on{border-color:#1f48a8;box-shadow:0 0 0 2px rgba(31,72,168,.15)}
 .opt.off{opacity:.45;cursor:not-allowed}
-.opt .ic{width:38px;height:38px;border-radius:10px;background:#eef2fa;display:grid;place-items:center;flex:none}
+.opt .ic{width:64px;height:40px;border-radius:10px;background:#eef2fa;display:grid;place-items:center;flex:none;overflow:hidden}.opt .ic svg[viewBox='0 0 96 56']{width:60px;height:35px}
 .opt .t{flex:1}
 .opt .t b{display:block;font-size:15px}
 .opt .t small{color:#5d677d;font-size:12px}
@@ -216,7 +216,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">İstanbul içinde yaya kuryeden panelvana kadar. Fiyatı sen teklif et ya da sabit fiyatla hemen gönder. Kurye paketi fotoğrafla alır, alıcı PIN ile teslim alır, numaralar hiçbir zaman paylaşılmaz.</p>
 <div class="badges"><span class="plate">Fiyat baştan belli</span><span class="plate">Her gönderi sigortalı</span><span class="plate">Canlı takip</span><span class="plate">Numaralar gizli</span></div>
 <div class="cta"><a class="btn y" href="#uygulama" id="ctaTry">Uygulamayı dene</a><a class="btn w" href="kurye.html">Kurye olarak başvur</a></div>
-<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 1.1 · 5 Ara 2026</b></p>
+<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 1.1b · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -300,6 +300,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <footer class="band"><div class="wrap"><span class="plate" style="background:var(--co2);box-shadow:inset 0 0 0 3px var(--co2),inset 0 0 0 5px #fff;font-size:20px">KAPI</span><span>İstanbul · Önce Anadolu Yakası · destek@kapi.app (örnek)</span><span style="opacity:.75">Prototip · 2026</span></div></footer>
 
 <script src="kurallar.js"></script>
+<script src="araclar.js"></script>
 <script>
 {
 const S=document.getElementById('scr');
@@ -422,7 +423,7 @@ ${st.mode==='teklif'?(()=>{const mn=Math.ceil(cheap()*0.8/5)*5;if(st.offer==null
 </div><div class="foot"><button class="go" data-go="arac" ${st.nb?'':'disabled'}>${st.nb?'Devam · '+(st.mode==='teklif'?'teklifin '+tl(st.offer):tl(cheap())+'\'den'):'Önce yasaklı ürün onayını ver'}</button></div>`,
 arac:()=>{if(st.ph&&!st.phUsed){st.phUsed=1;if(ok(V.find(v=>v.k===st.ph.v)))st.veh=st.ph.v}if(!ok(V.find(v=>v.k===st.veh))){const f=V.find(ok);if(f)st.veh=f.k}return sb+hd('Araç seç','paket')+bar(2)+`<div class="body">
 ${condBox()}
-${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg></span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
+${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic">'+(window.ARAC&&ARAC[v.k]?ARAC[v.k]:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg>')+'</span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
 <div class="lbl">Teslim hızı</div><div class="seg" style="grid-template-columns:repeat(3,1fr)"><button class="${st.pool?'on':''}" data-spd="pool" ${['motor','oto'].includes(st.veh)&&!(st.via||[]).length?'':'disabled'}>Ekonomik</button><button class="${!st.pool&&!st.ex?'on':''}" data-spd="std">Standart</button><button class="${st.ex?'on':''}" data-spd="ex" ${(st.via||[]).length?'disabled':''}>Express</button></div>
 <p class="tip">${st.ex?'Express (+%40): önce senin paketin teslim edilir. Kurye yolda sadece alım yapabilir, başka teslim yapmaz.':st.pool?'Ekonomik (%20 ucuz): kurye senin paketini aynı yöne giden başka paketlerle birlikte taşır. Yol paylaşıldığı için ucuzdur, ama kurye başka adreslere de uğrar; genelde birkaç saat içinde teslim edilir.':'Kurye en kısa rotadan gelir; yolda başka paket alıp teslim edebilir.'}${(st.via||[]).length?' Çoklu durakta Express ve Ekonomik yok.':''} Süreler tahminidir; mevzuat gereği teslim süresi taahhüt edilmez.</p>
 ${st.ex?'<div class="tg"><span class="t"><b>Sapmasız</b><small>Kurye yolda hiç alım yapmaz · +60 TL</small></span><input class="sw" type="checkbox" id="nod" '+(st.nod?'checked':'')+' aria-label="Sapmasız Express"></div>':''}
@@ -465,7 +466,7 @@ ${st.plate?'<div class="card" style="border-color:#e7b4b0;background:#fff6f5"><b
 </div><div class="foot" style="display:flex;gap:8px"><button class="go" id="chg" style="background:#fff;color:#1f48a8;border:1.5px solid #1f48a8">Adres değiştir</button><button class="go" id="fast">Hızlandır ›</button></div>`},
 ozel:()=>{const o=st.oz,v=OZV[o.veh],p=ozP(),blk=KURAL.engel(o.veh,{saat:o.start==='simdi'?hr():9,valilik:C.ban});return sb+hd('Özel kurye','home')+`<div class="body">
 <p class="tip" style="margin-top:0">Kurye seçtiğin süre boyunca sadece senin işlerini yapar: istediğin kadar alım ve teslim, uygulamadan iş eklersin. Başka müşterinin paketi alınmaz.</p>
-<div class="lbl">Araç</div><div class="rads">${Object.entries(OZV).map(([k,x])=>{const b=KURAL.engel(k,{saat:o.start==='simdi'?hr():9,valilik:C.ban});return '<button class="rad'+(o.veh===k?' on':'')+(b?' off':'')+'" data-ozv="'+k+'" '+(b?'disabled':'')+'><i></i><span><b>'+x[0]+' · '+tl(x[1])+'/saat</b><small>'+(b||'max '+KURAL.arac[k].maxKg.toLocaleString('tr-TR')+' kg · aşan km '+tl(x[2]))+'</small></span></button>'}).join('')}</div>
+<div class="lbl">Araç</div><div class="rads">${Object.entries(OZV).map(([k,x])=>{const b=KURAL.engel(k,{saat:o.start==='simdi'?hr():9,valilik:C.ban});return '<button class="rad'+(o.veh===k?' on':'')+(b?' off':'')+'" data-ozv="'+k+'" '+(b?'disabled':'')+'><i></i><span style="width:56px;height:33px;flex:none">'+(window.ARAC?ARAC[k]:'')+'</span><span><b>'+x[0]+' · '+tl(x[1])+'/saat</b><small>'+(b||'max '+KURAL.arac[k].maxKg.toLocaleString('tr-TR')+' kg · aşan km '+tl(x[2]))+'</small></span></button>'}).join('')}</div>
 <div class="lbl">Süre</div><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${o.h===4?'on':''}" data-ozh="4">4 saat · ${OZH[4]} km</button><button class="${o.h===8?'on':''}" data-ozh="8">8 saat · ${OZH[8]} km</button></div>
 <div class="lbl">Başlangıç</div><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${o.start==='simdi'?'on':''}" data-ozs="simdi">Şimdi</button><button class="${o.start==='yarin'?'on':''}" data-ozs="yarin">Yarın 09:00</button></div>
 <div class="lbl">Özet</div><div class="sum"><div><span>${v[0]} · ${o.h} saat</span><span>${tl(p)}</span></div><div><span>Dahil mesafe</span><span>${OZH[o.h]} km</span></div><div><span>Aşan km</span><span>${tl(v[2])}/km</span></div><div><span>Köprü/tünel</span><span>geçtikçe eklenir</span></div><div class="tot"><span>Toplam</span><span>${tl(p)}</span></div></div>
