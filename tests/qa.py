@@ -32,7 +32,7 @@ for(const e of all){const r=e.getBoundingClientRect();
 }
 const modal=e=>e.closest('.job,.sheet,.drawer,dialog,.login');
 const clipOk=e=>{const r=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==document.body){const st=getComputedStyle(p);if(['auto','scroll','hidden'].includes(st.overflowY)){const q=p.getBoundingClientRect();if(r.top<q.top-1||r.bottom>q.bottom+1)return false}p=p.parentElement}return true};
-const topModal=[...document.querySelectorAll('.job,.sheet,.drawer,dialog[open]')].filter(vis).pop();
+const topModal=[...document.querySelectorAll('.job,.sheet,.drawer,dialog[open],.crash')].filter(vis).pop();
 const tap=all.filter(e=>e.matches('button,a,input:not([type=hidden]),select,textarea,label.chip,label.up')&&!e.closest('svg')&&clipOk(e)&&(!topModal||topModal.contains(e)));
 for(let i=0;i<tap.length;i++){const a=tap[i].getBoundingClientRect();
  if(mobile&&tap[i].matches('button,select')&&a.height<36&&!tap[i].closest('.links2,.stars'))out.push(['küçük dokunma alanı',name(tap[i]),Math.round(a.height)+'px']);
@@ -67,7 +67,7 @@ async def musteri(b, mobile):
     pg = await new(b, mobile, "musteri.html")
     s = pg.locator('#scr')
     await scroll_all(pg, "müşteri", "ana", mobile)
-    await click(s, 'button.go'); await scroll_all(pg, "müşteri", "paket", mobile)
+    await click(s, '.foot .go'); await scroll_all(pg, "müşteri", "paket", mobile)
     await s.locator('#nb').check(); await pg.wait_for_timeout(100)
     await click(s, '#own'); await scroll_all(pg, "müşteri", "paket teklif", mobile); await click(s, '#own')
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "araç", mobile)
@@ -86,6 +86,10 @@ async def musteri(b, mobile):
     await pg.close()
     pg = await new(b, mobile, "musteri.html")
     s = pg.locator('#scr')
+    await click(s, '#n11'); await scroll_all(pg, "müşteri", "1.1 yenilikler", mobile); await click(s, '[data-go=home]')
+    await click(s, '#wa'); await s.locator('#wain').fill("Kuzguncuk'tan Levent'e evrak"); await click(s, '#wasend'); await scroll_all(pg, "müşteri", "whatsapp sohbet", mobile)
+    await click(s, '[data-waok]'); await click(s, '#phm'); await scroll_all(pg, "müşteri", "fotoğrafla ölç", mobile)
+    await click(s, '.hd button, .back'); await click(s, '[data-bkt="2"]'); await scroll_all(pg, "müşteri", "adres defteri", mobile)
     await click(s, '#ucak'); await scroll_all(pg, "müşteri", "uçak kargo", mobile); await click(s, '#ucok')
     await click(s, '#ozel'); await scroll_all(pg, "müşteri", "özel kurye", mobile)
     await click(s, '[data-ozh="8"]'); await click(s, '#ozok'); await click(s, '#ozadd'); await scroll_all(pg, "müşteri", "özel kurye ayarlandı", mobile)
@@ -117,7 +121,7 @@ async def kurye(b, mobile):
     await click(s, '#vardim'); await scroll_all(pg, "kurye", "alış noktası", mobile)
     await click(s, '#snap'); await click(s, '#aldim'); await pg.wait_for_timeout(2300)
     await snap(pg, "kurye", "adres değişikliği", mobile); await click(s, '[data-a=ok]')
-    await click(s, '#vardim'); await click(s, '#devx'); await snap(pg, "kurye", "adres sapması", mobile); await click(s, '.sheet [data-g]'); await click(s, '#sig'); await scroll_all(pg, "kurye", "teslim noktası (sinyal yok)", mobile)
+    await click(s, '#vardim'); await click(s, '#bump'); await snap(pg, "kurye", "kaza algılama", mobile); await click(s, '.crash [data-ok]'); await click(s, '#devx'); await snap(pg, "kurye", "adres sapması", mobile); await click(s, '.sheet [data-g]'); await click(s, '#sig'); await scroll_all(pg, "kurye", "teslim noktası (sinyal yok)", mobile)
     if await s.locator('#cashok').count():
         await click(s, '#cashok'); await snap(pg, "kurye", "nakit tahsil", mobile)
         pin = (await s.locator('p.tip', has_text='Örnek PIN').inner_text()).split(':')[1].strip()
@@ -130,6 +134,8 @@ async def kurye(b, mobile):
     await click(s, '#bbx'); await snap(pg, "kurye", "kara kutu", mobile); await click(s, '[data-x]')
     await click(s, '#cont'); await click(s, '[data-tab=kazanc]'); await scroll_all(pg, "kurye", "kazanç", mobile)
     await click(s, '[data-tab=is]'); await scroll_all(pg, "kurye", "mola zamanı", mobile)
+    await s.locator('#darkOn').check(); await s.locator('#voiceOn').check(); await s.locator('#lang').select_option('en'); await scroll_all(pg, "kurye", "karanlık + ingilizce", mobile)
+    await s.locator('#lang').select_option('ar'); await snap(pg, "kurye", "arapça", mobile); await s.locator('#lang').select_option('tr'); await s.locator('#darkOn').uncheck()
     await click(s, '#molaBas'); await scroll_all(pg, "kurye", "molada", mobile)
     await click(s, '#molaBit'); await click(s, '#saatIleri'); await scroll_all(pg, "kurye", "günlük sınır", mobile)
     await pg.close()

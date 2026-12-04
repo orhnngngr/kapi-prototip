@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-03-2230">
+<meta name="kapi-surum" content="2026-12-05-1.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,6 +126,20 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .qm button{min-height:40px;border:1px solid #d6dce8;background:#fff;border-radius:16px;padding:7px 10px;font:500 12px Inter,sans-serif;cursor:pointer;color:#0c1426}
 .toast{position:absolute;left:14px;right:14px;bottom:90px;background:#0c1426;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
+.scr.dk{background:#0a1222;color:#e8edf7;color-scheme:dark}
+.scr.dk .card,.scr.dk .sum,.scr.dk .opt,.scr.dk .fld,.scr.dk .chip,.scr.dk .foot,.scr.dk .back,.scr.dk .qm button,.scr.dk .sheet .in{background:#121d33;border-color:#24324e;color:#e8edf7}
+.scr.dk .tabs,.scr.dk .tabs button{background:#0e1830;border-color:#24324e;color:#a3aec4}.scr.dk .tabs button.on{color:#8fb0ff}
+.scr.dk .chip.on{background:#3d6fe0;border-color:#3d6fe0;color:#fff}
+.scr.dk .fld select,.scr.dk .fld input{color:#e8edf7}
+.scr.dk .msg,.scr.dk [style*="background:#fff6e0"],.scr.dk [style*="background:#eef3ff"],.scr.dk [style*="background:#fff6f5"]{background:#18253f!important;border-color:#2b3b5c!important;color:#e8edf7}
+.scr.dk .tip,.scr.dk .lbl,.scr.dk small{color:#a3aec4}
+.scr.dk .sum .tot,.scr.dk .sum div{border-color:#24324e}
+.scr.dk svg[style*="background:#eef2f8"],.scr.dk .map{background:#13213a!important;filter:brightness(.8)}
+.scr.dk .go.out{background:transparent;color:#e8edf7;border-color:#3a4a6a}
+.crash{position:absolute;inset:0;background:rgba(179,38,30,.96);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:9}
+.crash b{font:800 30px "Barlow Semi Condensed",sans-serif}.crash .n{font:800 64px "Barlow Semi Condensed",sans-serif;margin:8px 0}
+.crash button{width:100%;min-height:52px;border-radius:14px;font:700 16px Inter,sans-serif;margin-top:10px;cursor:pointer;border:0}
+.vbar{display:flex;gap:6px;margin-bottom:8px}.vbar button{flex:1}
 .sheet{position:absolute;inset:0;background:rgba(12,20,38,.45);display:flex;align-items:flex-end}
 .sheet .in{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px}
 .stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
@@ -251,7 +265,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 3 Ara 2026 · 22:30</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1 · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -307,9 +321,19 @@ const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu
 const QS=[['Müşteri sözlü olarak "şuraya da uğrar mısın" derse?',['Ücretsiz uğrarım','"Lütfen uygulamadan isteyin" mesajını gönderirim','İşi iptal ederim'],1],['Express taşırken yolda aldığın paketi ne zaman teslim edersin?',['Hemen, yol üstündeyse','Express teslim edildikten sonra','Müşteri ararsa'],1],['Teslim için ne gerekir?',['Sadece fotoğraf','Fotoğraf ve alıcının PIN kodu','Alıcının imzası'],1]];
 const JOBS=[
 {id:'A',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',pkg:'Çiçek · 3 kg',km:6.6,ex:false,offer:130,sug:140,pin:'4821',msg:'Kapı kodu 1234',ans:'Evdeyim',reg:'Lale Çiçekçilik · hafta içi her gün bu saatte',road:'Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza',route:'Kaza nedeniyle alternatif rota, +0,5 km. Motor trafikten az etkilenir.',rain:0,toll:0,mp:4.8,mn:46,pay:'nakit-alici'},
-{id:'B',from:'Ataşehir Merkez',to:'Levent, Beşiktaş',pkg:'Evrak · 1 kg',km:11.2,ex:true,price:225,pin:'7735',msg:'Kapıcıya bırakın',ans:'Kapıcıya bırakın',road:'Yağmur · yoğun trafik',route:'Boğaz geçişi 15 Temmuz Köprüsü üzerinden (motor 25 TL, iade edilir). Yağmurda köprüde yan rüzgâra dikkat; karda sistem Avrasya Tüneli\'ne çevirir.',rain:20,toll:25,mp:3.3,mn:9,pay:'kart'}];
+{id:'B',from:'Ataşehir Merkez',to:'Levent, Beşiktaş',pkg:'Evrak · 1 kg',km:11.2,ex:true,price:225,pin:'7735',msg:'Kapıcıya bırakın',ans:'Kapıcıya bırakın',road:'Yağmur · yoğun trafik',route:'Boğaz geçişi 15 Temmuz Köprüsü üzerinden (motor 25 TL, iade edilir). Yağmurda köprüde yan rüzgâra dikkat; karda sistem Avrasya Tüneli\'ne çevirir.',rain:20,toll:25,mp:3.3,mn:9,pay:'kart',seal:'M-48213'}];
 const SIDE={ans:'Cevap yok · evde olmayabilir',route:'Express rotası üzerinde, 350 m sapma.',road:'Yağmur · yoğun trafik',id:'C',from:'Kuzguncuk, Üsküdar',to:'Bebek, Beşiktaş',pkg:'Koli · 4 kg',price:65,pin:'3190',msg:''};
 let st,timers=[];
+let NEW11k=(()=>{try{return localStorage.getItem('kapi-11k')!=='1'}catch(e){return true}})();
+const LANG={en:{'Kaza algılama':'Crash detection','Sesli mod':'Voice mode','Karanlık mod':'Dark mode','Konuş':'Speak','Çevrimiçisin':'You are online','Çevrimdışısın':'You are offline','İşler':'Jobs','Kazanç':'Earnings','Vardım':'I have arrived','Paketi aldım':'Package picked up','Kabul et':'Accept','Geç':'Skip','Teslim et':'Deliver','Uygulama ayarları':'App settings','Bugün net':'Net today','İş':'Jobs','Puan':'Rating','Bölgem (mahallenin kuryesi)':'My area','Eve dönüş modu':'Heading home mode','Fotoğraf çek':'Take photo','Bu paketi taşımam':'I will not carry this package','Teslim edildi':'Delivered','Devam':'Continue','Çevrimiçi ol':'Go online'},
+ar:{'Kaza algılama':'كشف الحوادث','Sesli mod':'الوضع الصوتي','Karanlık mod':'الوضع الداكن','Konuş':'تحدث','Çevrimiçisin':'أنت متصل','Çevrimdışısın':'أنت غير متصل','İşler':'الطلبات','Kazanç':'الأرباح','Vardım':'وصلت','Paketi aldım':'استلمت الطرد','Kabul et':'قبول','Geç':'تخطي','Teslim et':'تسليم','Uygulama ayarları':'إعدادات التطبيق','Bugün net':'صافي اليوم','İş':'طلبات','Puan':'التقييم','Bölgem (mahallenin kuryesi)':'منطقتي','Eve dönüş modu':'وضع العودة للمنزل','Fotoğraf çek':'التقط صورة','Bu paketi taşımam':'لن أحمل هذا الطرد','Teslim edildi':'تم التسليم','Devam':'متابعة'},
+ru:{'Kaza algılama':'Обнаружение аварии','Sesli mod':'Голосовой режим','Karanlık mod':'Тёмная тема','Konuş':'Говорить','Çevrimiçisin':'Вы на линии','Çevrimdışısın':'Вы не на линии','İşler':'Заказы','Kazanç':'Заработок','Vardım':'Я на месте','Paketi aldım':'Посылку забрал','Kabul et':'Принять','Geç':'Пропустить','Teslim et':'Доставить','Uygulama ayarları':'Настройки','Bugün net':'Чистыми сегодня','İş':'Заказы','Puan':'Рейтинг','Bölgem (mahallenin kuryesi)':'Мой район','Eve dönüş modu':'Режим «домой»','Fotoğraf çek':'Сфотографировать','Bu paketi taşımam':'Не повезу эту посылку','Teslim edildi':'Доставлено','Devam':'Далее'}};
+function post(){S.classList.toggle('dk',!!st.dark);S.dir=st.lang==='ar'?'rtl':'ltr';const D=LANG[st.lang];if(D){const w=document.createTreeWalker(S,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(D[k])n.nodeValue=n.nodeValue.replace(k,D[k])}}
+if(st.scr==='aktif'){const b=S.querySelector('.body');if(b&&!S.querySelector('.vbar')){const v=document.createElement('div');v.className='vbar';v.innerHTML=(st.voice?'<button class="chip" id="mic" style="background:#1f48a8;color:#fff;border-color:#1f48a8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-2px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Konuş</button>':'')+(st.crashOn!==false?'<button class="chip" id="bump">Prototip: darbe algıla</button>':'');b.prepend(v)}}}
+function crash(){let n=10;const d=document.createElement('div');d.className='crash';const draw=()=>{d.innerHTML='<b>İyi misin?</b><div style="opacity:.9">Ani bir darbe algıladık.</div><div class="n">'+n+'</div><div style="font-size:13px;opacity:.9">Cevap vermezsen operasyon seni arayacak ve konumun paylaşılacak. (Gerçekte 30 sn, prototipte 10 sn)</div><button data-ok style="background:#fff;color:#0c1426">İyiyim</button><button data-help style="background:#0c1426;color:#fff">Yardım çağır</button>'};draw();S.appendChild(d);
+const tm=setInterval(()=>{n--;if(n<=0){clearInterval(tm);d.remove();toast('Cevap gelmedi: operasyon arıyor, konumun ve son kara kutu kaydın paylaşıldı. 112 gerekiyorsa operasyon arar.')}else draw()},1000);
+d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearInterval(tm);d.remove();if(b.hasAttribute('data-ok'))toast('Tamam, iyi olmana sevindik. İstersen birkaç dakika mola ver.');else toast('Operasyon şimdi arıyor; konumun paylaşıldı. Güvenli bir yere geç.')})}
+function voice(){const order=['#vardim','#snap','#aldim','#teslim','#emanet'];const words={'#vardim':'Vardım','#snap':'Fotoğraf çek','#aldim':'Paketi aldım','#teslim':'Teslim ettim','#emanet':'Emanete bırak'};const id=order.find(q=>{const e=S.querySelector(q);return e&&!e.disabled});if(!id){toast('Şu an sesle yapılacak bir adım yok.');return}toast('Dinliyorum… "'+words[id]+'" (prototip: söylediğin varsayılıyor)');setTimeout(()=>{const e=S.querySelector(id);if(e&&!e.disabled)e.click()},1200)}
 const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const net=p=>Math.round(p*0.85);
 const Y=()=>KURAL.yorgunluk;const hm=x=>Math.floor(x)+' sa '+Math.round(x%1*60)+' dk';
@@ -348,6 +372,7 @@ ${QS.map((q,i)=>'<div class="q"><b>'+q[0]+'</b>'+q[1].map((o,j)=>'<label><input 
 onay:()=>{later(()=>{st.scr='ana';go('ana')},2600);return sb+hd('Başvurun alındı')+bar(3)+`<div class="body" style="text-align:center"><div class="spin"></div><p><b>Belgelerin kontrol ediliyor</b></p><p class="tip">Gerçekte bu adım 24 saat içinde biter. Prototipte birkaç saniye.</p></div>`},
 ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<button class="sos" id="sos">SOS</button>'+hd('Merhaba '+st.name.split(' ')[0])+`<div class="body">
 <div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(tired()==='gun'?'Günlük sınır doldu, yeni iş gelmiyor':tired()==='mola'?'Moladasın: yeni iş gelmiyor':tired()?'Mola zamanı: yeni iş gelmiyor':j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar. Çevrimiçiyken konumun kaydedilir (kara kutu ve güvenlik); kapalıyken takip yok.'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
+${NEW11k?'<div class="card" style="background:#0c1426;color:#fff;border-color:#0c1426"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>KAPI 1.1\'de yeni</b><button class="chip" id="k11x" style="background:transparent;color:#fff;border-color:#3a4766">Kapat</button></div><div style="font-size:13px;opacity:.85;margin-top:4px">Kaza algılama, sesli mod, karanlık mod ve dil seçeneği. Ayarlar en altta.</div></div>':''}
 <div class="msg"><b>Yol durumu:</b> Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza. Yağmur farkı işlerde kesintisiz senin. Valilik yasağı yok; ilan edilirse yeni işler otomatik durur, aktif işin için destek seni arar.</div>
 <div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
 ${fatCard()}
@@ -358,13 +383,18 @@ ${st.online?'<div class="card"><div style="display:flex;justify-content:space-be
 <div class="lbl">Eve dönüş modu</div><div class="fld"><select id="home"><option value="">Kapalı</option>${['Üsküdar','Kadıköy','Ataşehir','Beşiktaş'].map(x=>'<option'+(x===st.home?' selected':'')+'>'+x+'</option>').join('')}</select></div>
 <p class="tip">${st.home?'Sadece '+st.home+' yönüne giden işler gelir.':'Açarsan sadece seçtiğin semte giden işler gelir.'}</p>
 <div class="map" style="height:150px;margin-top:10px">${mini()}</div>
+<div class="lbl" style="margin-top:14px">Uygulama ayarları</div>
+<div class="card"><div class="tg" style="background:transparent;border:0;padding:0;margin:0 0 10px"><span class="t"><b>Kaza algılama</b><small style="color:inherit;opacity:.7">Ani darbe + hareketsizlikte "İyi misin?" sorulur, 30 sn cevap yoksa operasyon aranır</small></span><input class="sw" type="checkbox" id="crashOn" ${st.crashOn!==false?'checked':''} aria-label="Kaza algılama"></div>
+<div class="tg" style="background:transparent;border:0;padding:0;margin:0 0 10px"><span class="t"><b>Sesli mod</b><small style="color:inherit;opacity:.7">"Vardım", "paketi aldım", "teslim ettim" de; ekrana dokunma</small></span><input class="sw" type="checkbox" id="voiceOn" ${st.voice?'checked':''} aria-label="Sesli mod"></div>
+<div class="tg" style="background:transparent;border:0;padding:0;margin:0 0 10px"><span class="t"><b>Karanlık mod</b><small style="color:inherit;opacity:.7">Gece gözü yormaz, şarjı korur</small></span><input class="sw" type="checkbox" id="darkOn" ${st.dark?'checked':''} aria-label="Karanlık mod"></div>
+<div class="fld"><select id="lang" aria-label="Dil">${[['tr','Türkçe'],['en','English'],['ar','العربية'],['ru','Русский']].map(([k,n])=>'<option value="'+k+'"'+(st.lang===k?' selected':'')+'>'+n+'</option>').join('')}</select></div><p class="tip">Prototipte ana düğmeler ve başlıklar çevrilir.</p></div>
 <div class="toast"></div>
 </div>`+tabs()},
 aktif:()=>{const c=st.stops[0];const isT=c.k==='teslim';const exLock=st.stops.some(s=>s.j.ex)&&!c.j.ex;
 const list=st.stops.map((s,i)=>{const lk=i>0&&s.k==='teslim'&&!s.j.ex&&st.stops.some(x=>x.j.ex&&x.k==='teslim');return '<div class="stop'+(i===0?' cur':'')+(lk?' held':'')+'"><span class="k">'+(s.k==='alis'?'Alış':'Teslim')+'</span><span>'+(s.k==='alis'?s.j.from:s.j.to)+' · '+s.j.pkg+(s.j.ex?'<span class="tagx">EXPRESS</span>':'')+(lk?'<br><small>Express sonrası</small>':'')+'</span></div>'}).join('');
 let act='';
 if(st.phase==='git')act='<div class="row"><button class="go out" id="nav">Navigasyon</button><button class="go" id="vardim">Vardım</button></div>';
-else if(!isT)act='<div class="photo" id="ph">'+(st.photo?'Alış fotoğrafı çekildi ✓':'Paketin fotoğrafını çek')+'</div><button class="go" id="aldim" '+(st.photo?'':'disabled')+'>Paketi aldım</button><button class="chip" id="snap" style="margin-top:8px;width:100%">'+(st.photo?'Yeniden çek':'Fotoğraf çek')+'</button><div class="msg"><b>Gönderen beyanı:</b> '+c.j.pkg+' · yasaklı ürün yok onaylandı</div><button class="chip" id="refuse" style="width:100%;margin-top:4px;color:#b3261e;border-color:#e7b4b0">Bu paketi taşımam</button>';
+else if(!isT)act='<div class="photo" id="ph">'+(st.photo?'Alış fotoğrafı çekildi ✓':'Paketin fotoğrafını çek')+'</div><button class="go" id="aldim" '+(st.photo?'':'disabled')+'>Paketi aldım</button><button class="chip" id="snap" style="margin-top:8px;width:100%">'+(st.photo?'Yeniden çek':'Fotoğraf çek')+'</button><div class="msg"><b>Gönderen beyanı:</b> '+c.j.pkg+' · yasaklı ürün yok onaylandı</div>'+(c.j.seal?'<div class="msg" style="background:#eef3ff"><b>Mühürlü çanta · '+c.j.seal+'</b> Paketi çantaya koy, mühürü tak, mühür numarası görünecek şekilde fotoğrafla. Teslimde alıcıyla birlikte mühürün sağlam olduğunu kontrol et.</div>':'')+'<button class="chip" id="refuse" style="width:100%;margin-top:4px;color:#b3261e;border-color:#e7b4b0">Bu paketi taşımam</button>';
 else act='<button class="chip" id="devx" style="width:100%;margin-bottom:6px">Prototip: alıcı başka adreste olduğunu söyledi</button><button class="chip" id="susp" style="width:100%;margin-bottom:6px;color:#b3261e;border-color:#e7b4b0">Paketle ilgili şüphe (koku, sızıntı, ses)</button>'+(st.off?'<div class="msg" style="background:#fff6e0"><b>Sinyal yok.</b> Sorun değil: PIN telefonunda doğrulanır (iş kabulünde şifreli indi), teslim fotoğrafı sırada bekler, sinyal gelince kendiliğinden yüklenir.</div>':'')+'<button class="chip" id="sig" style="width:100%;margin-bottom:6px">'+(st.off?'Prototip: sinyali geri getir':'Prototip: sinyali kes (tünel, bodrum)')+'</button><div class="msg"><b>Alıcıya soruldu, evde misin?</b> '+(c.j.ans||'cevap bekleniyor')+'</div>'+(c.j.msg?'<div class="msg"><b>Müşteriden:</b> '+c.j.msg+'</div>':'')+''+(c.j.pay&&c.j.pay.startsWith('nakit')?'<div class="msg" style="background:#fff6e0"><b>Nakit tahsil et: '+tl(c.j.final+Math.round((c.j.extra||0)/0.85/5)*5)+'</b> · tam tutarı iste; para üstü taşıman gerekmez. Komisyon ('+tl(c.j.final-net(c.j.final)+Math.round((c.j.extra||0)/0.85/5)*5-(c.j.extra||0))+') cüzdanına borç yazılır, sonraki kartlı işlerinden düşülür.</div><button class="chip'+(st.cash?' on':'')+'" id="cashok" style="width:100%;margin-bottom:6px">'+(st.cash?'Nakdi aldım ✓':'Nakdi aldım, işaretle')+'</button>':'')+'<div class="lbl" style="text-align:center">Alıcının PIN kodu</div><div class="pin">'+[0,1,2,3].map(i=>'<input maxlength="1" inputmode="numeric" data-pin="'+i+'" aria-label="PIN '+(i+1)+'">').join('')+'</div><p class="tip" style="text-align:center">Örnek PIN: '+c.j.pin+'</p><div class="row"><button class="go out" id="call">Alıcıyı ara</button><button class="go" id="teslim">Teslim et</button></div>'+(c.j.pay==='nakit-alici'?'<button class="chip" id="iade" style="width:100%;margin-top:8px">Alıcı yok · göndericiye geri götür</button><p class="tip">Alıcı ödemeli işte emanet noktası yok: para alınmadan paket bırakılmaz. Dönüş yolu ücreti göndericiden alınır, sana ödenir.</p>':'<button class="chip" id="emanet" style="width:100%;margin-top:8px">Alıcı yok · Emanet noktasına bırak</button>')+'';
 return sb+'<button class="sos" id="sos">SOS</button>'+hd(c.j.ex&&isT?'Express teslimat':isT?'Teslimata':'Alışa')+`<div class="body">
 <div class="map" style="height:150px">${mini()}</div>
@@ -399,13 +429,16 @@ if(t.dataset.why){st.why=t.dataset.why;d.innerHTML=body();return}
 if(t.id==='rej'){clear();d.remove();st.ji++;st.offerTo=null;toast('İş reddedildi. Puanın değişmedi.');if(st.online)later(offer,3000);return}
 if(t.id==='acc'){clear();if(st.offerTo){d.innerHTML='<div class="spin"></div><p style="text-align:center"><b>Karşı teklifin müşteriye gitti</b></p><p class="tip" style="text-align:center">Müşteri diğer kuryelerin teklifleriyle birlikte görüyor…</p>';setTimeout(()=>{j.final=st.offerTo;start(j)},2400)}else{j.final=p;start(j)}}})}
 function start(j){st.stops=[{k:'alis',j},{k:'teslim',j}];st.phase='git';st.photo=false;st.offerTo=null;st.why=null;st.ji++;go('aktif');setTimeout(()=>toast(j.ex?'Express kabul edildi. Navigasyon teslim adresine kilitlenecek.':'Anlaşma tamam: '+tl(j.final)+'. Müşteri canlı takipte.'),300)}
-function go(s){clear();st.scr=s;S.innerHTML=R[s]();if(s==='ana'&&st.online&&!tired()&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
+function go(s){clear();st.scr=s;S.innerHTML=R[s]();post();if(s==='ana'&&st.online&&!tired()&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
 S.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.job'))return;
 if(t.dataset.go){go(t.dataset.go);return}
 if(t.dataset.veh){st.veh=t.dataset.veh;go('basvuru');return}
 if(t.dataset.fisdemo){const c=st.cr[+t.dataset.fisdemo];c.up=1;c.dur='Fiş alındı · 24 saatte onay';go('ana');return}
 if(t.dataset.tab){st.tab=t.dataset.tab;go('ana');return}
 if(t.id==='fill'){DOCS.forEach(d=>st.docs[d[0]]=1);go('belge');return}
+if(t.id==='k11x'){NEW11k=false;try{localStorage.setItem('kapi-11k','1')}catch(x){}go('ana');return}
+if(t.id==='mic'){voice();return}
+if(t.id==='bump'){crash();return}
 if(t.id==='ozYes'){st.ozAcc=1;go('ana');toast('Yarın 09:00 Lale Çiçekçilik özel kurye işi takvimine eklendi.');return}
 if(t.id==='ozNo'){st.ozAcc=1;go('ana');toast('Talep geçildi. Puanın etkilenmez.');return}
 if(t.id==='molaBas'){st.mola=true;go('ana');toast(Y().molaDk+' dk mola başladı. İş teklifleri durdu.');return}
@@ -431,7 +464,7 @@ if(t.id==='teslim'){const c=st.stops[0];if(c.j.pay&&c.j.pay.startsWith('nakit')&
 finish(c);return}
 if(t.id==='emanet'){const c=st.stops[0];sheet('<span class="tagx">ANLAŞMALI EMANET NOKTASI</span><p style="margin-top:8px"><b>Yıldız Bakkal · E-014</b> · 120 m · açık 22:00\'ye kadar</p><p class="tip">Sadece sözleşmeli noktalara bırakılır. Rastgele dükkân ya da komşu olmaz.</p><div class="sum" style="margin-top:8px"><div><span>Alıcıya</span><span>WhatsApp ile PIN gider</span></div><div><span>Bakkala ödenen</span><span>KAPI öder, senden kesilmez</span></div><div><span>Senin kazancın</span><span>tam ödenir</span></div></div><p class="tip">Paketi teslim et, noktanın kodunu okut (nokta da teslim aldığını kodla onaylar), fotoğrafını çek. Alıcı paketi kendi PIN\'iyle alır.</p>',()=>{c.j.emanet=1;finish(c);setTimeout(()=>toast('Paket Yıldız Bakkal\'a bırakıldı. Alıcıya PIN gitti.'),400)},()=>toast('Vazgeçtin. Alıcıyı maskeli arayabilirsin.'));return}
 if(t.id==='cont'){if(st.stops.length){go('aktif');if(st.done.at(-1).j.ex)setTimeout(()=>toast('Express teslim edildi. Kalan paketler için rota yeniden hesaplandı.'),300)}else{st.tab='is';go('ana')}return}});
-S.addEventListener('change',e=>{const t=e.target;
+S.addEventListener('change',e=>{const t=e.target;if(t.id==='crashOn'){st.crashOn=t.checked;toast(t.checked?'Kaza algılama açık.':'Kaza algılama kapalı.');return}if(t.id==='voiceOn'){st.voice=t.checked;toast(t.checked?'Sesli mod açık: aktif işte "Konuş" düğmesi çıkar.':'Sesli mod kapalı.');return}if(t.id==='darkOn'){st.dark=t.checked;const y=S.querySelector('.body').scrollTop;go(st.scr);S.querySelector('.body').scrollTop=y;return}if(t.id==='lang'){st.lang=t.value;const y=S.querySelector('.body').scrollTop;go(st.scr);S.querySelector('.body').scrollTop=y;return}
 if(t.dataset.fis&&t.files&&t.files.length){const c=st.cr[+t.dataset.fis];c.up=1;c.dur='Fiş alındı · 24 saatte onay';go('ana');return}
 if(t.id==='name'||t.id==='phone'){st[t.id]=t.value}
 if(t.dataset.doc&&t.files&&t.files.length){st.docs[t.dataset.doc]=1;go('belge')}
