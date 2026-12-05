@@ -71,6 +71,8 @@ async def musteri(b, mobile):
     await s.locator('#nb').check(); await pg.wait_for_timeout(100)
     await click(s, '#own'); await scroll_all(pg, "müşteri", "paket teklif", mobile); await click(s, '#own')
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "araç", mobile)
+    await click(s, '#hvt'); await scroll_all(pg, "müşteri", "araç ağır vasıta açık", mobile)
+    await click(s, '#hvt')
     await click(s, 'button.go'); await scroll_all(pg, "müşteri", "fiyat", mobile)
     await click(s, '[data-mode=teklif]'); await scroll_all(pg, "müşteri", "fiyat teklif", mobile)
     await click(s, 'button.go'); await pg.wait_for_timeout(4300); await scroll_all(pg, "müşteri", "teklifler", mobile)
@@ -104,6 +106,15 @@ async def musteri(b, mobile):
     s = pg.locator('#scr')
     await click(s, '[data-biz="1"]'); await scroll_all(pg, "müşteri", "işletme ana", mobile)
     await click(s, '[data-again="0"]'); await scroll_all(pg, "müşteri", "dünkünün aynısı", mobile)
+    await pg.close()
+    pg = await new(b, mobile, "musteri.html")
+    s = pg.locator('#scr')
+    await click(s, '#makine'); await scroll_all(pg, "müşteri", "iş makinesi", mobile)
+    await click(s, '[data-mkm=kepce]'); await click(s, '[data-mkh="8"]'); await scroll_all(pg, "müşteri", "kepçe tam gün", mobile)
+    await click(s, '#mkreq'); await scroll_all(pg, "müşteri", "makine teklifleri", mobile)
+    await click(s, '[data-mkctr="1"]'); await s.locator('#mkcv').fill('12500'); await snap(pg, "müşteri", "karşı teklif yaz", mobile)
+    await click(s, '[data-mksend="1"]'); await scroll_all(pg, "müşteri", "operatör yanıtı", mobile)
+    await click(s, '[data-mkacc="1"]'); await scroll_all(pg, "müşteri", "makine anlaşma", mobile)
     await pg.close()
 
 async def kurye(b, mobile):
@@ -139,6 +150,17 @@ async def kurye(b, mobile):
     await click(s, '#molaBas'); await scroll_all(pg, "kurye", "molada", mobile)
     await click(s, '#molaBit'); await click(s, '#saatIleri'); await scroll_all(pg, "kurye", "günlük sınır", mobile)
     await pg.close()
+    pg = await new(b, mobile, "kurye.html")
+    s = pg.locator('#scr')
+    await click(s, '[data-veh="Forklift"]'); await scroll_all(pg, "kurye", "forklift başvuru", mobile)
+    await click(s, 'button.go'); await scroll_all(pg, "kurye", "operatör belgeleri", mobile)
+    await click(s, '#fill'); await click(s, 'button.go')
+    for i in range(3):
+        await s.locator(f'input[name=q{i}][value="1"]').check()
+    await click(s, 'button.go'); await pg.wait_for_timeout(2900); await scroll_all(pg, "kurye", "operatör ana", mobile)
+    await s.locator('#mkp').fill('6500'); await click(s, '#mksend'); await pg.wait_for_timeout(1900); await scroll_all(pg, "kurye", "operatör karşı teklif", mobile)
+    await click(s, '#mkkab'); await scroll_all(pg, "kurye", "operatör anlaşma", mobile)
+    await pg.close()
 
 async def panel(b, mobile):
     pg = await new(b, mobile, "panel/index.html")
@@ -147,7 +169,7 @@ async def panel(b, mobile):
     for h in ['canli', 'siparis', 'mahalle', 'kurye', 'destek', 'itiraz', 'muhasebe', 'gecis', 'fiyat', 'kural', 'rapor', 'ekip']:
         await pg.evaluate(f"location.hash='#{h}'"); await pg.wait_for_timeout(200)
         await snap(pg, "panel", h, mobile)
-    for t in ['hak', 'cari']:
+    for t in ['hak', 'mak', 'cari']:
         await pg.evaluate("location.hash='#muhasebe'"); await pg.wait_for_timeout(150)
         await pg.locator(f'[data-mt={t}]').click(); await snap(pg, "panel", "muhasebe " + t, mobile)
     await pg.evaluate("location.hash='#siparis'"); await pg.wait_for_timeout(150)
@@ -194,7 +216,7 @@ async def main():
                 try:
                     await fn(b, mobile)
                 except Exception as e:
-                    results.append({"sayfa": fn.__name__, "ekran": "akış", "genişlik": "telefon" if mobile else "bilgisayar", "sorun": "akış kırıldı", "öğe": str(e).splitlines()[0][:160], "ayrıntı": ""})
+                    results.append({"sayfa": fn.__name__, "ekran": "akış", "genişlik": "telefon" if mobile else "bilgisayar", "sorun": "akış kırıldı", "öğe": str(e).splitlines()[0][:160] + " @ " + next((l for l in __import__("traceback").format_exc().splitlines() if "qa.py" in l and "line" in l and "main" not in l), ""), "ayrıntı": ""})
         await b.close()
     seen = set(); uniq = []
     for r in results:

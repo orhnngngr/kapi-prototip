@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1d">
+<meta name="kapi-surum" content="2026-12-05-1.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #dfe4ee;border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:#0c1426}
 .opt.on{border-color:#1f48a8;box-shadow:0 0 0 2px rgba(31,72,168,.15)}
 .opt.off{opacity:.45;cursor:not-allowed}
-.opt .ic{width:64px;height:40px;border-radius:10px;background:#eef2fa;display:grid;place-items:center;flex:none;overflow:hidden}.opt .ic svg[viewBox='0 0 192 112']{width:62px;height:36px}
+.opt .ic{width:64px;height:40px;border-radius:10px;background:#eef2fa;display:grid;place-items:center;flex:none;overflow:hidden}.opt .ic svg[viewBox='0 0 192 112']{width:62px;height:36px}.opt .ic img{width:64px;height:38px;object-fit:contain}.hvt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f2f5fb;border:1px dashed #b9c6e2;border-radius:14px;padding:10px 14px;margin:2px 0 8px;font:inherit;color:#0c1426;cursor:pointer;text-align:left;min-height:52px}.hvt small{display:block;color:#5d677d;font-size:12px}.hvi{font-weight:700;color:#1f48a8;font-size:13px;white-space:nowrap}.mko{display:flex;align-items:center;gap:10px}.neg{display:flex;gap:8px;margin-top:8px}.neg .fld{flex:1}
 .opt .t{flex:1}
 .opt .t b{display:block;font-size:15px}
 .opt .t small{color:#5d677d;font-size:12px}
@@ -216,7 +216,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">İstanbul içinde yaya kuryeden panelvana kadar. Fiyatı sen teklif et ya da sabit fiyatla hemen gönder. Kurye paketi fotoğrafla alır, alıcı PIN ile teslim alır, numaralar hiçbir zaman paylaşılmaz.</p>
 <div class="badges"><span class="plate">Fiyat baştan belli</span><span class="plate">Her gönderi sigortalı</span><span class="plate">Canlı takip</span><span class="plate">Numaralar gizli</span></div>
 <div class="cta"><a class="btn y" href="#uygulama" id="ctaTry">Uygulamayı dene</a><a class="btn w" href="kurye.html">Kurye olarak başvur</a></div>
-<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 1.1d · 5 Ara 2026</b></p>
+<p class="note">Bu bir prototiptir: adresler, fiyatlar ve kuryeler örnektir. <b>sürüm 1.2 · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -312,7 +312,12 @@ const V=[
 {k:'oto',n:'Otomobil',w:150,base:150,km:18,ic:'<path d="M3 16v-4l3-5h12l3 5v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'},
 {k:'minivan',n:'Minivan',w:300,base:320,km:25,ic:'<path d="M2 16V7h13l5 4v5zM15 7v4h5"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'},
 {k:'panel',n:'Panelvan',w:800,base:700,km:35,ic:'<path d="M1 16V5h14v11zM15 9h4l3 4v3h-7"/><circle cx="5" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>'},
-{k:'kamyon',n:'Kamyon',sub:'3,5 t üstü',w:5000,base:1900,km:55,heavy:1,ic:'<path d="M1 15V4h13v11zM14 8h5l4 4v3h-9"/><circle cx="5" cy="17" r="2"/><circle cx="10" cy="17" r="2"/><circle cx="19" cy="17" r="2"/>'}];
+{k:'kamyonet',n:'Kamyonet',sub:'3,5 t sınıfı',w:3000,base:1300,km:40,ic:''},
+{k:'kamyon6',n:'6 teker',sub:'2 dingil',w:10000,base:2600,km:60,heavy:1,ic:''},
+{k:'kamyon8',n:'8 teker',sub:'3 dingil',w:15000,base:3200,km:70,heavy:1,ic:''},
+{k:'kamyon10',n:'10 teker',sub:'3 dingil',w:18000,base:3800,km:80,heavy:1,ic:''},
+{k:'kirkayak',n:'Kırkayak',sub:'4 dingil',w:22000,base:4600,km:95,heavy:1,ic:''},
+{k:'tir',n:'Tır',sub:'13,6 m dorse',w:25000,base:5800,km:115,heavy:1,ic:''}];
 V.forEach(v=>{const r=KURAL.arac[v.k];if(r){v.w=r.maxKg;v.max=r.maxKm||0}});
 const T=[
 {n:'Evrak',lo:0,hi:2,x:0,d:'',mv:0},
@@ -326,8 +331,8 @@ const T=[
 {n:'Parça eşya taşıma',lo:100,hi:800,x:250,d:'2 kişi yükleme',mv:800}];
 const TS=Object.fromEntries(T.map(t=>[t.n,[t.x,t.d]]));
 const fits=t=>st.kg>=t.lo&&st.kg<=t.hi;
-const kgOf=v=>{const k=Math.pow(800,v/100);return k<10?Math.max(1,Math.round(k)):k<100?Math.round(k/5)*5:Math.round(k/10)*10};
-const vOf=k=>Math.round(Math.log(Math.max(1,k))/Math.log(800)*100);
+const kgOf=v=>{const k=Math.pow(25000,v/100);return k<10?Math.max(1,Math.round(k)):k<100?Math.round(k/5)*5:k<1000?Math.round(k/10)*10:Math.round(k/100)*100};
+const vOf=k=>Math.round(Math.log(Math.max(1,k))/Math.log(25000)*100);
 const fixType=()=>{const c=T.find(t=>t.n===st.type);if(c&&fits(c))return '';const prev=st.type;const n=T.filter(fits);const pick=n.find(t=>t.n==='Koli')||n.at(-1);st.type=pick.n;return prev+' '+st.kg+' kg için uygun değil, '+pick.n+' seçildi. İstersen değiştir.'};
 const chipsHtml=()=>T.filter(fits).map(t=>'<button class="chip'+(t.n===st.type?' on':'')+'" data-type="'+t.n+'">'+t.n+'</button>').join('');
 const ws=()=>st.kg<=5?0:st.kg<=20?15:st.kg<=100?40:90;
@@ -344,16 +349,20 @@ const waParse=m=>{const t=m.toLocaleLowerCase('tr');const found=[];for(const k i
 const UCS=[['Ankara','ESB',1],['İzmir','ADB',1],['Antalya','AYT',1],['Trabzon','TZX',1.15],['Diyarbakır','DIY',1.2],['Erzurum','ERZ',1.25]];
 const ucP=()=>{const u=st.uc,c=UCS[u.c],ilk=EU(st.from)?220:180,hava=Math.round((350+28*Math.max(u.kg,u.ds))*c[2]/10)*10,son=250;return{ilk,hava,son,t:ilk+hava+son}};let CUZ=320;const NAKMAX=KURAL.nakit.max;
 const PMS={kart:['Kart · ·· 4417','Ödeme gönderi anında, bloke ile'],cuzdan:['KAPI cüzdanı','Bakiye: '],'nakit-ben':['Nakit · ben öderim','Kuryeye alışta öde'],'nakit-alici':['Nakit · alıcı öder','Alıcı teslimde kuryeye öder']};
-const OZV={motor:['Motor',350,9],oto:['Otomobil',550,14],minivan:['Minivan',750,18],panel:['Panelvan',950,22],kamyon:['Kamyon (3,5 t+)',1600,35]};
+const MK={forklift:{ad:'Forklift',not:'2,5 t kaldırma · operatörlü',isler:['Palet indirme / yükleme','Depo içi taşıma','Tır boşaltma'],taban:{2:3000,4:5000,8:8500}},kepce:{ad:'Kepçe',not:'beko loder · operatörlü',isler:['Kazı / temel','Hafriyat yükleme','Moloz ve tesviye'],taban:{2:4500,4:8000,8:14000}}};
+const MOPS=[['Ramazan K.','4,9',.94,'25 dk','2019 · 2,5 t'],['Serkan A.','4,8',1,'15 dk','2021 · 3 t'],['İsmail T.','4,7',1.08,'40 dk','2017 · 2,5 t']];
+const MKH={2:'2 saat',4:'Yarım gün',8:'Tam gün'};
+const keepY=sc=>{const b=S.querySelector('.body'),y=b?b.scrollTop:0;go(sc);const n=S.querySelector('.body');if(n)n.scrollTop=y};
+const OZV={motor:['Motor',350,9],oto:['Otomobil',550,14],minivan:['Minivan',750,18],panel:['Panelvan',950,22],kamyonet:['Kamyonet',1200,30],kamyon6:['6 teker kamyon',1600,35]};
 const OZH={4:60,8:120};const ozP=()=>{const o=st.oz,v=OZV[o.veh];return Math.round(v[1]*o.h*(C.s?[1,1.1,1.2][C.s]:1)/10)*10};const LAST=[{r:'Altunizade → Moda',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,veh:'motor',p:125,w:'Dün 10:30'},{r:'Ataşehir → Altunizade',from:'Ataşehir Merkez',to:'Altunizade, Üsküdar',type:'Evrak',kg:1,veh:'motor',p:110,w:'Pazartesi 15:10'}];const AWAY={emanet:['Anlaşmalı emanet noktasına','Yıldız Bakkal · sözleşmeli nokta E-014 · 120 m · teslimde nokta kodu + alıcı PIN'],kapici:['Kapıcıya bıraksın','Fotoğraflı teslim'],iade:['Bana geri getirsin','İade ücreti alınır']};const REP={tek:'Tek sefer',hafta:'Hafta içi 09:00',gun:'Her gün 09:00',hafta1:'Pazartesi 09:00'};
-const reset=()=>{st={wa:[],ph:null,uc:{c:0,kg:3,ds:2},pm:'kart',oz:{veh:'motor',h:4,start:'simdi'},via:[],ext:{},pool:false,fav:false,plate:false,nb:false,vcode:'',claim:null,ck:null,cph:0,cdesc:'',away:'emanet',rep:'tek',ans:null,scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
+const reset=()=>{st={wa:[],ph:null,uc:{c:0,kg:3,ds:2},pm:'kart',oz:{veh:'motor',h:4,start:'simdi'},mk:{m:'forklift',is:0,h:4,start:'simdi',adr:'',not:''},via:[],ext:{},pool:false,fav:false,plate:false,nb:false,vcode:'',claim:null,ck:null,cph:0,cdesc:'',away:'emanet',rep:'tek',ans:null,scr:'home',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,val:1500,veh:'motor',ex:false,nod:false,mode:'sabit',offer:null,picked:null,phase:0,free:3,extra:0,rate:0}};
 const clear=()=>{timers.forEach(clearTimeout);timers=[]};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const pts=()=>[st.from,st.to].concat(st.via||[]);const leg=(x,y)=>{const a=P[x],b=P[y];return Math.hypot(a[0]-b[0],a[1]-b[1])*1.3};
 const km=()=>{const q=pts();let d=0;for(let i=1;i<q.length;i++)d+=leg(q[i-1],q[i]);return Math.max(1,Math.round(d*10)/10)};
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
 const vp=(v,k=km())=>v.base+Math.max(0,k-3)*v.km;
-const SPD={yaya:5,bisiklet:14,motor:28,oto:24,minivan:22,panel:20,kamyon:18};
+const SPD={yaya:5,bisiklet:14,motor:28,oto:24,minivan:22,panel:20,kamyonet:20,kamyon6:17,kamyon8:16,kamyon10:16,kirkayak:15,tir:14};
 const isM=v=>v.k==='motor',soft=v=>v.k==='yaya'||v.k==='bisiklet',car=v=>!isM(v)&&!soft(v),hv=v=>!!v.heavy;
 const EU=a=>a.includes('Beşiktaş')||a.includes('Şişli');const crossN=()=>{const q=pts();let n=0;for(let i=1;i<q.length;i++)if(EU(q[i-1])!==EU(q[i]))n++;return n};const cross=()=>crossN()>0;
 const dupStop=()=>{const q=pts();for(let i=1;i<q.length;i++)if(q[i]===q[i-1])return true;return false};
@@ -381,7 +390,7 @@ const rec=v=>ok(v)&&!(st.type==='Pasta'&&v.k==='bisiklet')&&!(st.type==='Elektro
 const cheap=()=>{const v=V.find(rec);return v?vq(v):0};
 const estHtml=()=>{const v=V.find(rec);if(!v)return '<p class="warn">Bu paket için uygun araç yok.</p>';const t=TS[st.type];return '<div class="sum"><div><span>'+v.n+' ile '+km()+' km</span><span>'+tl(Math.round(vp(v)/5)*5)+'</span></div><div><span>Paket türü'+(t[1]?'<small>'+t[1]+'</small>':'')+'</span><span>'+(t[0]?'+'+tl(t[0]):'—')+'</span></div><div><span>Ağırlık · '+st.kg+' kg</span><span>'+(ws()?'+'+tl(ws()):'—')+'</span></div>'+(vq(v)-toll(v)>vq0(v)?'<div><span>Yol ve hava<small>'+condTxt()+'</small></span><span>+'+tl(vq(v)-toll(v)-vq0(v))+'</span></div>':'')+(toll(v)?'<div><span>Köprü/tünel geçişi<small>'+rnote(v).replace(' · ','')+'</small></span><span>+'+tl(toll(v))+'</span></div>':'')+'<div class="tot"><span>Önerilen fiyat</span><span>'+tl(vq(v))+'</span></div></div>'+(C.w!=='acik'&&!car(v)?'<p class="tip">Hava farkının tamamı kuryeye gider.</p>':'')};
 const price=()=>{const v=V.find(x=>x.k===st.veh);let p=vq(v);if(st.ex)p*=1.4;if(st.pool)p*=0.8;if(st.ex&&st.nod)p+=60;p+=(st.via||[]).length*DUR;return Math.round(p/5)*5};
-const heavyV=()=>['minivan','panel','kamyon'].includes(st.veh);
+const heavyV=()=>['minivan','panel','kamyonet','kamyon6','kamyon8','kamyon10','kirkayak','tir'].includes(st.veh);
 const extV=(k,base)=>k==='irs'?Math.round(base*0.5/5)*5:EXT[k][1];
 const extT=base=>Object.keys(st.ext||{}).filter(k=>st.ext[k]&&(k!=='yard'||heavyV())).reduce((a,k)=>a+extV(k,base),0);
 const total=()=>{const b=st.picked?st.picked.p:price();return b+ins()+st.extra+extT(b)};
@@ -397,6 +406,7 @@ ${NEW11?'<div class="card" style="background:#0c1426;color:#fff;border-color:#0c
 <div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><button class="${BIZ?'':'on'}" data-biz="0">Bireysel</button><button class="${BIZ?'on':''}" data-biz="1">İşletme</button></div>
 ${BIZ?'<div class="card" style="background:#eef3ff;border-color:#c9d6f3"><div style="display:flex;justify-content:space-between;gap:8px"><b>Lale Çiçekçilik</b><span class="tip">işletme hesabı</span></div><button class="go" data-again="0" style="margin-top:8px">Dünkünün aynısı · tek dokunuş</button><div class="tip" style="margin-top:6px">Dün 10:30 · Altunizade → Moda · Çiçek 3 kg · Motor. Fiyat bugünün yol durumuna göre yeniden hesaplanır, onaylamadan gönderilmez.</div><div class="sum" style="margin-top:8px"><div><span>Bu ay</span><span>23 gönderi · 2.940 TL</span></div><div><span>Durum</span><span>hepsi ödendi ✓</span></div><div><span>Ödeme</span><span>her gönderide karttan</span></div></div><div class="lbl">Fatura nasıl kesilsin?</div><div class="seg"><button class="'+(INV==='ay'?'on':'')+'" data-inv="ay">Ay sonu toplu</button><button class="'+(INV==='tek'?'on':'')+'" data-inv="tek">Her gönderiye</button></div><div class="tip" style="margin-top:6px">'+(INV==='ay'?'1 Ocak\'ta bu ayın tüm gönderileri tek e-faturada.':'Her gönderiden sonra e-fatura e-postana gelir.')+' Ödeme her durumda gönderi anında alınır.</div></div>':''}
 <button class="rad" id="ozel" style="margin-bottom:4px"><i style="border:0;width:auto;height:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>Özel kurye kirala</b><small>4 ya da 8 saat; kurye gün boyu sadece senin işlerini yapar</small></span></button>
+<button class="rad" id="makine" style="margin-bottom:4px"><i style="border:0;width:auto;height:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h11V11H8L5 15H3z"/><path d="M14 18V5M14 7l6 2v6"/><circle cx="6" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></i><span><b>İş makinesi · forklift, kepçe <span class="tagx" style="font-size:10px">YENİ</span></b><small>Fiyatı operatörle konuşup anlaşırsın, KAPI kayda alır</small></span></button>
 <button class="rad" id="ucak" style="margin-bottom:4px"><i style="border:0;width:auto;height:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/><path d="M6 10h8"/></svg></i><span><b>Uçak kargo · şehirlerarası <span class="tagx" style="font-size:10px">YAKINDA</span></b><small>Kapından alıp havalimanına, varışta kapıya</small></span></button>
 <div class="lbl">Alış adresi</div><div class="fld"><span class="dot" style="background:#1f48a8"></span><select id="from">${opts(st.from)}</select></div>
 <div class="chips" style="margin-top:6px">${BOOK.map((b,i)=>'<button class="chip'+(st.from===b[1]?' on':'')+'" data-bkf="'+i+'" style="font-size:12px;min-height:36px">'+b[0]+'</button>').join('')}</div>
@@ -412,7 +422,7 @@ ${LAST.map((x,i)=>'<div class="card" style="display:flex;align-items:center;gap:
 paket:()=>sb+hd('Paket','home')+bar(1)+`<div class="body">
 <button class="rad" id="phm" style="margin-bottom:6px"><i style="border:0;width:auto;height:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>Fotoğrafla ölç <span class="tagx" style="font-size:10px">YENİ</span></b><small>Paketin fotoğrafını çek; boyut, ağırlık ve araç önerelim</small></span></button>
 ${st.ph?'<div class="card" style="background:#eef3ff;border-color:#c9d6f3"><b style="font-size:13px">Fotoğraftan tahmin: '+st.ph.d+' · ~'+st.ph.kg+' kg</b><div class="tip">Önerilen araç: <b>'+V.find(v=>v.k===st.ph.v).n+'</b>. '+st.ph.n+' Tahmindir; kurye alışta kontrol eder, fark çıkarsa fiyat ona göre güncellenir.</div></div>':''}
-<div class="lbl">Yaklaşık ağırlık: <b id="kgv">${st.kg} kg</b></div><input id="kg" type="range" min="0" max="100" value="${vOf(st.kg)}" style="width:100%" aria-label="Ağırlık">
+<div class="lbl">Yaklaşık ağırlık: <b id="kgv">${st.kg.toLocaleString('tr-TR')} kg</b></div><input id="kg" type="range" min="0" max="100" value="${vOf(st.kg)}" style="width:100%" aria-label="Ağırlık">
 <div class="lbl">Tür <span style="font-weight:400">· bu ağırlığa uygun olanlar</span></div><div class="chips" id="chips">${chipsHtml()}</div><p class="tip" id="tnote">${st.tnote||''}</p>
 <div class="lbl">Beyan değeri (TL)</div><div class="fld"><input id="val" type="number" inputmode="numeric" min="0" value="${st.val}"></div>
 <p class="tip">${st.val>2500?'2.500 TL üstü için ek sigorta: '+tl(ins()):'2.500 TL\'ye kadar teminat fiyata dahil.'}</p>
@@ -423,7 +433,7 @@ ${st.mode==='teklif'?(()=>{const mn=Math.ceil(cheap()*0.8/5)*5;if(st.offer==null
 </div><div class="foot"><button class="go" data-go="arac" ${st.nb?'':'disabled'}>${st.nb?'Devam · '+(st.mode==='teklif'?'teklifin '+tl(st.offer):tl(cheap())+'\'den'):'Önce yasaklı ürün onayını ver'}</button></div>`,
 arac:()=>{if(st.ph&&!st.phUsed){st.phUsed=1;if(ok(V.find(v=>v.k===st.ph.v)))st.veh=st.ph.v}if(!ok(V.find(v=>v.k===st.veh))){const f=V.find(ok);if(f)st.veh=f.k}return sb+hd('Araç seç','paket')+bar(2)+`<div class="body">
 ${condBox()}
-${V.map(v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic">'+(window.ARAC&&ARAC[v.k]?ARAC[v.k]:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg>')+'</span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'}).join('')}
+${(()=>{const row=v=>{const g=ok(v);const cb=cf(v).blk;const why=!g?(cb?cb:st.kg>v.w?'max '+v.w.toLocaleString('tr-TR')+' kg':v.max?'en fazla '+v.max+' km':'pakete uymaz'):(st.type==='Pasta'&&v.k==='bisiklet'?'pasta için önerilmez':'max '+v.w.toLocaleString('tr-TR')+' kg')+' · ~'+eta(v)+' dk'+rnote(v)+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'');return '<button class="opt'+(st.veh===v.k?' on':'')+(g?'':' off')+'" data-veh="'+v.k+'" '+(g?'':'disabled')+'><span class="ic">'+(window.ARAC&&ARAC[v.k]?ARAC[v.k]:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f48a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v.ic+'</svg>')+'</span><span class="t"><b>'+v.n+(v.sub?' <span style="font-weight:500;color:#5d677d;font-size:12px">'+v.sub+'</span>':'')+'</b><small>'+why+'</small></span><span class="pr">'+(g?tl(vq(v)):'—')+'</span></button>'};const hvOpen=st.hv||V.some(v=>v.heavy&&v.k===st.veh)||st.kg>3000;return V.filter(v=>!v.heavy).map(row).join('')+'<button class="hvt" id="hvt" aria-expanded="'+hvOpen+'"><span><b>Ağır vasıta</b><small>6 teker · 8 teker · 10 teker · kırkayak · tır</small></span><span class="hvi">'+(hvOpen?'Gizle':'Göster')+'</span></button>'+(hvOpen?V.filter(v=>v.heavy).map(row).join(''):'')})()}
 <div class="lbl">Teslim hızı</div><div class="seg" style="grid-template-columns:repeat(3,1fr)"><button class="${st.pool?'on':''}" data-spd="pool" ${['motor','oto'].includes(st.veh)&&!(st.via||[]).length?'':'disabled'}>Ekonomik</button><button class="${!st.pool&&!st.ex?'on':''}" data-spd="std">Standart</button><button class="${st.ex?'on':''}" data-spd="ex" ${(st.via||[]).length?'disabled':''}>Express</button></div>
 <p class="tip">${st.ex?'Express (+%40): önce senin paketin teslim edilir. Kurye yolda sadece alım yapabilir, başka teslim yapmaz.':st.pool?'Ekonomik (%20 ucuz): kurye senin paketini aynı yöne giden başka paketlerle birlikte taşır. Yol paylaşıldığı için ucuzdur, ama kurye başka adreslere de uğrar; genelde birkaç saat içinde teslim edilir.':'Kurye en kısa rotadan gelir; yolda başka paket alıp teslim edebilir.'}${(st.via||[]).length?' Çoklu durakta Express ve Ekonomik yok.':''} Süreler tahminidir; mevzuat gereği teslim süresi taahhüt edilmez.</p>
 ${st.ex?'<div class="tg"><span class="t"><b>Sapmasız</b><small>Kurye yolda hiç alım yapmaz · +60 TL</small></span><input class="sw" type="checkbox" id="nod" '+(st.nod?'checked':'')+' aria-label="Sapmasız Express"></div>':''}
@@ -481,6 +491,28 @@ yeni:()=>sb+hd('KAPI 1.1\'de yeni','home')+`<div class="body">
 ${[['WhatsApp\'tan gönder','Uygulama açmadan: ne göndereceğini yaz, fiyat ve onay linki gelsin.','wa'],['Fotoğrafla ölç','Paketin fotoğrafından boyut, ağırlık ve doğru araç önerisi.','phtry'],['Adres defteri','Ev, Dükkân, Ofis: kayıtlı adreslerine tek dokunuş.','home'],['Mühürlü çanta','Değerli gönderide numaralı mühür; açılırsa belli olur.','sealtry']].map(x=>'<div class="card"><b>'+x[0]+'</b><div class="tip" style="margin:2px 0 8px">'+x[1]+'</div><button class="chip" data-try="'+x[2]+'">Dene</button></div>').join('')}
 <p class="tip">Kurye uygulamasında da yeni: kaza algılama, sesli mod, karanlık mod, dil seçeneği.</p>
 </div><div class="foot"><button class="go" data-go="home">Tamam</button></div>`,
+makine:()=>{const m=st.mk,k=MK[m.m];return sb+hd('İş makinesi','home')+`<div class="body">
+<p class="tip" style="margin-top:0">Forklift ve kepçede liste fiyatı yok. İşini yaz, yakındaki operatörler teklif versin, istersen pazarlık et. Anlaştığınız fiyat KAPI'ye kaydedilir, ödeme KAPI üzerinden kartında bloke ile yapılır.</p>
+<div class="lbl">Makine</div><div class="rads">${Object.entries(MK).map(([key,x])=>'<button class="rad'+(m.m===key?' on':'')+'" data-mkm="'+key+'" aria-pressed="'+(m.m===key)+'"><i></i><span class="mko"><span style="width:84px;height:50px;flex:none;display:block">'+(window.ARAC&&ARAC[key]?ARAC[key]:'')+'</span><span><b>'+x.ad+'</b><small>'+x.not+'</small></span></span></button>').join('')}</div>
+<div class="lbl">İş</div><div class="chips">${k.isler.map((x,i)=>'<button class="chip'+(m.is===i?' on':'')+'" data-mki="'+i+'">'+x+'</button>').join('')}</div>
+<div class="lbl">Süre</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">${[2,4,8].map(h=>'<button class="'+(m.h===h?'on':'')+'" data-mkh="'+h+'">'+MKH[h]+'</button>').join('')}</div>
+<div class="lbl">Adres</div><div class="fld"><span class="dot" style="background:#1f48a8"></span><select id="mkadr" aria-label="İş adresi">${opts(m.adr||st.from)}</select></div>
+<div class="lbl">Ne zaman</div><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${m.start==='simdi'?'on':''}" data-mks="simdi">Şimdi</button><button class="${m.start==='yarin'?'on':''}" data-mks="yarin">Yarın 08:00</button></div>
+<div class="lbl">Operatöre not</div><div class="fld"><input id="mknot" maxlength="120" value="${(m.not||'').replace(/"/g,'&quot;')}" placeholder="Örn: 12 palet, rampa yok, zemin beton" aria-label="Operatöre not"></div>
+<div class="card" style="background:#fff8e1;border-color:#f3d37a;margin-top:12px"><b style="font-size:13px">Pazarlığı uygulamada yap</b><div class="tip">Telefonda ya da sahada yapılan anlaşma KAPI'ye kaydolmaz; hasar güvencesi, sigorta ve itiraz hakkı yalnız uygulamadaki anlaşmada geçerli.</div></div>
+</div><div class="foot"><button class="go" id="mkreq">Teklif iste</button></div>`},
+mteklif:()=>{const m=st.mk,k=MK[m.m];return sb+hd('Teklifler','makine')+`<div class="body">
+<div class="sum"><div><span>${k.ad} · ${k.isler[m.is]}</span><span>${MKH[m.h]}</span></div><div><span>Adres</span><span>${(m.adr||st.from).split(',')[0]}</span></div><div><span>Zaman</span><span>${m.start==='simdi'?'Şimdi':'Yarın 08:00'}</span></div></div>
+<p class="tip">Teklifi kabul edebilir ya da kendi fiyatını yazabilirsin. Operatör kabul ederse o fiyat kayda geçer.</p>
+${MOPS.map((o,i)=>'<div class="card"><div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:38px;height:38px;border-radius:50%;background:#eef3ff;color:#1f48a8;display:grid;place-items:center;font-weight:700;flex:none">'+o[0][0]+'</span><span style="flex:1;min-width:0"><b>'+o[0]+' · ★ '+o[1]+'</b><small style="display:block;color:#5d677d;font-size:12px">'+k.ad+' '+o[4]+' · '+o[3]+' uzakta · belgeleri doğrulandı</small></span><b style="font-size:17px;white-space:nowrap">'+tl(m.of[i])+'</b></div>'+((m.msg||{})[i]?'<div class="tip" style="margin-top:6px;background:#f2f5fb;border-radius:10px;padding:6px 10px">'+m.msg[i]+'</div>':'')+(m.ce===i?'<div class="neg"><div class="fld"><input id="mkcv" type="number" inputmode="numeric" min="0" step="50" placeholder="Senin fiyatın (TL)" aria-label="Karşı teklif"></div><button class="go" data-mksend="'+i+'" style="width:auto;padding:0 16px">Gönder</button></div>':'<div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-mkctr="'+i+'">Karşı teklif</button><button class="on" data-mkacc="'+i+'">Kabul et</button></div>')+'</div>').join('')}
+<p class="tip">Fiyatlar sabit tarife değil, operatörün teklifi. Teklife makine, operatör ve gidiş dahil; ek iş çıkarsa uygulamadan yeni fiyat gelir, sen onaylamadan eklenmez.</p>
+</div>`},
+mok:()=>{const m=st.mk,k=MK[m.m],d=m.deal,o=MOPS[d.i];return sb+hd('Anlaşma kaydedildi','home')+`<div class="body">
+<div class="card" style="text-align:center;background:#eef8f1;border-color:#bfe3cc"><div class="tip" style="margin:0">Anlaşılan fiyat</div><div style="font:800 30px 'Barlow Semi Condensed',sans-serif;color:#0c1426;margin:2px 0">${tl(d.price)}</div><div class="tip" style="margin:0">${o[0]} · ${k.ad} · ${MKH[m.h]}</div></div>
+<div class="sum"><div><span>KAPI kaydı</span><span>${d.no}</span></div><div><span>İş</span><span>${k.isler[m.is]}</span></div><div><span>Adres</span><span>${(m.adr||st.from).split(',')[0]}</span></div><div><span>Ödeme</span><span>kartında bloke · ${tl(d.price)}</span></div></div>
+<div class="lbl">Bu kayıtla</div><ul class="tl" style="margin-top:4px"><li class="done"><i></i>Fiyat sabit: operatör sahada değiştiremez</li><li class="done"><i></i>Ek iş olursa uygulamadan teklif gelir, onayın olmadan eklenmez</li><li class="done"><i></i>Operatör belgesi, makine ruhsatı ve sigorta KAPI'de doğrulandı</li><li class="now"><i></i>İş bitince operatör fotoğraf yükler, sen onaylarsın; 2 saat içinde itiraz yoksa ödeme çekilir</li></ul>
+<p class="tip">Vadeli ödeme yok: ücret iş günü karttan çekilir, fatura istersen iş başına ya da ay sonu toplu kesilir.</p>
+</div><div class="foot"><button class="go" data-go="home">Ana sayfaya dön</button></div>`},
 ucak:()=>{const u=st.uc,c=UCS[u.c],ap=EU(st.from)?'İstanbul Havalimanı (IST)':'Sabiha Gökçen (SAW)',P=ucP();return sb+hd('Uçak kargo','home')+`<div class="body">
 <div class="card" style="background:#fff8e6;border-color:#f0d58a"><b style="font-size:13px">Henüz açık değil · ön kayıt</b><div class="tip">Havayolu kargo anlaşması tamamlanınca açılacak. Fiyatlar ve süreler örnektir.</div></div>
 <div class="lbl">Nasıl çalışır</div><div class="sum"><div><span>1. KAPI kuryesi kapından alır</span><span>${st.from.split(',')[0]}</span></div><div><span>2. Havalimanı kargo terminaline teslim</span><span>${ap.split(' (')[0]}</span></div><div><span>3. Anlaşmalı havayolu taşır</span><span>${c[1]}</span></div><div><span>4. Varışta anlaşmalı kurye kapıya getirir</span><span>${c[0]}</span></div></div>
@@ -492,7 +524,7 @@ ucak:()=>{const u=st.uc,c=UCS[u.c],ap=EU(st.from)?'İstanbul Havalimanı (IST)':
 <div class="lbl">Uçakla gönderilemez</div><p class="tip" style="margin-top:0">Lityum pil ve powerbank (cihaz içinde değilse), yanıcı sıvı, aerosol ve parfüm, gaz tüpü, mıknatıs, bozulabilir gıda (soğuk zincir yoksa) ve KAPI yasaklı ürün listesindeki her şey. Havayolu paketi X-ray'den geçirir; beyan zorunludur.</p>
 </div><div class="foot"><button class="go" id="ucok">Ön kayıt ol · açılınca haber ver</button></div>`},
 ozelok:()=>{const o=st.oz,v=OZV[o.veh];return sb+hd('Özel kurye ayarlandı')+`<div class="body">
-${(()=>{const K={motor:['Mert K.','4,9','34 ABC 123'],oto:['Selin A.','4,8','34 KPL 58'],minivan:['Can T.','4,9','34 DKM 412'],panel:['Okan B.','4,7','34 PNL 77'],kamyon:['Hasan Y.','4,8','34 KMY 903']}[o.veh];return '<div class="card offer"><span class="av">'+K[0][0]+'</span><span class="t"><b>'+K[0]+' · ★ '+K[1]+'</b><small>'+K[2]+' · '+v[0]+'</small></span>'})()}<span class="pr">${tl(ozP())}</span></div>
+${(()=>{const K={motor:['Mert K.','4,9','34 ABC 123'],oto:['Selin A.','4,8','34 KPL 58'],minivan:['Can T.','4,9','34 DKM 412'],panel:['Okan B.','4,7','34 PNL 77'],kamyonet:['Hasan Y.','4,8','34 KMY 903'],kamyon6:['Ercan D.','4,9','34 KTR 216']}[o.veh];return '<div class="card offer"><span class="av">'+K[0][0]+'</span><span class="t"><b>'+K[0]+' · ★ '+K[1]+'</b><small>'+K[2]+' · '+v[0]+'</small></span>'})()}<span class="pr">${tl(ozP())}</span></div>
 <div class="sum"><div><span>Başlangıç</span><span>${o.start==='simdi'?'şimdi, ~12 dk sonra yanında':'yarın 09:00'}</span></div><div><span>Süre</span><span>${o.h} saat · ${OZH[o.h]} km dahil</span></div><div><span>Kalan süre</span><span>${o.h} sa 0 dk</span></div></div>
 <div class="lbl">İş ekle</div><p class="tip">Süre boyunca alış ve teslim adreslerini buradan eklersin; kurye sırayla yapar. Her teslimde PIN ve fotoğraf yine alınır, kara kutu kaydı tutulur.</p>
 <button class="chip" id="ozadd">+ Teslim ekle</button>${st.ozn?'<p class="tip" style="color:#14915a;font-weight:600">'+st.ozn+' teslim kuyrukta</p>':''}
@@ -562,6 +594,24 @@ if(t.dataset.inv){INV=t.dataset.inv;go('home');return}
 if(t.dataset.biz){BIZ=t.dataset.biz==='1';go('home');return}
 if(t.dataset.again){const x=LAST[+t.dataset.again];Object.assign(st,{nb:true,from:x.from,to:x.to,type:x.type,kg:x.kg,veh:x.veh,mode:'sabit',ex:false,offer:null,offers:null,picked:null});const v=V.find(q=>q.k===x.veh);if(!ok(v)){const r=V.find(rec);if(r)st.veh=r.k;go('arac');toast(v.n+' bugün bu iş için uygun değil: '+(cf(v).blk||'kural')+'. Başka araç seç.');return}go('fiyat');toast(x.r+' hazır. Fiyatı kontrol et ve gönder.');return}
 if(t.id==='kayit'){go('kayit');return}
+if(t.id==='hvt'){st.hv=!(st.hv||V.some(v=>v.heavy&&v.k===st.veh)||st.kg>3000);if(!st.hv&&V.some(v=>v.heavy&&v.k===st.veh)){st.hv=true;toast('Seçili araç ağır vasıta, grup açık kalır.')}keepY('arac');return}
+if(t.id==='makine'){go('makine');return}
+if(t.dataset.mkm){st.mk.m=t.dataset.mkm;st.mk.is=0;keepY('makine');return}
+if(t.dataset.mki){st.mk.is=+t.dataset.mki;keepY('makine');return}
+if(t.dataset.mkh){st.mk.h=+t.dataset.mkh;keepY('makine');return}
+if(t.dataset.mks){st.mk.start=t.dataset.mks;keepY('makine');return}
+if(t.id==='mkreq'){const b=MK[st.mk.m].taban[st.mk.h];st.mk.of=MOPS.map(o=>Math.round(b*o[2]/50)*50);st.mk.msg={};st.mk.ce=null;st.mk.deal=null;go('mteklif');toast('3 operatör teklif verdi.');return}
+if(t.dataset.mkctr){st.mk.ce=+t.dataset.mkctr;keepY('mteklif');const n=S.querySelector('#mkcv');if(n)n.focus();return}
+if(t.dataset.mksend){const i=+t.dataset.mksend,inp=S.querySelector('#mkcv'),v=Math.round((+(inp&&inp.value)||0)/50)*50,o=st.mk.of[i],nm=MOPS[i][0];
+ if(!v||v<100){toast('Geçerli bir fiyat yaz.');return}
+ if(v>=o){st.mk.msg[i]='Bu zaten teklifin üstünde; '+tl(o)+' ile kabul edebilirsin.'}
+ else if(v>=o*.92){st.mk.of[i]=v;st.mk.msg[i]=nm+': Tamam, '+tl(v)+' olur. Kabul edersen kayda geçer.'}
+ else if(v>=o*.78){const c=Math.round((v+o)/2/50)*50;st.mk.of[i]=c;st.mk.msg[i]=nm+': '+tl(v)+' olmaz, '+tl(c)+' yaparım.'}
+ else{const mn=Math.round(o*.9/50)*50;st.mk.msg[i]=nm+': Bu işe '+tl(v)+' yetmez, en az '+tl(mn)+' çıkar.'}
+ st.mk.ce=null;keepY('mteklif');return}
+if(t.dataset.mkacc){const i=+t.dataset.mkacc,no='MK-'+(2040+Math.floor(Math.random()*900));st.mk.deal={i,price:st.mk.of[i],no};
+ try{const l=JSON.parse(localStorage.getItem('kapi-mk')||'[]');l.unshift({no,m:MK[st.mk.m].ad,is:MK[st.mk.m].isler[st.mk.is],h:MKH[st.mk.h],op:MOPS[i][0],ilk:Math.round(MK[st.mk.m].taban[st.mk.h]*MOPS[i][2]/50)*50,fiyat:st.mk.of[i],adr:(st.mk.adr||st.from).split(',')[0],t:Date.now()});localStorage.setItem('kapi-mk',JSON.stringify(l.slice(0,30)))}catch(x){}
+ go('mok');toast('Anlaşma KAPI\'ye kaydedildi: '+no);return}
 if(t.id==='ozel'){go('ozel');return}
 if(t.id==='n11x'){NEW11=false;try{localStorage.setItem('kapi-11','1')}catch(x){}go('home');return}
 if(t.id==='n11'){NEW11=false;try{localStorage.setItem('kapi-11','1')}catch(x){}go('yeni');return}
@@ -588,6 +638,7 @@ if(t.id==='cphdemo'){st.cph=1;st.cdesc=(S.querySelector('#cdesc')||{}).value||st
 if(t.id==='csend'){st.claim={id:'HD-119',k:CK.find(x=>x[0]===st.ck)[1]};go('teslim');setTimeout(()=>toast('Dosya HD-119 açıldı. Destek ekibi 72 saat içinde karar verecek.'),200);return}
 if(t.id==='again'){reset();go('home')}});
 S.addEventListener('change',e=>{const t=e.target;
+if(t.id==='mkadr'){st.mk.adr=t.value;return}
 if(t.id==='cph'&&t.files&&t.files.length){st.cph=1;st.cdesc=(S.querySelector('#cdesc')||{}).value||st.cdesc;go('hasar');return}
 if(t.id==='from'||t.id==='to'){st[t.id]=t.value;go('home')}
 if(t.id==='val'){st.val=Math.max(0,+t.value||0);go('paket')}
@@ -607,7 +658,7 @@ if(t.id==='kg'){st.kg=kgOf(+t.value);st.tnote=fixType()||st.tnote;go('paket')}
 if(t.id==='nb'){st.nb=t.checked;go('paket');return}
 if(t.id==='own'){st.mode=t.checked?'teklif':'sabit';if(t.checked)st.offer=null;go('paket')}
 if(t.id==='offer'){st.offer=Math.max(0,Math.round(+t.value||0));go(st.scr==='paket'?'paket':'fiyat')}});
-S.addEventListener('input',e=>{if(e.target.id==='kg'){st.kg=kgOf(+e.target.value);const nt=fixType();if(nt)st.tnote=nt;S.querySelector('#chips').innerHTML=chipsHtml();S.querySelector('#tnote').textContent=st.tnote||'';S.querySelector('#kgv').textContent=st.kg+' kg';S.querySelector('#est').innerHTML=estHtml();const g=S.querySelector('.foot .go');if(g&&st.mode!=='teklif')g.textContent='Devam · '+tl(cheap())+'\'den'}});
+S.addEventListener('input',e=>{if(e.target.id==='mknot'){st.mk.not=e.target.value;return}if(e.target.id==='kg'){st.kg=kgOf(+e.target.value);const nt=fixType();if(nt)st.tnote=nt;S.querySelector('#chips').innerHTML=chipsHtml();S.querySelector('#tnote').textContent=st.tnote||'';S.querySelector('#kgv').textContent=st.kg.toLocaleString('tr-TR')+' kg';S.querySelector('#est').innerHTML=estHtml();const g=S.querySelector('.foot .go');if(g&&st.mode!=='teklif')g.textContent='Devam · '+tl(cheap())+'\'den'}});
 function adv(){if(st.plate){auto();return}st.phase++;if(st.phase>=4){go('teslim');return}go('takip');auto()}
 function auto(){later(adv,4500)}
 reset();go('home');

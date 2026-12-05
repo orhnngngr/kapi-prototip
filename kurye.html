@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1d">
+<meta name="kapi-surum" content="2026-12-05-1.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -140,7 +140,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .crash b{font:800 30px "Barlow Semi Condensed",sans-serif}.crash .n{font:800 64px "Barlow Semi Condensed",sans-serif;margin:8px 0}
 .crash button{width:100%;min-height:52px;border-radius:14px;font:700 16px Inter,sans-serif;margin-top:10px;cursor:pointer;border:0}
 .vbar{display:flex;gap:6px;margin-bottom:8px}.vbar button{flex:1}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vbtn{background:#fff;border:1.5px solid #dfe4ee;border-radius:12px;padding:6px 4px 8px;cursor:pointer;font:600 12px Inter,sans-serif;color:#0c1426;display:flex;flex-direction:column;align-items:center;gap:2px}.vbtn svg{width:100%;height:56px}.vbtn.on{border-color:#1f48a8;background:#eef3ff;box-shadow:0 0 0 2px rgba(31,72,168,.15)}.scr.dk .vbtn{background:#121d33;border-color:#24324e;color:#e8edf7}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vbtn{background:#fff;border:1.5px solid #dfe4ee;border-radius:12px;padding:6px 4px 8px;cursor:pointer;font:600 12px Inter,sans-serif;color:#0c1426;display:flex;flex-direction:column;align-items:center;gap:2px}.vbtn svg{width:100%;height:56px}.vbtn img{height:56px!important}.mkr{background:#fffaf0;border-color:#f3d37a}.mkr .neg{display:flex;gap:8px;margin-top:8px}.mkr .neg .fld{flex:1}.mkr .seg{display:grid;gap:8px}.mkr .seg button{min-height:44px;border:1px solid #1f48a8;border-radius:10px;background:#fff;color:#1f48a8;font:600 14px Inter,sans-serif;cursor:pointer}.mkr .seg button.on{background:#1f48a8;color:#fff}.scr.dk .mkr{background:#1d2436;border-color:#5b4b1f}.vbtn.on{border-color:#1f48a8;background:#eef3ff;box-shadow:0 0 0 2px rgba(31,72,168,.15)}.scr.dk .vbtn{background:#121d33;border-color:#24324e;color:#e8edf7}
 .sheet{position:absolute;inset:0;background:rgba(12,20,38,.45);display:flex;align-items:flex-end}
 .sheet .in{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px}
 .stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
@@ -266,7 +266,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1d · 5 Ara 2026</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.2 · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -318,8 +318,10 @@ nav .wrap{min-height:56px;padding-block:8px}
 <script>
 {
 const S=document.getElementById('scr');
-const VEH=['Yaya','Bisiklet','Motor','Otomobil','Minivan','Panelvan'];
-const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['src','SRC belgesi','Motorlu araçlar için · Motokurye SRC ya da ilgili tür · zorunlu'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap']];
+const VEH=['Yaya','Bisiklet','Motor','Otomobil','Minivan','Panelvan','Kamyonet','Kamyon','Tır','Forklift','Kepçe'];
+const VKEY={Yaya:'yaya',Bisiklet:'bisiklet',Motor:'motor',Otomobil:'oto',Minivan:'minivan',Panelvan:'panel',Kamyonet:'kamyonet',Kamyon:'kamyon10','Tır':'tir',Forklift:'forklift','Kepçe':'kepce'};
+const isMak=()=>st.veh==='Forklift'||st.veh==='Kepçe';
+const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['src','SRC belgesi','Motorlu araçlar için · Motokurye SRC ya da ilgili tür · zorunlu'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap'],['opr','Operatör belgesi','Forklift ve kepçe için · iş makinesi operatör belgesi'],['mak','Makine ruhsatı ve sigortası','Forklift ve kepçe için · tescil ve mali sorumluluk poliçesi']];
 const QS=[['Müşteri sözlü olarak "şuraya da uğrar mısın" derse?',['Ücretsiz uğrarım','"Lütfen uygulamadan isteyin" mesajını gönderirim','İşi iptal ederim'],1],['Express taşırken yolda aldığın paketi ne zaman teslim edersin?',['Hemen, yol üstündeyse','Express teslim edildikten sonra','Müşteri ararsa'],1],['Teslim için ne gerekir?',['Sadece fotoğraf','Fotoğraf ve alıcının PIN kodu','Alıcının imzası'],1]];
 const JOBS=[
 {id:'A',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',pkg:'Çiçek · 3 kg',km:6.6,ex:false,offer:130,sug:140,pin:'4821',msg:'Kapı kodu 1234',ans:'Evdeyim',reg:'Lale Çiçekçilik · hafta içi her gün bu saatte',road:'Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza',route:'Kaza nedeniyle alternatif rota, +0,5 km. Motor trafikten az etkilenir.',rain:0,toll:0,mp:4.8,mn:46,pay:'nakit-alici'},
@@ -361,9 +363,9 @@ basvuru:()=>sb+hd('Kurye başvurusu')+bar(0)+`<div class="body">
 <div class="lbl">Ad soyad</div><div class="fld"><input id="name" value="${st.name}" autocomplete="name"></div>
 <div class="lbl">Telefon</div><div class="fld"><input id="phone" value="${st.phone}" inputmode="tel"></div>
 <p class="tip">Numaran müşterilere hiçbir zaman gösterilmez.</p>
-<div class="lbl">Aracın</div><div class="vgrid">${VEH.map(v=>{const k={Yaya:'yaya',Bisiklet:'bisiklet',Motor:'motor',Otomobil:'oto',Minivan:'minivan',Panelvan:'panel'}[v];return '<button class="vbtn'+(v===st.veh?' on':'')+'" data-veh="'+v+'" aria-pressed="'+(v===st.veh)+'">'+(window.ARAC?ARAC[k]:'')+'<span>'+v+'</span></button>'}).join('')}</div>
+<div class="lbl">Aracın</div><div class="vgrid">${VEH.map(v=>{const k=VKEY[v];return '<button class="vbtn'+(v===st.veh?' on':'')+'" data-veh="'+v+'" aria-pressed="'+(v===st.veh)+'">'+(window.ARAC?ARAC[k]:'')+'<span>'+v+'</span></button>'}).join('')}</div>
 </div><div class="foot"><button class="go" data-go="belge">Devam</button></div>`,
-belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1','src'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
+belge:()=>{const soft=st.veh==='Yaya'||st.veh==='Bisiklet',mak=isMak();const need=DOCS.filter(d=>!(soft&&['ehliyet','ruhsat','p1','src','opr','mak'].includes(d[0]))&&!(mak&&['ruhsat','p1','src'].includes(d[0]))&&!(!mak&&['opr','mak'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
 <p class="tip" style="margin-bottom:8px">${st.veh} ile çalışmak için ${need.length} belge gerekli. Fotoğraf seç ya da örnek yükle.</p>
 ${need.map(d=>'<div class="card"><span class="t"><b>'+d[1]+'</b><small>'+d[2]+'</small></span><label class="up'+(st.docs[d[0]]?' ok':'')+'">'+(st.docs[d[0]]?'Yüklendi ✓':'Yükle')+'<input type="file" accept="image/*,.pdf" data-doc="'+d[0]+'" hidden></label></div>').join('')}
 <button class="chip" id="fill" style="margin-top:4px">Hepsine örnek yükle</button>
@@ -375,6 +377,15 @@ onay:()=>{later(()=>{st.scr='ana';go('ana')},2600);return sb+hd('Başvurun alın
 ana:()=>{if(st.tab==='kazanc')return kaz();const j=JOBS[st.ji];return sb+'<button class="sos" id="sos">SOS</button>'+hd('Merhaba '+st.name.split(' ')[0])+`<div class="body">
 <div class="online${st.online?' on':''}"><span class="t"><b>${st.online?'Çevrimiçisin':'Çevrimdışısın'}</b><small>${st.online?(tired()==='gun'?'Günlük sınır doldu, yeni iş gelmiyor':tired()==='mola'?'Moladasın: yeni iş gelmiyor':tired()?'Mola zamanı: yeni iş gelmiyor':j?'Yakındaki işler aranıyor…':'Bugünlük örnek işler bitti'):'Açınca iş teklifleri gelmeye başlar. Çevrimiçiyken konumun kaydedilir (kara kutu ve güvenlik); kapalıyken takip yok.'}</small></span><input class="sw" type="checkbox" id="on" ${st.online?'checked':''} aria-label="Çevrimiçi"></div>
 ${NEW11k?'<div class="card" style="background:#0c1426;color:#fff;border-color:#0c1426"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>KAPI 1.1\'de yeni</b><button class="chip" id="k11x" style="background:transparent;color:#fff;border-color:#3a4766">Kapat</button></div><div style="font-size:13px;opacity:.85;margin-top:4px">Kaza algılama, sesli mod, karanlık mod ve dil seçeneği. Ayarlar en altta.</div></div>':''}
+${isMak()?(()=>{const m=st.mkr||(st.mkr={stage:'yeni'}),tur=st.veh,b=tur==='Forklift'?5000:8000,net=p=>tl(p-Math.round(p*(KURAL.makine?KURAL.makine.komisyon:10)/100));
+return '<div class="card mkr"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+tur+' talebi · Ataşehir</b><span class="tip" style="margin:0">'+(tur==='Forklift'?'Palet indirme':'Hafriyat yükleme')+' · yarım gün</span></div>'
++'<div class="tip" style="margin:4px 0 0">Müşteri notu: '+(tur==='Forklift'?'12 palet, rampa yok, zemin beton':'2 kamyon hafriyat, dar sokak')+'</div>'
++(m.stage==='yeni'?'<div class="tip" style="margin:6px 0 0">Liste fiyatı yok: fiyatını sen yaz. Müşteri kabul ederse ya da pazarlıkta anlaşırsanız fiyat KAPI\'ye kaydedilir ve değişmez.</div><div class="neg"><div class="fld"><input id="mkp" type="number" inputmode="numeric" min="0" step="50" placeholder="Teklifin (TL)" aria-label="Teklif tutarı"></div><button class="go" id="mksend" style="width:auto;padding:0 16px">Teklif ver</button></div>'
+:m.stage==='bekle'?'<div class="tip" style="margin:6px 0 0">Teklifin müşteride: '+tl(m.p)+'. Yanıt bekleniyor…</div>'
+:m.stage==='karsi'?'<div class="tip" style="margin:6px 0 0">Müşteri karşı teklif verdi: <b>'+tl(m.c)+'</b> (senin teklifin '+tl(m.p)+')</div><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button id="mkred">Olmaz</button><button class="on" id="mkkab">'+tl(m.c)+' kabul</button></div>'
+:m.stage==='red'?'<div class="tip" style="margin:6px 0 0">Karşı teklifi geri çevirdin. Müşteri diğer tekliflere bakıyor; bu iş sana bağlanmadı.</div><button class="chip" id="mkyeni" style="margin-top:8px">Yeni talebi göster</button>'
+:'<div class="sum" style="margin-top:8px"><div><span>Anlaşılan fiyat</span><span>'+tl(m.f)+'</span></div><div><span>KAPI kaydı</span><span>'+m.no+'</span></div><div><span>KAPI hizmet bedeli</span><span>%'+(KURAL.makine?KURAL.makine.komisyon:10)+'</span></div><div class="tot"><span>Eline geçen</span><span>'+net(m.f)+'</span></div></div><div class="tip" style="margin:6px 0 0">Ödeme müşterinin kartında blokede. İş bitince fotoğraf yükle; '+(KURAL.makine?KURAL.makine.itirazSaat:2)+' saat içinde itiraz yoksa hakedişine geçer. Sahada fiyat değişmez; ek iş için uygulamadan yeni teklif ver.</div>')
++'</div>'})():''}
 <div class="msg"><b>Yol durumu:</b> Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza. Yağmur farkı işlerde kesintisiz senin. Valilik yasağı yok; ilan edilirse yeni işler otomatik durur, aktif işin için destek seni arar.</div>
 <div class="kpis"><div><b>${tl(earn())}</b><small>Bugün net</small></div><div><b>${st.done.length}</b><small>İş</small></div><div><b>★ 4,9</b><small>Puan</small></div></div>
 ${fatCard()}
@@ -434,7 +445,12 @@ function start(j){st.stops=[{k:'alis',j},{k:'teslim',j}];st.phase='git';st.photo
 function go(s){clear();st.scr=s;S.innerHTML=R[s]();post();if(s==='ana'&&st.online&&!tired()&&st.tab==='is'&&JOBS[st.ji]&&!S.querySelector('.job'))later(offer,2200)}
 S.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.job'))return;
 if(t.dataset.go){go(t.dataset.go);return}
-if(t.dataset.veh){st.veh=t.dataset.veh;go('basvuru');return}
+if(t.id==='mksend'){const v=Math.round((+(S.querySelector('#mkp')||{}).value||0)/50)*50;if(!v||v<100){toast('Geçerli bir tutar yaz.');return}st.mkr={stage:'bekle',p:v};go('ana');
+ later(()=>{const b=st.veh==='Forklift'?5000:8000;if(v>b*1.05){st.mkr.stage='karsi';st.mkr.c=Math.max(Math.round(b*.98/50)*50,Math.round(v*.88/50)*50)}else{st.mkr.stage='ok';st.mkr.f=v;st.mkr.no='MK-'+(2040+Math.floor(Math.random()*900))}if(st.scr==='ana')go('ana');toast(st.mkr.stage==='ok'?'Müşteri kabul etti, fiyat kaydedildi.':'Müşteri karşı teklif verdi.')},1600);return}
+if(t.id==='mkkab'){st.mkr.stage='ok';st.mkr.f=st.mkr.c;st.mkr.no='MK-'+(2040+Math.floor(Math.random()*900));go('ana');toast('Anlaştınız: fiyat KAPI\'ye kaydedildi.');return}
+if(t.id==='mkred'){st.mkr.stage='red';go('ana');return}
+if(t.id==='mkyeni'){st.mkr={stage:'yeni'};go('ana');return}
+if(t.dataset.veh){st.veh=t.dataset.veh;st.mkr=null;go('basvuru');return}
 if(t.dataset.fisdemo){const c=st.cr[+t.dataset.fisdemo];c.up=1;c.dur='Fiş alındı · 24 saatte onay';go('ana');return}
 if(t.dataset.tab){st.tab=t.dataset.tab;go('ana');return}
 if(t.id==='fill'){DOCS.forEach(d=>st.docs[d[0]]=1);go('belge');return}

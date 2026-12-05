@@ -75,3 +75,11 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 - **SMS / OTP:** yüksek değerli ilk gönderide telefon doğrulaması.
 - **Bildirim:** Firebase Cloud Messaging.
 - **Uygulama:** Flutter (kurye ve müşteri). Çevrimdışı PIN doğrulama ve fotoğraf kuyruğu kurye uygulamasında yerel tutulur.
+
+## Sürüm 1.2 · 5 Ara 2026
+- Araç görselleri 3B render (three.js stüdyo kaynağı: render/studio.html, çıktılar img/arac/*.webp).
+- Ağır vasıta sınıfları: kamyonet, 6 teker, 8 teker, 10 teker, kırkayak, tır (tek "kamyon" kaldırıldı; kural sürümü 2).
+- İş makinesi (forklift, kepçe): liste fiyatı yok. Operatör teklif yazar, müşteri kabul eder ya da karşı teklif verir; anlaşılan tutar KAPI kaydına (MK-xxxx) kilitlenir, sahada değişmez. Ödeme vadesiz: kartta bloke, iş fotoğrafı onayı ya da 2 saat itirazsız geçince çekilir. KAPI payı %10 (Kurallar > makine.komisyon).
+  Yazılımcı notu: teklif/karşı teklif/kabul olayları sunucuda tutulur; kabul anında tutar imzalanıp değiştirilemez hale gelir. Uygulama dışı anlaşma kayda geçmez.
+- Kurye başvurusu: Kamyonet, Kamyon, Tır, Forklift, Kepçe; forklift/kepçe için operatör belgesi + makine ruhsatı ve sigortası.
+- Belgeler: psikoteknik kartı kaldırıldı, SRC kaldı.

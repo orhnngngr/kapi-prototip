@@ -3,7 +3,7 @@
    Gerçek uygulamada bu tablo sunucuda durur ve sipariş açılırken orada da kontrol edilir. */
 (function(){
 const VARSAYILAN={
-  surum:1,
+  surum:2,
   arac:{
     yaya:    {ad:'Yaya kurye', maxKg:2,    maxKm:2,  bogaz:false, kar:false, valilik:true,  avrasya:false},
     bisiklet:{ad:'Bisiklet',   maxKg:5,    maxKm:10, bogaz:false, kar:false, valilik:true,  avrasya:false},
@@ -11,8 +11,15 @@ const VARSAYILAN={
     oto:     {ad:'Otomobil',   maxKg:150,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
     minivan: {ad:'Minivan',    maxKg:300,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
     panel:   {ad:'Panelvan',   maxKg:800,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:false},
-    kamyon:  {ad:'Kamyon (3,5 t+)', maxKg:5000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false}
+    kamyonet:{ad:'Kamyonet (3,5 t)', maxKg:3000, maxKm:0, bogaz:true, kar:true, valilik:false, avrasya:false},
+    kamyon6: {ad:'6 teker kamyon',  maxKg:10000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},
+    kamyon8: {ad:'8 teker kamyon',  maxKg:15000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},
+    kamyon10:{ad:'10 teker kamyon', maxKg:18000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},
+    kirkayak:{ad:'Kırkayak',        maxKg:22000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},
+    tir:     {ad:'Tır',             maxKg:25000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false}
   },
+  /* İş makinesi: liste fiyatı yok. Müşteri ve operatör uygulamada anlaşır, fiyat KAPI'ye kaydedilir. */
+  makine:{komisyon:10,itirazSaat:2,turler:{forklift:'Forklift',kepce:'Kepçe'}},
   agirYasak:[[6,10],[16,22]],
   gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli (karda)',arac:'FSM Köprüsü',hafif:'FSM Köprüsü'},
   /* Tek yön geçiş ücretleri (TL). Köprüler: 1 Ocak 2026 tarifesi. Avrasya: 2026 tarifesi.
