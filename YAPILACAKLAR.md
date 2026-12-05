@@ -83,3 +83,10 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
   Yazılımcı notu: teklif/karşı teklif/kabul olayları sunucuda tutulur; kabul anında tutar imzalanıp değiştirilemez hale gelir. Uygulama dışı anlaşma kayda geçmez.
 - Kurye başvurusu: Kamyonet, Kamyon, Tır, Forklift, Kepçe; forklift/kepçe için operatör belgesi + makine ruhsatı ve sigortası.
 - Belgeler: psikoteknik kartı kaldırıldı, SRC kaldı.
+
+## Sürüm 2.0 · 6 Ara 2026 · Lalamove/Qmove tarzı yeniden yapım
+- Müşteri (musteri-app.js) ve kurye (kurye-app.js) uygulamaları baştan yazıldı; ortak arayüz app.css, ortak harita harita.js.
+- Müşteri: tam ekran harita ana sayfa, üstte hizmet seçimi (Kurye · Özel kurye · İş makinesi · Uçak kargo) ve adres kartı, alttan kayan araç şeridi (14 render), katman sayfalar (paket, hız, fiyat, yol durumu), sipariş detayları, haritada eşleşme ve canlı takip, alt menü (Ana sayfa · Siparişler · Cüzdan · Hesap).
+- Kurye: harita + çevrimiçi anahtarı + SOS, sipariş havuzu (filtre, eve dönüş), iş detayı katmanı, haritalı aktif iş, cüzdan (haftalık grafik, nakit borcu, geçişler), siparişlerim, hesap (ayarlar, dil, karanlık mod).
+- Tüm eski özellikler korundu: kural motoru, nakit kuralları, yasaklı ürün onayı, kara kutu, hasar dosyası, özel kurye, iş makinesi pazarlığı, WhatsApp, işletme modu, yüksek değer doğrulaması, yorgunluk sınırı, kaza algılama, şüpheli paket, adres sapması, emanet noktası.
+- Yazılımcı notu: gerçek haritada Google/Mapbox/Yandex karo katmanı + sunucu rota servisi kullanılacak; prototipteki harita.js stilize çizimdir.
