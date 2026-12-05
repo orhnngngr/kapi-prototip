@@ -226,3 +226,4 @@
 .ka.dk .knav button.on,.ka.dk .link,.ka.dk .nt{color:#8fb0ff}
 .ka.dk .go.ghost{background:#141c2e;color:#8fb0ff;border-color:#8fb0ff}
 .ka .kmb{font:700 13px Inter,sans-serif;fill:#3d5a8f;text-anchor:middle;paint-order:stroke;stroke:#ffffffcc;stroke-width:4px;pointer-events:none}
+.ka .go:disabled,.ka .go.ex:disabled{background:#aeb8cc;color:#fff;cursor:not-allowed}

@@ -79,6 +79,7 @@ async def musteri(b, mobile):
     await click(s, '[data-veh=oto]'); await click(s, '[data-ov=gecis]'); await click(s, '[data-gec=fsm]'); await click(s, '.foot [data-close]')
     await click(s, 'button.go[data-go=detay]'); await scroll_all(pg, "müşteri", "sipariş detayları", mobile)
     await click(s, '#nb'); await click(s, '[data-ext=kat]'); await click(s, '[data-pm=nakit-alici]'); await scroll_all(pg, "müşteri", "nakit alıcı öder", mobile)
+    await click(s, '[data-spd=ex]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "express teklif", mobile); await click(s, '[data-spd=std]')
     await click(s, '[data-pm=kart]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "teklif modu", mobile)
     await click(s, '#order'); await pg.wait_for_timeout(4300); await scroll_all(pg, "müşteri", "teklifler", mobile)
     await click(s, '[data-pick="1"]'); await scroll_all(pg, "müşteri", "takip başladı", mobile)
