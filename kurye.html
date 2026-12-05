@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1c">
+<meta name="kapi-surum" content="2026-12-05-1.1d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -215,7 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .docs .card{display:flex;align-items:center;gap:10px}
 .docs .card .t{flex:1}
 .docs .card small{display:block;color:#5d677d;font-size:12px}
-.up{border:1px solid #1f48a8;color:#1f48a8;background:#fff;border-radius:10px;min-height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.up{display:inline-flex;align-items:center;justify-content:center;border:1px solid #1f48a8;color:#1f48a8;background:#fff;border-radius:10px;min-height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .up.ok{background:#14915a;border-color:#14915a;color:#fff}
 .q{background:#fff;border:1px solid #e1e6ef;border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .q b{display:block;margin-bottom:6px;font-size:13px}
@@ -266,7 +266,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <p class="lead">Kendi saatinde çalış, vardiya yok. Her iş kartında net kazancın, mesafe ve paket yazar. Teklifli işlerde fiyatı sen de söylersin. Numaran hiçbir müşteriye görünmez.</p>
 <div class="badges"><span class="plate">Ertesi gün ödeme</span><span class="plate">Eve dönüş modu</span><span class="plate">Cezaya itiraz hakkı</span><span class="plate">Numaran gizli</span></div>
 <div class="cta"><a class="btn y" href="#basvur" id="ctaTry">Kurye uygulamasını dene</a><a class="btn w" href="musteri.html">Müşteri tarafına dön</a></div>
-<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1c · 5 Ara 2026</b></p>
+<p class="note">Bu bir prototiptir: başvuru gerçek değildir, işler ve kazançlar örnektir. <b>sürüm 1.1d · 5 Ara 2026</b></p>
 </div>
 <div class="pw"><div class="phone"><div class="scr" id="scr"></div></div></div>
 </div></header>
@@ -319,7 +319,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 {
 const S=document.getElementById('scr');
 const VEH=['Yaya','Bisiklet','Motor','Otomobil','Minivan','Panelvan'];
-const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['src','SRC belgesi','Motorlu araçlar için · Motokurye SRC ya da ilgili tür · zorunlu'],['psiko','Psikoteknik belgesi','Motorlu araçlar için · geçerlilik tarihi okunur olsun · zorunlu'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap']];
+const DOCS=[['kimlik','Kimlik','Ön ve arka yüz'],['ehliyet','Ehliyet','Motorlu araçlar için'],['ruhsat','Araç ruhsatı','Motorlu araçlar için'],['p1','P1 yetki belgesi','Kendi adına ya da firmanın'],['src','SRC belgesi','Motorlu araçlar için · Motokurye SRC ya da ilgili tür · zorunlu'],['sicil','Adli sicil kaydı','e-Devlet barkodlu'],['vergi','Vergi durumu','Şahıs şirketi vergi levhası ya da esnaf muaflığı belgesi'],['iban','IBAN','Adına kayıtlı hesap']];
 const QS=[['Müşteri sözlü olarak "şuraya da uğrar mısın" derse?',['Ücretsiz uğrarım','"Lütfen uygulamadan isteyin" mesajını gönderirim','İşi iptal ederim'],1],['Express taşırken yolda aldığın paketi ne zaman teslim edersin?',['Hemen, yol üstündeyse','Express teslim edildikten sonra','Müşteri ararsa'],1],['Teslim için ne gerekir?',['Sadece fotoğraf','Fotoğraf ve alıcının PIN kodu','Alıcının imzası'],1]];
 const JOBS=[
 {id:'A',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',pkg:'Çiçek · 3 kg',km:6.6,ex:false,offer:130,sug:140,pin:'4821',msg:'Kapı kodu 1234',ans:'Evdeyim',reg:'Lale Çiçekçilik · hafta içi her gün bu saatte',road:'Yağmur · yoğun trafik · Kadıköy sahil yolunda kaza',route:'Kaza nedeniyle alternatif rota, +0,5 km. Motor trafikten az etkilenir.',rain:0,toll:0,mp:4.8,mn:46,pay:'nakit-alici'},
@@ -363,7 +363,7 @@ basvuru:()=>sb+hd('Kurye başvurusu')+bar(0)+`<div class="body">
 <p class="tip">Numaran müşterilere hiçbir zaman gösterilmez.</p>
 <div class="lbl">Aracın</div><div class="vgrid">${VEH.map(v=>{const k={Yaya:'yaya',Bisiklet:'bisiklet',Motor:'motor',Otomobil:'oto',Minivan:'minivan',Panelvan:'panel'}[v];return '<button class="vbtn'+(v===st.veh?' on':'')+'" data-veh="'+v+'" aria-pressed="'+(v===st.veh)+'">'+(window.ARAC?ARAC[k]:'')+'<span>'+v+'</span></button>'}).join('')}</div>
 </div><div class="foot"><button class="go" data-go="belge">Devam</button></div>`,
-belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1','src','psiko'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
+belge:()=>{const need=DOCS.filter(d=>!((st.veh==='Yaya'||st.veh==='Bisiklet')&&['ehliyet','ruhsat','p1','src'].includes(d[0])));const all=need.every(d=>st.docs[d[0]]);return sb+hd('Belgeler','basvuru')+bar(1)+`<div class="body docs">
 <p class="tip" style="margin-bottom:8px">${st.veh} ile çalışmak için ${need.length} belge gerekli. Fotoğraf seç ya da örnek yükle.</p>
 ${need.map(d=>'<div class="card"><span class="t"><b>'+d[1]+'</b><small>'+d[2]+'</small></span><label class="up'+(st.docs[d[0]]?' ok':'')+'">'+(st.docs[d[0]]?'Yüklendi ✓':'Yükle')+'<input type="file" accept="image/*,.pdf" data-doc="'+d[0]+'" hidden></label></div>').join('')}
 <button class="chip" id="fill" style="margin-top:4px">Hepsine örnek yükle</button>

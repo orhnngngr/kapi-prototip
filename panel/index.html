@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.1c">
+<meta name="kapi-surum" content="2026-12-05-1.1d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -209,7 +209,7 @@ let ALERTS=[
 {id:9,k:'',t:'Kurye paketi taşımayı reddetti',d:'Ali R. · KP-5170-7830 · "beyan edilenden çok ağır" (beyan 5 kg, tartı ~18 kg). Puanına işlenmedi; 25 TL yol ücreti gönderene yazıldı.',act:'ack'},
 {id:10,k:'red',t:'Olağandışı hareket: Kerem A. (74/100)',d:'İş dışında aynı noktada 3 duruş ve başka bir kuryeyle 2 buluşma. Kuryeler sayfasında incele.',act:'ack'},
 {id:5,k:'ok',t:'Yoğunluk artışı: Kadıköy',d:'Son 15 dk talep %40 arttı. Katsayı 1,2 öneriliyor (üst sınır 1,5)',act:'surge'}];
-const APPS=[{n:'Yusuf K.',v:'Motor',at:'2 sa önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':0,SRC:1,Psikoteknik:1,'Adli sicil':1,'Vergi durumu':1,IBAN:1},quiz:'3/3'},{n:'Gizem T.',v:'Bisiklet',at:'5 sa önce',docs:{Kimlik:1,'Adli sicil':1,'Vergi durumu':1,IBAN:1},quiz:'3/3'},{n:'Serkan Ü.',v:'Panelvan',at:'1 gün önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':1,SRC:0,Psikoteknik:1,'Adli sicil':1,'Vergi durumu':0,IBAN:1},quiz:'2/3'}];
+const APPS=[{n:'Yusuf K.',v:'Motor',at:'2 sa önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':0,SRC:1,'Adli sicil':1,'Vergi durumu':1,IBAN:1},quiz:'3/3'},{n:'Gizem T.',v:'Bisiklet',at:'5 sa önce',docs:{Kimlik:1,'Adli sicil':1,'Vergi durumu':1,IBAN:1},quiz:'3/3'},{n:'Serkan Ü.',v:'Panelvan',at:'1 gün önce',docs:{Kimlik:1,Ehliyet:1,Ruhsat:1,'P1 yetki belgesi':1,SRC:0,'Adli sicil':1,'Vergi durumu':0,IBAN:1},quiz:'2/3'}];
 const EXP=[['Emre T.','P1 yetki belgesi','12 gün'],['Can Y.','Araç ruhsatı','25 gün']];
 let CLAIMS=[{id:'HD-118',code:'KP-4874-7726',cust:'Moda Pastanesi',what:'Pasta ezik teslim edildi',val:850,kur:'Selin A.',h:61,alis:'Alış: kutu sağlam',tes:'Teslim: kutu köşesi ezik'},{id:'HD-117',code:'KP-4948-7752',cust:'Ayşe Y.',what:'Kulaklık kutusu eksik',val:2400,kur:'Deniz G.',h:30,alis:'Alış: bantlı kutu',tes:'Teslim: bant sağlam'},{id:'HD-115',code:'KP-4985-7765',cust:'Butik Nar',what:'Paket yağmurda ıslandı',val:1200,kur:'Ali R.',h:8,alis:'Alış: kâğıt poşet',tes:'Teslim: poşet ıslak'}];
 let OBJ=[{id:'IT-41',code:'KP-4911-7739',kur:'Burak D.',why:'Müşteri iptal etti ama iptal kuryeye yazıldı',pen:'Puan −0,1',h:20},{id:'IT-40',code:'KP-5133-7817',kur:'Kerem A.',why:'Alıcı kapıyı açmadı, 15 dk bekledim',pen:'Bekleme ücreti ödenmedi',h:9}];
