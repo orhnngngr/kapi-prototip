@@ -26,7 +26,8 @@ const HW=[ /* otoyollar */
  [[-12,3.9],[-8,4.0],[-5.4,4.2],[-3.4,4.5],[-1.9,4.7],[0.7,4.85],[2.4,4.4],[5,3.7],[8,3.2],[11,2.8],[16,2.4]],
  [[-12,-1.6],[-7,-1.1],[-4.4,-0.8],[-1.2,-0.9],[1.1,-1.0],[3,-0.6],[6,0.4],[9,1.3],[12,1.4],[16,1.2]],
  [[0.9,6.4],[2.6,6.6],[4.6,7.2],[6.5,8.3],[9,9.4],[12,10.6],[16,11.6]],
- [[9.3,1.2],[9.2,4],[9.0,7],[9.4,9.6]]];
+ [[9.3,1.2],[9.2,4],[9.0,7],[9.4,9.6]],
+ [[-13,-9.4],[-6,-10.6],[-2.6,-11.7],[-1.1,-12],[1.0,-12],[3,-11.4],[8,-9.8],[16,-8.4]],[[1.0,-12],[1.4,-6],[3,-0.6]],[[-1.1,-12],[-3,-6],[-4.4,-3.5]]];
 const MAJ=[ /* ana caddeler */
  [[-4.4,-3.5],[-4.2,-1.2],[-4,1],[-5.2,2.6],[-5,4.3],[-4.6,5.6],[-4.2,7]],
  [[-6,3],[-5.2,2.6],[-3.2,3.4],[-2.2,4.9],[-2.8,6.6]],
@@ -34,6 +35,7 @@ const MAJ=[ /* ana caddeler */
  [[1.2,7.3],[1.4,6],[1.5,4],[2,1.2],[2.3,-0.6],[2.2,-3]],
  [[3,5],[4.4,6.4],[5,7.6],[4.6,9.4]],[[3,5],[5.5,5.6],[8,6.4],[9,8]],[[5,7.6],[7.6,8.9],[7.6,10.4]],[[8,2],[8.6,4.6],[9,8]],[[3.2,0.4],[5.5,1.4],[8,2]]];
 const LBL=[['ÜSKÜDAR',2.6,6.6],['KADIKÖY',4.6,9.1],['ATAŞEHİR',9.6,7.4],['ÜMRANİYE',8.4,1.6],['BEŞİKTAŞ',-3.2,3.4],['ŞİŞLİ',-6.6,2.2],['BEYOĞLU',-5.6,6.3],['SARIYER',-3.4,-3.8],['BEYKOZ',3.4,-3.6],['MALTEPE',13,13.1]];
+const BLBL=[['3. köprü · YSS',0,-12.6],['2. köprü · FSM',-0.1,-1.6],['1. köprü · 15 Temmuz',-0.6,4.2],['Avrasya Tüneli',-1,8.9],['Arabalı vapur',-1.2,7.2]];
 const WLBL=[['İstanbul Boğazı',-0.4,2.4,-80],['Marmara Denizi',2,13.2,0],['Haliç',-6.6,5.95,-22]];
 let BASE='';
 function base(){if(BASE)return BASE;seed=7;let s='<rect x="-300" y="-500" width="2000" height="2400" fill="#edf0f5"/>';
@@ -51,14 +53,16 @@ function base(){if(BASE)return BASE;seed=7;let s='<rect x="-300" y="-500" width=
  s+=HW.map(p=>'<path d="'+smooth(p)+'" fill="none" stroke="#e3b64a" stroke-width="13" stroke-linecap="round"/>').join('')+HW.map(p=>'<path d="'+smooth(p)+'" fill="none" stroke="#ffd877" stroke-width="9" stroke-linecap="round"/>').join('');
  s+=LBL.map(l=>{const q=w([l[1],l[2]]);return '<text x="'+f(q[0])+'" y="'+f(q[1])+'" class="kml">'+l[0]+'</text>'}).join('');
  s+=WLBL.map(l=>{const q=w([l[1],l[2]]);return '<text x="'+f(q[0])+'" y="'+f(q[1])+'" class="kmw" transform="rotate('+l[3]+' '+f(q[0])+' '+f(q[1])+')">'+l[0]+'</text>'}).join('');
+ s+=BLBL.map(l=>{const q=w([l[1],l[2]]);return '<text x="'+f(q[0])+'" y="'+f(q[1])+'" class="kmb">'+l[0]+'</text>'}).join('');
+ s+='<path d="'+smooth([[-3.9,7.8],[-1.2,7.55],[1.4,7.4]])+'" fill="none" stroke="#4f78c0" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>';
  return BASE=s}
 /* rota: adresler arası hafif kavisli yol, örneklenmiş noktalar */
-const BR={t15:[[-1.9,4.7],[0.7,4.85]],fsm:[[-1.2,-0.9],[1.1,-1.0]]};
+const BR={t15:[[-1.9,4.7],[0.7,4.85]],fsm:[[-1.2,-0.9],[1.1,-1.0]],yss:[[-1.1,-12],[1.0,-12]],avr:[[-3.6,7.9],[1.6,8.4]],vap:[[-3.9,7.8],[1.4,7.4]]};
 const g=a=>ADR[a]||a;
-function expand(list){const out=[list[0]];for(let i=1;i<list.length;i++){const a=g(list[i-1]),b=g(list[i]);
-  if((a[0]<-0.5)!==(b[0]<-0.5)){const br=(a[1]+b[1])/2<2.2?BR.fsm:BR.t15,eu=a[0]<-0.5;out.push({p:eu?br[0]:br[1],s:1},{p:eu?br[1]:br[0],s:1})}
+function expand(list,via){const out=[list[0]];for(let i=1;i<list.length;i++){const a=g(list[i-1]),b=g(list[i]);
+  if((a[0]<-0.5)!==(b[0]<-0.5)){const br=BR[via]||((a[1]+b[1])/2<2.2?BR.fsm:BR.t15),eu=a[0]<-0.5;out.push({p:eu?br[0]:br[1],s:1},{p:eu?br[1]:br[0],s:1})}
   out.push(list[i])}return out}
-function route(list0){const list=expand(list0),out=[];for(let i=1;i<list.length;i++){const A=list[i-1],B=list[i],straight=A&&A.s&&B&&B.s;const pa=A&&A.p?A.p:g(A),pb=B&&B.p?B.p:g(B),a=w(pa),b=w(pb),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,
+function route(list0,via){const list=expand(list0,via),out=[];for(let i=1;i<list.length;i++){const A=list[i-1],B=list[i],straight=A&&A.s&&B&&B.s;const pa=A&&A.p?A.p:g(A),pb=B&&B.p?B.p:g(B),a=w(pa),b=w(pb),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,
   k=straight||(A&&A.s)||(B&&B.s)?0.04*(i%2?1:-1):(i%2?1:-1)*.12,c=[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k];for(let t=0;t<=1.0001;t+=1/36){if(i>1&&t===0)continue;const u=1-t;out.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}}return out}
 function along(poly,t){if(!poly.length)return{x:0,y:0,a:0};let tot=0;const seg=[];for(let i=1;i<poly.length;i++){const l=Math.hypot(poly[i][0]-poly[i-1][0],poly[i][1]-poly[i-1][1]);seg.push(l);tot+=l}
  let d=Math.max(0,Math.min(1,t))*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const r=seg[i]?d/seg[i]:0,a=poly[i],b=poly[i+1];return{x:a[0]+(b[0]-a[0])*r,y:a[1]+(b[1]-a[1])*r,a:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI}}d-=seg[i]}return{x:poly.at(-1)[0],y:poly.at(-1)[1],a:0}}
@@ -73,7 +77,7 @@ function svg(o){o=o||{};const pts=(o.fit||[]).map(p=>Array.isArray(p)&&p[0]>100?
  const ps=f(W/560);let s='<svg class="kmap" viewBox="'+vb.join(' ')+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(o.label||'Harita')+'">'+base();PS=ps;
  if(o.heat)s+=o.heat.map(h=>{const q=w([h[0],h[1]]),R=h[2]*50;return '<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(R)+'" fill="'+h[3]+'" opacity=".22"/><circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(R*.55)+'" fill="'+h[3]+'" opacity=".22"/><g transform="translate('+f(q[0])+' '+f(q[1]+R*.78)+') scale('+ps+')"><rect x="-38" y="-13" width="76" height="26" rx="13" fill="#fff" stroke="'+h[3]+'" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" font-family="Inter,sans-serif" fill="#0c1426">'+h[4]+'</text></g>'}).join('');
  if(o.near)s+=o.near.map(n=>{const q=w(n);return '<g transform="translate('+f(q[0])+' '+f(q[1])+') scale('+ps+')"><circle r="15" fill="#fff" stroke="#c9d3e6" stroke-width="2"/><path d="M-6 3l6-11 6 11-6-3z" fill="#1f48a8" transform="rotate('+(n[2]||0)+')"/></g>'}).join('');
- if(o.route&&o.route.length>1){const r=route(o.route),d='M'+r.map(p=>f(p[0])+' '+f(p[1])).join('L');
+ if(o.route&&o.route.length>1){const r=route(o.route,o.via),d='M'+r.map(p=>f(p[0])+' '+f(p[1])).join('L');
   s+='<path d="'+d+'" fill="none" stroke="#ffffff" stroke-width="'+f(15*ps)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+(o.dashed?'#7d95c9':'#1f48a8')+'" stroke-width="'+f(8*ps)+'" stroke-linecap="round" stroke-linejoin="round"'+(o.dashed?' stroke-dasharray="2 14"':'')+'/>';
   if(o.done!=null&&o.done>0){const k=Math.max(2,Math.round(r.length*o.done));s+='<path d="M'+r.slice(0,k).map(p=>f(p[0])+' '+f(p[1])).join('L')+'" fill="none" stroke="#9aa7c0" stroke-width="'+f(8*ps)+'" stroke-linecap="round" stroke-linejoin="round"/>'}}
  if(o.pulse){const q=w(ADR[o.pulse]||o.pulse);s+='<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(40*ps)+'" class="kpulse"/><circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(40*ps)+'" class="kpulse k2"/>'}

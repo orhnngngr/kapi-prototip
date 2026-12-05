@@ -3,7 +3,7 @@
    Gerçek uygulamada bu tablo sunucuda durur ve sipariş açılırken orada da kontrol edilir. */
 (function(){
 const VARSAYILAN={
-  surum:2,
+  surum:3,
   arac:{
     yaya:    {ad:'Yaya kurye', maxKg:2,    maxKm:2,  bogaz:false, kar:false, valilik:true,  avrasya:false},
     bisiklet:{ad:'Bisiklet',   maxKg:5,    maxKm:10, bogaz:false, kar:false, valilik:true,  avrasya:false},
@@ -25,7 +25,7 @@ const VARSAYILAN={
   /* Tek yön geçiş ücretleri (TL). Köprüler: 1 Ocak 2026 tarifesi. Avrasya: 2026 tarifesi.
      Yap-işlet-devret geçişlerinde yıl içinde ikinci güncelleme olabilir; panelden güncellenir.
      Ağır vasıta YSS tutarı örnektir, sınıfa göre doğrulanacak. */
-  ucret:{fsm:{motor:25,oto:59,hafif:75},avrasya:{motor:257,oto:330,minibus:495},yss:{agir:260}},
+  ucret:{fsm:{motor:25,oto:59,hafif:75},avrasya:{motor:257,oto:330,minibus:495},yss:{motor:65,oto:95,hafif:125,agir:235,agir4:595},vapur:{motor:95,oto:200,hafif:300,agir:650}},
   /* Avrasya Tüneli: yalnız otomobil, minibüs ve motosiklet; 2,8 m yükseklik sınırı. Yüksek tavanlı panelvan girmez.
      15 Temmuz: 1. sınıf; FSM: 1. ve 2. sınıf; 3-5. sınıf ve tehlikeli madde Yavuz Sultan Selim zorunlu. */
   yorgunluk:{molaSaat:4,molaDk:15,gunlukSaat:10,dinlenmeSaat:8},
