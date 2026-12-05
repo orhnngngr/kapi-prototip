@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-06-2.3">
+<meta name="kapi-surum" content="2026-12-06-2.4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="robots" content="noindex">
@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <p class="lead">Rakipler fiyatla yarışıyor. KAPI'nın farkı güven: kurye kalır, müşteri geri gelir, şirket batık alacak taşımaz.</p>
 <div class="why">
 <div><b>Vadeli çalışma yok</b><p>Her gönderinin ücreti o an alınır: kart, cüzdan ya da limitli nakit. Nakitte komisyon kuryenin sonraki hakedişinden düşülür, borç limiti var. İşletme sadece fatura şeklini seçer.</p></div>
-<div><b>Kara kutu</b><p>Her işte fotoğraflar, GPS izi, bekleme ve mesaj kaydı. İtirazlar kayda göre çözülür; KAPI teminat vermez.</p></div>
+<div><b>Kara kutu</b><p>Her işte fotoğraflar, GPS izi, bekleme ve mesaj kaydı. Hasar ve itirazlar fotoğraf ve kayda göre çözülür; sigorta yok.</p></div>
 <div><b>Kural motoru</b><p>Köprü, tünel, ağır vasıta saatleri, Valilik yasakları tek tabloda. Kural dışı iş açılmaz, ceza yemeyiz.</p></div>
 <div><b>Kurye yorgunluk sınırı</b><p>Mola ve günlük üst sınır. Kaza riski düşer; iyi kurye platformda kalır.</p></div>
 <div><b>Müşteriye de puan</b><p>Kuryeyi yoran müşteriye bekleme ücreti peşin. Kuryeler arasında ağızdan ağıza yayılan bir avantaj.</p></div>
@@ -145,6 +145,6 @@ $('#reset').addEventListener('click',()=>{V={...D};F=DF.map(x=>[...x]);inputs();
 inputs();draw();
 }
 </script>
-<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="2026-12-06-2.3"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
 </body>
 </html>

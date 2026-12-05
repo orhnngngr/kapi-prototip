@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-06-2.3">
+<meta name="kapi-surum" content="2026-12-06-2.4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="robots" content="noindex">
@@ -75,7 +75,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const map=()=>{const p=Math.min(s.ph,6)/6;const x=40+p*250,y=170-p*120+Math.sin(p*6)*10;return '<svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kuryenin canlı konumu"><rect width="340" height="200" fill="#e9eef6"/><path d="M250 0 C230 60 290 120 262 200 L340 200 L340 0Z" fill="#cfe0f5"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M0 60H340M0 140H340M70 0V200M170 0V200"/></g><g stroke="#fff" stroke-width="4" fill="none"><path d="M0 100H340M120 0V200M215 0V200"/></g><path d="M40 170 C100 150 140 120 180 100 S260 60 290 50" fill="none" stroke="#1f48a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 7"/><rect x="280" y="40" width="22" height="22" rx="5" fill="#ffc61a" stroke="#0c1426" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="17" fill="#1f48a8" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#0c1426" stroke="#fff" stroke-width="3"/></svg>'};
 function render(){
 if(s.ph>=7){A.innerHTML=`<h1>Paketin teslim edildi</h1><p class="sub">${s.ans==='emanet'?'Yıldız Bakkal\'da seni bekliyor. Bakkala PIN\'ini söyle.':s.ans==='kapici'?'Kapıcına fotoğraflı teslim edildi.':'Kapında teslim edildi.'} · 11:58</p>
-<div class="card"><div class="photo">Teslim fotoğrafı · 11:58${s.ans==='emanet'?' · Yıldız Bakkal':s.ans==='kapici'?' · kapıcı':''}</div><div class="row"><button class="btn" id="aldim">Teslim aldım</button><button class="btn o" id="sorun">Sorun var</button></div><p class="tip">Sorun varsa fotoğrafla bildir; gönderinin kaydına eklenir, gönderen ve destek görür. KAPI teminat vermez.</p></div>
+<div class="card"><div class="photo">Teslim fotoğrafı · 11:58${s.ans==='emanet'?' · Yıldız Bakkal':s.ans==='kapici'?' · kapıcı':''}</div><div class="row"><button class="btn" id="aldim">Teslim aldım</button><button class="btn o" id="sorun">Sorun var</button></div><p class="tip">Sorun varsa fotoğrafla bildir; gönderenin hasar dosyasına eklenir, fotoğraflarla doğrulanıp 72 saatte karar verilir. Sigorta yok.</p></div>
 <div class="card" style="text-align:center"><div class="lbl">Kurye Mert'i puanla</div><div class="stars">${[1,2,3,4,5].map(i=>'<button data-r="'+i+'" class="'+(i<=s.rate?'on':'')+'" aria-label="'+i+' yıldız">★</button>').join('')}</div>${s.rate?'<p class="tip">Teşekkürler. Puanın kuryenin kazancını etkilemez, kaliteyi ölçmemize yarar.</p>':''}</div>
 <p class="foot">Bu sayfa sadece bu gönderi içindir ve 24 saat sonra kapanır.</p>`;return}
 const eta=Math.max(1,12-s.ph*2);
@@ -101,6 +101,6 @@ render();
 s.tm=setInterval(()=>{if(s.ph<6){s.ph++;render()}else clearInterval(s.tm)},6000);
 }
 </script>
-<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="2026-12-06-2.3"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-06-2.3">
+<meta name="kapi-surum" content="2026-12-06-2.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,6 +75,6 @@ document.querySelectorAll('[data-role]').forEach(a=>a.addEventListener('click',(
 document.getElementById('forget').addEventListener('click',()=>{try{localStorage.removeItem('kapi-rol')}catch(e){}document.getElementById('last').style.display='none'});
 }
 </script>
-<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="2026-12-06-2.3"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
 </body>
 </html>

@@ -92,5 +92,9 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 - Yazılımcı notu: gerçek haritada Google/Mapbox/Yandex karo katmanı + sunucu rota servisi kullanılacak; prototipteki harita.js stilize çizimdir.
 
 ## 2.3
-- Güvence kaldırıldı: teminat, ek sigorta, beyan değeri, hasar dosyası ve tazminat yok (müşteri, kurye, panel, yatırım). Kara kutu kaydı kanıt olarak kalıyor.
+- Sigorta yok: teminat, ek sigorta, beyan değeri ve tazminat kalktı. Kara kutu kaydı kanıt olarak kalıyor.
 - Hava durumu canlı: Open-Meteo, 5 dakikada bir. Rüzgâr 45 km/s üstünde motor uyarısı. Önizlemede (artifact) dış bağlantı kapalı, son bilinen değer gösterilir.
+
+## 2.4
+- Hasar bildirimi geri geldi: alış ve teslim fotoğrafıyla doğrulama, 72 saatte karar, para ödenmez. Panelde karar: yolda oluştu (kurye puanına, 24 sa itiraz) / gönderen kaynaklı / ortak.
+- 2.3 sürüm etiketi güncelleme kontrolünü bozmuştu, düzeltildi.

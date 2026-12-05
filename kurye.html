@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-06-2.3">
+<meta name="kapi-surum" content="2026-12-06-2.4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -171,7 +171,7 @@ nav .wrap{min-height:56px;padding-block:8px}
 <details><summary>Teklifli işte nasıl pazarlık ederim?</summary><p>Müşterinin teklifini görürsün. Kabul edebilir ya da bir kez karşı teklif verebilirsin. Müşteri seçerse fiyat kilitlenir; sonradan ancak uygulamadan onaylanan bir değişiklikle artar.</p></details>
 <details><summary>Kaza yaparsam ne olur?</summary><p>SOS düğmesi konumunu operasyona ve acil kişine gönderir; aktif işin başka kuryeye devredilir, kazancın kesilmez.</p></details>
 <details><summary>Alıcı evde yoksa ne yaparım?</summary><p>Teslimattan önce alıcıya "evde misin?" sorusu otomatik gider, cevabı ekranında görürsün. Kimse yoksa paketi en yakın emanet noktasına (bakkal, eczane, kırtasiye) bırakırsın; kazancın tam ödenir, emanet ücretini KAPI öder.</p></details>
-<details><summary>Paket hasar görürse ne olur?</summary><p>KAPI teminat ya da sigorta vermez. Alış ve teslim fotoğrafların ve kara kutu kaydı kanıttır; anlaşmazlıkta destek bu kayda bakarak aracılık eder.</p></details>
+<details><summary>Paket hasar görürse ne olur?</summary><p>KAPI sigorta yapmaz. Müşteri hasar bildirirse alış ve teslim fotoğrafların karşılaştırılır, 72 saatte karar verilir. Hasar sende oluşmadıysa sana hiçbir şey yansımaz; yazılan kusura 24 saat içinde itiraz edersin.</p></details>
 <details><summary>Müşteri numaramı alabilir mi?</summary><p>Hayır. Arama maskeli santral üzerinden yapılır ve sadece teslim noktasına vardığında açılır. Mesajlarda numara ve hesap adları otomatik gizlenir.</p></details>
 </div></div></section>
 
@@ -181,6 +181,6 @@ nav .wrap{min-height:56px;padding-block:8px}
 <script src="araclar.js"></script>
 <script src="harita.js"></script>
 <script src="kurye-app.js"></script>
-<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="2026-12-06-2.3"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
 </body>
 </html>
