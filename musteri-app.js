@@ -115,7 +115,7 @@ const estRows=v=>{const t=TS[st.type];return '<div><span>'+v.n+' · '+km(v)+' km
 /* ---------- ekranlar ---------- */
 const R={};
 R.home=()=>{const s=st.svc;let m,top,sheet;
- if(s==='kurye'){fixVeh();const q=pts(),gv=cross()&&!soft(VV())?gE(VV()):null,yn=gv==='yss'?[[0,-12]]:[];m=map({fit:q.concat(yn),route:q,via:gv,pins:[{a:st.from,t:'A'}].concat((st.via||[]).map((a,i)=>({a,t:String(i+1),c:'#0c1426',tc:'#0c1426'}))).concat([{a:st.to,t:'B'}]),near:near(),band:[.34,.47]},1)}
+ if(s==='kurye'){fixVeh();const q=pts(),gv=cross()&&!soft(VV())?gE(VV()):null,yn=gv?GEC[gv].w:[];m=map({fit:q.concat(yn),route:q,via:gv,pins:[{a:st.from,t:'A'}].concat((st.via||[]).map((a,i)=>({a,t:String(i+1),c:'#0c1426',tc:'#0c1426'}))).concat([{a:st.to,t:'B'}]),near:near(),band:[.34,.47]},1)}
  else m=map({fit:[st.from],pins:[{a:st.from,t:'A'}],near:near(),band:[.3,.5],min:520},1);
  top='<div class="top"><div class="hrow"><button class="pill" id="kosul" aria-label="Yol durumu: '+condShort()+'" style="padding:0 10px">'+ic('cloud','#1f48a8',16)+'<span class="cs">'+condShort()+'</span></button><div class="svc" role="tablist" aria-label="Hizmet">'+[['kurye','Kurye'],['ozel','Özel kurye'],['makine','İş makinesi'],['ucak','Uçak kargo']].map(x=>'<button role="tab" data-svc="'+x[0]+'" class="'+(s===x[0]?'on':'')+'" aria-selected="'+(s===x[0])+'">'+x[1]+(x[0]==='ucak'?'<span class="soon">YAKINDA</span>':'')+'</button>').join('')+'</div></div>'
  +'<div class="acard"><div class="acol">'+(s==='kurye'?
@@ -205,7 +205,7 @@ const GV=()=>cross()&&!soft(VV())?gE(VV()):null;
 const carNow=t=>{const ph=st.phase,r=ph<=1?KMAP.route([START(),st.from]):KMAP.route(pts(),GV());const k=ph===0?0:ph===1?t:ph===2?0:t;return KMAP.along(r,k)};
 R.takip=()=>{const ph=st.phase,v=VV(),o=st.picked,L=['Kurye atandı','Alışa geliyor','Paket alındı','Yolda','Teslim edildi'];
  const c=carNow(st.tt||0);
- const m=map({fit:(ph<=1?[START(),st.from,st.to]:pts()).concat(GV()==='yss'?[[0,-12]]:[]),route:pts(),via:GV(),pins:[{a:st.from,t:'A'}].concat((st.via||[]).map((a,i)=>({a,t:String(i+1),c:'#0c1426',tc:'#0c1426'}))).concat([{a:st.to,t:'B'}]),done:ph>=3?(st.tt||0):null,car:{x:c.x,y:c.y,src:ARAC_SRC[st.veh]},band:[.14,.64]});
+ const m=map({fit:(ph<=1?[START(),st.from,st.to]:pts()).concat(GV()?GEC[GV()].w:[]),route:pts(),via:GV(),pins:[{a:st.from,t:'A'}].concat((st.via||[]).map((a,i)=>({a,t:String(i+1),c:'#0c1426',tc:'#0c1426'}))).concat([{a:st.to,t:'B'}]),done:ph>=3?(st.tt||0):null,car:{x:c.x,y:c.y,src:ARAC_SRC[st.veh]},band:[.14,.64]});
  const mins=ph<2?Math.max(1,4-Math.round((st.tt||0)*3)):Math.max(1,Math.round(eta(v)*(1-(st.tt||0))));
  const body='<div style="display:flex;align-items:center;gap:10px"><span class="av">'+o.n[0]+'</span><span style="flex:1;min-width:0"><b>'+o.n+' · ★ '+o.r+'</b><small style="display:block;color:#5d677d">'+o.pl+' · '+v.n+'</small></span><span style="width:76px;height:44px">'+ARAC[st.veh]+'</span></div>'
  +'<div class="acts"><button id="call">'+ic('phone','#1f48a8')+'Ara</button><button data-ov="mesaj">'+ic('chat','#1f48a8')+'Mesaj</button><a href="alici.html" target="_blank" rel="noopener" style="background:#f4f6fb;border:1px solid #e3e8f1;border-radius:14px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:#0c1426;text-decoration:none">'+ic('share','#1f48a8')+'Alıcı linki</a><button data-ov="guv">'+ic('shield','#1f48a8')+'Güvenlik</button></div>'
