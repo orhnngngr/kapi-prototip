@@ -94,4 +94,3 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 ## 2.3
 - Güvence kaldırıldı: teminat, ek sigorta, beyan değeri, hasar dosyası ve tazminat yok (müşteri, kurye, panel, yatırım). Kara kutu kaydı kanıt olarak kalıyor.
 - Hava durumu canlı: Open-Meteo, 5 dakikada bir. Rüzgâr 45 km/s üstünde motor uyarısı. Önizlemede (artifact) dış bağlantı kapalı, son bilinen değer gösterilir.
-- Açık soru: kurye kusurlu hasarda sorumluluk kimde? Avukata sorulacak.
