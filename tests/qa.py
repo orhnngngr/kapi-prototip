@@ -19,13 +19,13 @@ const out=[];const sc=document.querySelector('#scr');
 const root=sc||document.body;const R=(sc||document.documentElement).getBoundingClientRect();
 const right=sc?R.right:document.documentElement.clientWidth;
 const vis=e=>{const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
-const inScroll=e=>!!e.closest('.scroll,.chips,.tabs,.strip,.qrow,.svc')||(e.closest('#nav')&&mobile);
+const inScroll=e=>!!e.closest('.scroll,.chips,.tabs,.strip,.qrow,.svc,.gstrip')||(e.closest('#nav')&&mobile);
 const name=e=>(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+' "'+(e.textContent||e.value||'').trim().replace(/\s+/g,' ').slice(0,40)+'"');
 const all=[...root.querySelectorAll('*')].filter(vis);
 for(const e of all){const r=e.getBoundingClientRect();
  if(r.right>right+1&&!inScroll(e)&&!e.closest('svg'))out.push(['taşma',name(e),Math.round(r.right-right)+'px']);
  const s=getComputedStyle(e);
- if(['hidden','clip'].includes(s.overflowX)&&e.scrollWidth>e.clientWidth+2&&!e.matches('.body,.scr,.map,.photo,body,html,.phone,.sbody,.strip,.qrow,.svc,.mapw,.mstage,.ksheet,.chips,.ka')&&!e.closest('svg'))out.push(['kesilen yazı',name(e),e.scrollWidth-e.clientWidth+'px']);
+ if(['hidden','clip'].includes(s.overflowX)&&e.scrollWidth>e.clientWidth+2&&!e.matches('.body,.scr,.map,.photo,body,html,.phone,.sbody,.strip,.qrow,.svc,.mapw,.mstage,.ksheet,.chips,.ka,.gstrip')&&!e.closest('svg'))out.push(['kesilen yazı',name(e),e.scrollWidth-e.clientWidth+'px']);
  if(e.childElementCount===0&&e.textContent.trim().length>3&&r.width>0&&r.width<34&&r.height>(parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.3)*2.5&&!e.closest('svg'))out.push(['harf harf kırılan yazı',name(e),Math.round(r.width)+'px genişlik']);
  if(e.matches('button.go')&&r.height>58)out.push(['buton yazısı iki satıra taştı',name(e),Math.round(r.height)+'px']);
  if(s.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1)out.push(['kesilen yazı',name(e),'...']);
@@ -78,6 +78,7 @@ async def musteri(b, mobile):
     await click(s, '[data-veh=panel]'); await snap(pg, "müşteri", "tünel panelvanda yok", mobile); await click(s, '[data-ov=gecis]'); await click(s, '[data-gec=vap]'); await click(s, '.foot [data-close]'); await snap(pg, "müşteri", "vapur rotası", mobile)
     await click(s, '[data-veh=oto]'); await click(s, '[data-ov=gecis]'); await click(s, '[data-gec=fsm]'); await click(s, '.foot [data-close]')
     await click(s, 'button.go[data-go=detay]'); await scroll_all(pg, "müşteri", "sipariş detayları", mobile)
+    await click(s, '[data-gec=yss]'); await snap(pg, "müşteri", "detayda 3. köprü", mobile); await click(s, '[data-gec=oto]')
     await click(s, '#nb'); await click(s, '[data-ext=kat]'); await click(s, '[data-pm=nakit-alici]'); await scroll_all(pg, "müşteri", "nakit alıcı öder", mobile)
     await click(s, '[data-spd=ex]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "express teklif", mobile); await click(s, '[data-spd=std]')
     await click(s, '[data-pm=kart]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "teklif modu", mobile)

@@ -227,3 +227,14 @@
 .ka.dk .go.ghost{background:#141c2e;color:#8fb0ff;border-color:#8fb0ff}
 .ka .kmb{font:700 13px Inter,sans-serif;fill:#3d5a8f;text-anchor:middle;paint-order:stroke;stroke:#ffffffcc;stroke-width:4px;pointer-events:none}
 .ka .go:disabled,.ka .go.ex:disabled{background:#aeb8cc;color:#fff;cursor:not-allowed}
+.ka .gstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:6px 12px 4px}
+.ka .gstrip::-webkit-scrollbar{display:none}
+.ka .gc{flex:none;width:118px;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:16px 10px 9px;position:relative;display:flex;flex-direction:column;gap:1px}
+.ka .gc b{font-size:14px}.ka .gc .gn{font-size:12px;color:var(--mu);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ka .gc small{font-size:11px;color:var(--mu);line-height:1.25}
+.ka .gc .gp{font:800 16px 'Barlow Semi Condensed',sans-serif;color:var(--co);margin-top:3px}
+.ka .gc .gd{font-weight:700;color:#8a6a00}.ka .gc .gd.ok{color:var(--gr)}
+.ka .gc .gt{position:absolute;top:-1px;left:10px;font:800 9.5px Inter;letter-spacing:.04em;background:var(--ye);color:var(--ink);border-radius:0 0 6px 6px;padding:2px 6px}
+.ka .gc.on{border-color:var(--co);background:#eef3ff;box-shadow:0 0 0 1px var(--co)}
+.ka .gc.off{opacity:.5}
+.ka.dk .gc{background:#141c2e;color:#e8edf7}.ka.dk .gc.on{background:#1b2a4d}
