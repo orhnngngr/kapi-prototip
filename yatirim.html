@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="kapi-surum" content="2026-12-05-1.2">
+<meta name="kapi-surum" content="2026-12-06-2.3">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173a8a">
 <meta name="robots" content="noindex">
@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <p class="lead">Rakipler fiyatla yarışıyor. KAPI'nın farkı güven: kurye kalır, müşteri geri gelir, şirket batık alacak taşımaz.</p>
 <div class="why">
 <div><b>Vadeli çalışma yok</b><p>Her gönderinin ücreti o an alınır: kart, cüzdan ya da limitli nakit. Nakitte komisyon kuryenin sonraki hakedişinden düşülür, borç limiti var. İşletme sadece fatura şeklini seçer.</p></div>
-<div><b>Kara kutu</b><p>Her işte fotoğraflar, GPS izi, bekleme ve mesaj kaydı. Hasar ve itiraz kayda göre çözülür; tazminat maliyeti düşer.</p></div>
+<div><b>Kara kutu</b><p>Her işte fotoğraflar, GPS izi, bekleme ve mesaj kaydı. İtirazlar kayda göre çözülür; KAPI teminat vermez.</p></div>
 <div><b>Kural motoru</b><p>Köprü, tünel, ağır vasıta saatleri, Valilik yasakları tek tabloda. Kural dışı iş açılmaz, ceza yemeyiz.</p></div>
 <div><b>Kurye yorgunluk sınırı</b><p>Mola ve günlük üst sınır. Kaza riski düşer; iyi kurye platformda kalır.</p></div>
 <div><b>Müşteriye de puan</b><p>Kuryeyi yoran müşteriye bekleme ücreti peşin. Kuryeler arasında ağızdan ağıza yayılan bir avantaj.</p></div>
@@ -116,10 +116,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <script>
 {
-const D={gun:300,fiyat:175,kom:15,odeme:2.2,hasar:1,kamp:2,sig:0};
+const D={gun:300,fiyat:175,kom:15,odeme:2.2,hasar:0,kamp:2,sig:0};
 const DF=[['Ekip (4 kişi)',220000],['Ofis',35000],['Yazılım ve sunucu',30000],['Maskeli santral + WhatsApp',15000],['Pazarlama',60000],['Muhasebe ve hukuk',20000]];
 let V={...D},F=DF.map(x=>[...x]);
-const IN=[['gun','Günlük sipariş',20,2000,10],['fiyat','Ortalama sipariş tutarı (TL)',80,600,5],['kom','Komisyon (%)',5,30,1],['odeme','Ödeme kuruluşu kesintisi (ciro %)',0,5,0.1],['hasar','Hasar ve sigorta fonu (ciro %)',0,5,0.1],['kamp','Kampanya ve kupon (ciro %)',0,10,0.5]];
+const IN=[['gun','Günlük sipariş',20,2000,10],['fiyat','Ortalama sipariş tutarı (TL)',80,600,5],['kom','Komisyon (%)',5,30,1],['odeme','Ödeme kuruluşu kesintisi (ciro %)',0,5,0.1],['kamp','Kampanya ve kupon (ciro %)',0,10,0.5]];
 const tl=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('tr-TR')+' TL';
 const nf=n=>Math.round(n).toLocaleString('tr-TR');
 const $=s=>document.querySelector(s);
@@ -129,14 +129,14 @@ $('#fix').innerHTML=F.map(([n,v],i)=>'<div class="in"><label for="f_'+i+'">'+n+'
 function fitFlow(){document.querySelectorAll('#flow div').forEach(c=>{c.textContent=c.title;if(c.scrollWidth>c.clientWidth+1)c.textContent=''})}
 addEventListener('resize',fitFlow);
 function draw(){const r=calc();const o=V.fiyat,kurP=o*(1-V.kom/100),od=o*V.odeme/100,ha=o*V.hasar/100,ka=o*V.kamp/100,si=r.si/r.n,kt=o*V.kom/100-od-ha-ka-si;
-const parts=[['Kuryeye',kurP,'#1f48a8'],['Ödeme kuruluşu',od,'#7b8bb0'],['Hasar ve sigorta fonu',ha,'#9aa6bf'],['Kampanya',ka,'#c2cadb'],['KAPI katkı payı',kt,kt>=0?'#14915a':'#b3261e']];
+const parts=[['Kuryeye',kurP,'#1f48a8'],['Ödeme kuruluşu',od,'#7b8bb0'],['Kampanya',ka,'#c2cadb'],['KAPI katkı payı',kt,kt>=0?'#14915a':'#b3261e']];
 $('#flowLead').textContent=tl(o)+' tutarındaki bir siparişte kuryeye '+tl(kurP)+' gider. Komisyondan giderler düşünce KAPI\'ya sipariş başına '+tl(kt)+' katkı kalır.';
 $('#flow').innerHTML=parts.filter(p=>p[1]>0).map(p=>'<div style="flex:'+p[1]+';background:'+p[2]+'" title="'+p[0]+'">'+p[0]+'</div>').join('');
 fitFlow();
 $('#legend').innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+tl(p[1])+'</b></span>').join('');
 $('#stats').innerHTML=[[nf(V.gun),'günlük sipariş varsayımı'],['%'+Math.round((1-V.kom/100)*100),'sipariş tutarı kuryeye'],[tl(r.per),'sipariş başına katkı'],[isFinite(r.be)?nf(r.be):'—','günlük siparişte başa baş']].map(s=>'<div class="stat"><b>'+s[0]+'</b><small>'+s[1]+'</small></div>').join('');
 $('#big').innerHTML='<div><small>Aylık net sonuç</small><b class="'+(r.net>=0?'pos':'neg')+'">'+tl(r.net)+'</b></div><div><small>Başa baş</small><b>'+(isFinite(r.be)?nf(r.be)+' sipariş/gün':'katkı negatif')+'</b></div>';
-const rows=[['Aylık sipariş',nf(r.n)],['Ciro (müşterilerin ödediği)',tl(r.g)],['Kuryelere geçen',tl(r.kur)],['KAPI komisyon geliri',tl(r.kom)],['Ödeme kuruluşu kesintisi','−'+tl(r.od)],['Hasar ve sigorta fonu','−'+tl(r.ha)],['Kampanya ve kupon','−'+tl(r.ka)],['Katkı payı',tl(r.kat)],['Sabit giderler','−'+tl(r.fix)]];
+const rows=[['Aylık sipariş',nf(r.n)],['Ciro (müşterilerin ödediği)',tl(r.g)],['Kuryelere geçen',tl(r.kur)],['KAPI komisyon geliri',tl(r.kom)],['Ödeme kuruluşu kesintisi','−'+tl(r.od)],['Kampanya ve kupon','−'+tl(r.ka)],['Katkı payı',tl(r.kat)],['Sabit giderler','−'+tl(r.fix)]];
 $('#out').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'<tr class="t"><td>Aylık net</td><td class="'+(r.net>=0?'pos':'neg')+'">'+tl(r.net)+'</td></tr>';
 const sc=[100,300,600,1000,1500].map(g=>[g,calc({...V,gun:g}).net]);const mx=Math.max(...sc.map(x=>Math.abs(x[1])),1);
 $('#bars').innerHTML=sc.map(([g,n])=>'<div class="b"><em class="'+(n>=0?'pos':'neg')+'">'+(n>=0?'+':'−')+Math.round(Math.abs(n)/1000).toLocaleString('tr-TR')+' bin</em><i style="height:'+Math.max(3,Math.abs(n)/mx*120)+'px;background:'+(n>=0?'#14915a':'#b3261e')+'"></i><small>'+nf(g)+'/gün</small></div>').join('')}
@@ -145,6 +145,6 @@ $('#reset').addEventListener('click',()=>{V={...D};F=DF.map(x=>[...x]);inputs();
 inputs();draw();
 }
 </script>
-<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="([^"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
+<script>(function(){var m=document.querySelector('meta[name=kapi-surum]');if(!m||!window.fetch||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="kapi-surum" content="2026-12-06-2.3"]+)"/);if(x&&x[1]!==m.content){var b=document.createElement('button');b.textContent='Yeni sürüm var · dokun, yenile';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#ffc61a;color:#0c1426;border:2px solid #0c1426;border-radius:12px;min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';b.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(b)}}).catch(function(){})})();</script>
 </body>
 </html>

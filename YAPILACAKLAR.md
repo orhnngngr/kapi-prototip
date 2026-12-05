@@ -90,3 +90,8 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 - Kurye: harita + çevrimiçi anahtarı + SOS, sipariş havuzu (filtre, eve dönüş), iş detayı katmanı, haritalı aktif iş, cüzdan (haftalık grafik, nakit borcu, geçişler), siparişlerim, hesap (ayarlar, dil, karanlık mod).
 - Tüm eski özellikler korundu: kural motoru, nakit kuralları, yasaklı ürün onayı, kara kutu, hasar dosyası, özel kurye, iş makinesi pazarlığı, WhatsApp, işletme modu, yüksek değer doğrulaması, yorgunluk sınırı, kaza algılama, şüpheli paket, adres sapması, emanet noktası.
 - Yazılımcı notu: gerçek haritada Google/Mapbox/Yandex karo katmanı + sunucu rota servisi kullanılacak; prototipteki harita.js stilize çizimdir.
+
+## 2.3
+- Güvence kaldırıldı: teminat, ek sigorta, beyan değeri, hasar dosyası ve tazminat yok (müşteri, kurye, panel, yatırım). Kara kutu kaydı kanıt olarak kalıyor.
+- Hava durumu canlı: Open-Meteo, 5 dakikada bir. Rüzgâr 45 km/s üstünde motor uyarısı. Önizlemede (artifact) dış bağlantı kapalı, son bilinen değer gösterilir.
+- Açık soru: kurye kusurlu hasarda sorumluluk kimde? Avukata sorulacak.
