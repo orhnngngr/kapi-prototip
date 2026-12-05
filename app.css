@@ -132,7 +132,7 @@
 .ka .toast{position:absolute;left:12px;right:12px;bottom:84px;z-index:30;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .ka .toast.on{opacity:1;transform:none}
 .ka .stat{position:absolute;left:12px;right:12px;top:34px;z-index:4;display:flex;gap:8px;align-items:center}
-.ka .stat .pill{flex:1;justify-content:flex-start;min-height:44px;font-size:13.5px}
+.ka .stat .pill{flex:1 1 auto;min-width:0;justify-content:flex-start;min-height:44px;font-size:13.5px;overflow:hidden}.ka .stat .pill b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis;min-width:0}.ka .stat .pill.code{flex:none;font-variant-numeric:tabular-nums}
 .ka .stat .pill i{width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none;font-style:normal}
 .ka .steps{list-style:none;padding:0;margin:4px 0 0}
 .ka .steps li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:4px 0;color:#97a1b5;position:relative}
