@@ -1,4 +1,4 @@
-/* KAPI araç görselleri: 3B render (three.js stüdyo, KAPI renkleri). Dosyalar img/arac/ klasöründe.
+/* KAPI araç görselleri: yapay zekâ ile üretilmiş stüdyo görselleri + KAPI logosu (render/ai_logo.py). Dosyalar img/arac/ klasöründe.
    Tek başına yayınlanan sayfalarda window.ARAC_IMG içine gömülü veri kullanılır. */
 (function(){
 const N={yaya:'Yaya kurye',bisiklet:'Bisiklet',motor:'Motor',oto:'Otomobil',minivan:'Minivan',panel:'Panelvan',panelxl:'Panelvan XL',kamyonet:'Kamyonet',frigo:'Frigorifik kamyonet',kamyon6:'6 teker kamyon',kamyon8:'8 teker kamyon',kamyon10:'10 teker kamyon',kirkayak:'Kırkayak',tir:'Tır',forklift:'Forklift',kepce:'Kepçe'};

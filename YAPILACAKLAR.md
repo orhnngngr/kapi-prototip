@@ -101,3 +101,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.5
 - Qmove araç yelpazesi tamamlandı, KAPI yorumuyla: Panelvan XL (uzun, yüksek tavan) ve Frigorifik kamyonet (soğuk zincir, kuryeden ATP belgesi istenir). 3B renderlar stüdyoda üretildi.
+
+## 2.6
+- Araç görselleri yenilendi: 16 araç yapay zekâyla (Figma, gpt-image) stüdyo kalitesinde üretildi, KAPI logosu perspektifle kasaya yerleştirildi (render/ai_logo.py). Kaynak dosya: Figma "KAPI araç görselleri".
