@@ -104,3 +104,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.6
 - Araç görselleri yenilendi: 16 araç yapay zekâyla (Figma, gpt-image) stüdyo kalitesinde üretildi, KAPI logosu perspektifle kasaya yerleştirildi (render/ai_logo.py). Kaynak dosya: Figma "KAPI araç görselleri".
+
+## 2.7
+- Araç seçimi yatay şeritten dikey listeye geçti: grup başlıkları (Küçük paket, Otomobil ve van, Kamyonet, Ağır vasıta), büyük görsel, süre, kapasite ve fiyat tek satırda. Özel kurye de aynı listede.

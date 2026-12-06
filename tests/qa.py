@@ -19,7 +19,7 @@ const out=[];const sc=document.querySelector('#scr');
 const root=sc||document.body;const R=(sc||document.documentElement).getBoundingClientRect();
 const right=sc?R.right:document.documentElement.clientWidth;
 const vis=e=>{const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
-const inScroll=e=>!!e.closest('.scroll,.chips,.tabs,.strip,.qrow,.svc,.gstrip')||(e.closest('#nav')&&mobile);
+const inScroll=e=>!!e.closest('.scroll,.chips,.tabs,.strip,.vlist,.qrow,.svc,.gstrip')||(e.closest('#nav')&&mobile);
 const name=e=>(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+' "'+(e.textContent||e.value||'').trim().replace(/\s+/g,' ').slice(0,40)+'"');
 const all=[...root.querySelectorAll('*')].filter(vis);
 for(const e of all){const r=e.getBoundingClientRect();

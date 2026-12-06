@@ -4,10 +4,11 @@
 const S=document.getElementById('scr');S.classList.add('ka');
 const P=KMAP.ADR;
 /* ---------- veri ---------- */
+const VG=[['Küçük paket',['yaya','bisiklet','motor']],['Otomobil ve van',['oto','minivan','panel','panelxl']],['Kamyonet',['kamyonet','frigo']],['Ağır vasıta',['kamyon6','kamyon8','kamyon10','kirkayak','tir']]];
 const V=[
 {k:'yaya',n:'Yaya kurye',w:2,base:70,km:0,max:2},{k:'bisiklet',n:'Bisiklet',w:5,base:80,km:9,max:10},{k:'motor',n:'Motor',w:20,base:95,km:12},
-{k:'oto',n:'Otomobil',w:150,base:150,km:18},{k:'minivan',n:'Minivan',w:300,base:320,km:25},{k:'panel',n:'Panelvan',w:800,base:700,km:35},{k:'panelxl',n:'Panelvan XL',sub:'uzun · yüksek tavan',w:1400,base:900,km:38},
-{k:'kamyonet',n:'Kamyonet',sub:'3,5 t',w:3000,base:1300,km:40},{k:'frigo',n:'Frigorifik',sub:'soğuk zincir',w:2500,base:1550,km:44},{k:'kamyon6',n:'6 teker',sub:'2 dingil',w:10000,base:2600,km:60,heavy:1},
+{k:'oto',n:'Otomobil',w:150,base:150,km:18},{k:'minivan',n:'Minivan',w:300,base:320,km:25},{k:'panel',n:'Panelvan',w:800,base:700,km:35},{k:'panelxl',n:'Panelvan XL',w:1400,base:900,km:38},
+{k:'kamyonet',n:'Kamyonet',sub:'3,5 t',w:3000,base:1300,km:40},{k:'frigo',n:'Frigorifik',w:2500,base:1550,km:44},{k:'kamyon6',n:'6 teker',sub:'2 dingil',w:10000,base:2600,km:60,heavy:1},
 {k:'kamyon8',n:'8 teker',sub:'3 dingil',w:15000,base:3200,km:70,heavy:1},{k:'kamyon10',n:'10 teker',sub:'3 dingil',w:18000,base:3800,km:80,heavy:1},
 {k:'kirkayak',n:'Kırkayak',sub:'4 dingil',w:22000,base:4600,km:95,heavy:1},{k:'tir',n:'Tır',sub:'13,6 m',w:25000,base:5800,km:115,heavy:1}];
 V.forEach(v=>{const r=KURAL.arac[v.k];if(r){v.w=r.maxKg;v.max=r.maxKm||0}});
@@ -129,14 +130,14 @@ R.home=()=>{const s=st.svc;let m,top,sheet;
   :'<button class="arow" data-adr="from"><span class="dA"></span><span class="tx"><small>'+(s==='makine'?'İş adresi':'Başlangıç adresi')+'</small><b>'+esc(st.from)+'</b></span></button></div>')+'</div>'
  +'</div>';
  if(s==='kurye'){const v=VV();
-  sheet='<div class="strip" id="strip" role="listbox" aria-label="Araçlar">'+V.map(x=>{const g=ok(x);return '<button class="vc'+(st.veh===x.k?' on':'')+(g?'':' off')+'" data-veh="'+x.k+'" role="option" aria-selected="'+(st.veh===x.k)+'"'+(g?'':' aria-disabled="true"')+'>'+(x.heavy?'<span class="tg">ağır</span>':'')+vimg(x.k)+'<b>'+x.n+'</b><small>'+(g?fE(eta(x))+' · '+fK(x.w):whyS(x))+'</small><span class="pr">'+(g?tl(vq(x)):'—')+'</span></button>'}).join('')+'</div>'
+  sheet='<div class="vlist" id="strip" role="listbox" aria-label="Araçlar">'+VG.map(([gn,ks])=>'<div class="vgrp"><div class="vgh">'+gn+'</div>'+V.filter(x=>ks.includes(x.k)).map(x=>{const g=ok(x);return '<button class="vr'+(st.veh===x.k?' on':'')+(g?'':' off')+'" data-veh="'+x.k+'" role="option" aria-selected="'+(st.veh===x.k)+'"'+(g?'':' aria-disabled="true"')+'>'+vimg(x.k)+'<span class="vt"><b>'+x.n+(x.sub?' <i>'+x.sub+'</i>':'')+'</b><small>'+(g?fE(eta(x))+' · '+fK(x.w):whyS(x))+'</small></span><span class="pr">'+(g?tl(vq(x)):'—')+'</span></button>'}).join('')+'</div>').join('')+'</div>'
   +'<div class="vinfo">'+ic('info','#5d677d',15)+'<span><b style="color:#0c1426">'+km()+' km'+((st.via||[]).length?' · '+(st.via.length+1)+' teslim':'')+'</b> · '+v.n+(v.sub?' ('+v.sub+')':'')+' · en fazla '+v.w.toLocaleString('tr-TR')+' kg'+(rnote(v)?' · '+rnote(v):'')+(isM(v)&&C.t>=2?' · trafikten az etkilenir':'')+(st.type==='Pasta'&&v.k==='bisiklet'?' · pasta için önerilmez':'')+'</span></div>'
   +'<div class="qrow">'+(BIZ?'<button class="qb" data-again="0" style="background:#ffc61a;border-color:#e5b000">↻ Dünkünün aynısı</button>':'')+(cross()&&!soft(VV())?'<button class="qb" data-ov="gecis" style="border-color:#c9d6f3;background:#eef3ff">'+ic('map','#1f48a8',16)+GK[gE(VV())]+' · '+GS[gE(VV())]+(st.gec==='oto'?' · önerilen':'')+'</button>':'')+'<button class="qb" data-ov="paket">'+ic('box','#1f48a8',16)+st.type+' · '+st.kg.toLocaleString('tr-TR')+' kg</button><button class="qb" data-ov="hiz">'+ic('bolt','#1f48a8',16)+(st.ex?'Express':st.pool?'Ekonomik':'Standart')+'</button><button class="qb" data-ov="fiyatm">'+ic('tag','#1f48a8',16)+(st.mode==='teklif'?'Teklifim '+tl(st.offer||0):'Sabit fiyat')+'</button></div>'
   +(dupStop()?'<p class="warn" style="margin:0 0 8px">Arka arkaya aynı adres olamaz.</p>':'')
   +'<button class="go'+(st.ex?' ex':'')+'" data-go="detay" '+(dupStop()||!ok(v)?'disabled':'')+'>Devam <span class="sm">· '+(st.mode==='teklif'?'teklifin '+tl(st.offer||0):tl(price()))+'</span></button>'}
  else if(s==='ozel'){const o=st.oz,p=ozP(),blk=KURAL.engel(o.veh,{saat:o.start==='simdi'?hr():9,valilik:C.ban});
   sheet='<div class="shd"><b>Özel kurye · saatlik</b><button class="link" data-ov="ozbilgi">Nasıl çalışır?</button></div>'
-  +'<div class="strip" role="listbox" aria-label="Araçlar">'+Object.entries(OZV).map(([k,x])=>{const b=KURAL.engel(k,{saat:o.start==='simdi'?hr():9,valilik:C.ban});return '<button class="vc'+(o.veh===k?' on':'')+(b?' off':'')+'" data-ozv="'+k+'" role="option" aria-selected="'+(o.veh===k)+'">'+vimg(k)+'<b>'+x[0]+'</b><small>'+(b||'aşan km '+tl(x[2]))+'</small><span class="pr">'+tl(x[1])+'<span style="font-size:11px;font-weight:600">/sa</span></span></button>'}).join('')+'</div>'
+  +'<div class="vlist" role="listbox" aria-label="Araçlar">'+Object.entries(OZV).map(([k,x])=>{const b=KURAL.engel(k,{saat:o.start==='simdi'?hr():9,valilik:C.ban});return '<button class="vr'+(o.veh===k?' on':'')+(b?' off':'')+'" data-ozv="'+k+'" role="option" aria-selected="'+(o.veh===k)+'">'+vimg(k)+'<span class="vt"><b>'+x[0]+'</b><small>'+(b||'aşan km '+tl(x[2]))+'</small></span><span class="pr">'+tl(x[1])+'<span style="font-size:11px;font-weight:600">/sa</span></span></button>'}).join('')+'</div>'
   +'<div class="seg" style="margin:4px 0 8px"><button class="'+(o.h===4?'on':'')+'" data-ozh="4">4 saat · '+OZH[4]+' km</button><button class="'+(o.h===8?'on':'')+'" data-ozh="8">8 saat · '+OZH[8]+' km</button></div>'
   +'<div class="seg" style="margin-bottom:10px"><button class="'+(o.start==='simdi'?'on':'')+'" data-ozs="simdi">Şimdi</button><button class="'+(o.start==='yarin'?'on':'')+'" data-ozs="yarin">Yarın 09:00</button></div>'
   +'<button class="go" id="ozok" '+(blk?'disabled':'')+'>'+(blk?'Bu saatte uygun değil':'Özel kuryeyi çağır <span class="sm">· '+tl(p)+'</span>')+'</button>'}
@@ -280,10 +281,10 @@ R.hesap=()=>sb()+hd('Hesap')+'<div class="body"><div class="row" style="cursor:d
  +'<div class="lst"><div><span class="ico">'+ic('info','#1f48a8')+'</span><span class="tx"><b>Destek</b><small>destek@kapi.app (örnek) · 7/24</small></span></div></div></div>'+nav()+'<div class="toast" role="status"></div>';
 
 /* ---------- çizim ---------- */
-function go(s,o){const same=s===st.scr;const keep=same?{b:(S.querySelector('.body')||{}).scrollTop,sb:(S.querySelector('.sbody')||{}).scrollTop,st:(S.querySelector('.strip')||{}).scrollLeft,ps:(S.querySelector('.ovl .sbody')||{}).scrollTop}:null;
+function go(s,o){const same=s===st.scr;const keep=same?{b:(S.querySelector('.body')||{}).scrollTop,sb:(S.querySelector('.sbody')||{}).scrollTop,st:(S.querySelector('.strip')||{}).scrollLeft,vl:(S.querySelector('.vlist')||{}).scrollTop,ps:(S.querySelector('.ovl .sbody')||{}).scrollTop}:null;
  clear();st.scr=s;S.innerHTML=R[s]();
- if(keep){const a=S.querySelector('.body'),b=S.querySelector('.ksheet .sbody'),c=S.querySelector('.strip'),d=S.querySelector('.ovl .sbody');if(a&&keep.b)a.scrollTop=keep.b;if(b&&keep.sb)b.scrollTop=keep.sb;if(c&&keep.st!=null)c.scrollLeft=keep.st;if(d&&keep.ps)d.scrollTop=keep.ps}
- else{const c=S.querySelector('.strip'),on=c&&c.querySelector('.vc.on');if(on)c.scrollLeft=Math.max(0,on.offsetLeft-c.offsetLeft-14)}
+ if(keep){const a=S.querySelector('.body'),b=S.querySelector('.ksheet .sbody'),c=S.querySelector('.strip'),d=S.querySelector('.ovl .sbody');if(a&&keep.b)a.scrollTop=keep.b;if(b&&keep.sb)b.scrollTop=keep.sb;if(c&&keep.st!=null)c.scrollLeft=keep.st;if(d&&keep.ps)d.scrollTop=keep.ps;const e=S.querySelector('.vlist');if(e&&keep.vl!=null)e.scrollTop=keep.vl}
+ else{const c=S.querySelector('.strip'),on=c&&c.querySelector('.vc.on');if(on)c.scrollLeft=Math.max(0,on.offsetLeft-c.offsetLeft-14);S.querySelectorAll('.vlist').forEach(l=>{const r=l.querySelector('.vr.on');if(r)l.scrollTop=Math.max(0,r.offsetTop-l.offsetTop-40)})}
  S.querySelectorAll('.gstrip').forEach(g=>{const on=g.querySelector('.gc.on');if(on){const l=on.offsetLeft-g.offsetLeft;if(l<g.scrollLeft||l+on.offsetWidth>g.scrollLeft+g.clientWidth)g.scrollLeft=Math.max(0,l-12)}});
  after(s)}
 function after(s){if(['home','ara','takip'].includes(s))fitMap();
