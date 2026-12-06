@@ -70,6 +70,7 @@ async def musteri(b, mobile):
     await click(s, '#kosul'); await scroll_all(pg, "müşteri", "yol durumu", mobile); await click(s, '.foot [data-close]'); await pg.locator('#demo [data-cw=kar]').click(); await pg.locator('#demo [data-cw=canli]').click(); await pg.locator('#demo [data-cacc]').click(); await snap(pg, "müşteri", "demo kar + kaza", mobile)
     await click(s, '[data-ov=paket]'); await scroll_all(pg, "müşteri", "paket", mobile); await click(s, '#phm'); await click(s, '.foot [data-close]')
     await click(s, '[data-ov=hiz]'); await snap(pg, "müşteri", "teslim hızı", mobile); await click(s, '.foot [data-close]')
+    await click(s, '[data-veh=panelxl]'); await snap(pg, "müşteri", "uzun panelvan", mobile); await click(s, '[data-veh=frigo]'); await snap(pg, "müşteri", "frigorifik", mobile)
     await click(s, '[data-veh=tir]'); await click(s, '[data-veh=oto]'); await snap(pg, "müşteri", "otomobil seçili", mobile)
     await click(s, '#vadd'); await scroll_all(pg, "müşteri", "çoklu durak", mobile); await click(s, '[data-vdel="0"]')
     await click(s, '[data-adr=to]'); await s.locator('#aq').fill('lev'); await snap(pg, "müşteri", "adres ara", mobile)

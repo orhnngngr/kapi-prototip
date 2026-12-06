@@ -11,6 +11,8 @@ const VARSAYILAN={
     oto:     {ad:'Otomobil',   maxKg:150,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
     minivan: {ad:'Minivan',    maxKg:300,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:true},
     panel:   {ad:'Panelvan',   maxKg:800,  maxKm:0,  bogaz:true,  kar:true,  valilik:false, avrasya:false},
+    panelxl: {ad:'Panelvan XL (uzun, yüksek tavan)', maxKg:1400, maxKm:0, bogaz:true, kar:true, valilik:false, avrasya:false},
+    frigo:   {ad:'Frigorifik kamyonet', maxKg:2500, maxKm:0, bogaz:true, kar:true, valilik:false, avrasya:false, soguk:true},
     kamyonet:{ad:'Kamyonet (3,5 t)', maxKg:3000, maxKm:0, bogaz:true, kar:true, valilik:false, avrasya:false},
     kamyon6: {ad:'6 teker kamyon',  maxKg:10000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},
     kamyon8: {ad:'8 teker kamyon',  maxKg:15000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false},

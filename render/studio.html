@@ -144,6 +144,22 @@ B.panel=()=>{const w=2.02;
  for(const s of[1,-1])rbox(2.5,.14,.05,.03,M.plastic,2.82,.34,s*1.0);
  axle(1.05,.37,.24,.86);axle(4.6,.37,.24,.86)};
 
+B.panelxl=()=>{const w=2.06;
+ ext([[6.4,.28,.06],arc(5.6,.37,.48,.28),arc(1.15,.37,.48,.28),[.06,.28,.06],[0,.55,.08],[0,2.74,.16],[4.85,2.8,.45],[5.58,1.36,.15],[6.3,1.14,.3],[6.52,.82,.14],[6.48,.42,.1]],w,.08,M.paint);
+ ext([[4.62,1.4],[4.62,2.3,.04],[4.9,2.4,.06],[5.4,1.42]],w+.02,0,M.glass);
+ slab([5.0,2.48],[5.53,1.43],1.78,.025,M.glass,.03);
+ rbox(.06,.26,1.05,.03,M.grille,6.58,.6,0);for(let k=0;k<3;k++)box(.02,.02,1.0,M.chrome,6.61,.52+k*.08,0);
+ rbox(.09,.13,1.72,.04,M.plastic,6.55,.33,0);
+ for(const s of[1,-1]){rbox(.2,.1,.4,.04,M.light,6.45,.94,s*.67).rotation.z=-.5;
+  box(.006,2.2,.004,M.grille,4.5,1.5,s*(w/2+.002));box(.006,1.5,.004,M.grille,3.2,1.72,s*(w/2+.002));
+  rbox(.1,.03,.012,.01,M.chrome,4.3,1.3,s*(w/2+.004));
+  box(4.35,.06,.006,M.yellow,2.25,.95,s*(w/2+.002));
+  box(4.35,.05,.006,M.yellow,2.25,2.55,s*(w/2+.002));
+  mirror(5.25,1.6,s*1.26,1.3,.25)}
+ decal(2.9,.95,'#ffc61a','#14317a',2.2,1.75,w/2+.004,{sub:'uzun · yüksek tavan'});
+ for(const s of[1,-1])rbox(3.2,.14,.05,.03,M.plastic,3.37,.34,s*(w/2-.02));
+ axle(1.15,.37,.24,.87);axle(5.6,.37,.24,.87)};
+
 /* ---- kamyon ailesi ---- */
 function cab(o){const{x0,len,h,w,fy,wx,wr,c=M.paint}=o,fx=x0+len;
  ext([[fx,fy,.06],arc(wx,wr,wr+.1,fy),[x0,fy,.05],[x0,h,.14],[fx-.22,h,.24],[fx,h-.6,.12]],w,.08,c);
@@ -174,6 +190,19 @@ function guard(x,r,w,track){for(const s of[1,-1]){rbox(r*2.3,.05,w*2+.1,.02,M.ch
 B.kamyonet=()=>{const w=1.9,wr=.36,tr=.8;
  chassis(-.1,4.3,.62,w);cab({x0:3.0,len:1.6,h:2.3,w,fy:.6,wx:3.95,wr});
  cargo(-.2,2.9,.92,2.82,2.0,'kamyonet');
+ tank(1.9,.7,.55,.62);
+ axle(.85,wr,.2,tr,'steel',true);axle(3.95,wr,.2,tr,'steel');guard(.85,wr,.2,tr)};
+
+const MW=new T.MeshStandardMaterial({color:col('#f4f6fa'),roughness:.45});
+B.frigo=()=>{const w=1.9,wr=.36,tr=.8,x0=-.2,x1=2.9,y0=.92,y1=2.86,cw=2.02;
+ chassis(-.1,4.3,.62,w);cab({x0:3.0,len:1.6,h:2.3,w,fy:.6,wx:3.95,wr});
+ rbox(x1-x0,y1-y0,cw,.08,MW,(x0+x1)/2,(y0+y1)/2,0);
+ box(x1-x0-.1,.1,cw+.012,M.paint,(x0+x1)/2,y0+.12,0);
+ box(x1-x0-.1,.16,cw+.014,M.paint,(x0+x1)/2,y1-.3,0);
+ rbox(.34,.62,1.3,.06,M.steel,x1+.16,y1-.42,0);
+ for(let k=0;k<4;k++)box(.012,.44,1.1,M.grille,x1+.34,y1-.42-.17+k*.11,0);
+ for(const s of[1,-1])for(let k=1;k<5;k++)box(.012,y1-y0-.5,.004,M.chrome,x0+(x1-x0)*k/5,(y0+y1)/2-.02,s*(cw/2+.003));
+ decal(1.9,.66,'#1f48a8','#ffffff',(x0+x1)/2,(y0+y1)/2+.08,cw/2+.006,{sub:'soğuk zincir · -20 / +8 °C'});
  tank(1.9,.7,.55,.62);
  axle(.85,wr,.2,tr,'steel',true);axle(3.95,wr,.2,tr,'steel');guard(.85,wr,.2,tr)};
 function truck(o){const w=2.45,wr=.52,tr=1.05,cx0=o.cabX;

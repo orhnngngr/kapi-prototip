@@ -98,3 +98,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 ## 2.4
 - Hasar bildirimi geri geldi: alış ve teslim fotoğrafıyla doğrulama, 72 saatte karar, para ödenmez. Panelde karar: yolda oluştu (kurye puanına, 24 sa itiraz) / gönderen kaynaklı / ortak.
 - 2.3 sürüm etiketi güncelleme kontrolünü bozmuştu, düzeltildi.
+
+## 2.5
+- Qmove araç yelpazesi tamamlandı, KAPI yorumuyla: Panelvan XL (uzun, yüksek tavan) ve Frigorifik kamyonet (soğuk zincir, kuryeden ATP belgesi istenir). 3B renderlar stüdyoda üretildi.

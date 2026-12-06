@@ -6,8 +6,8 @@ const P=KMAP.ADR;
 /* ---------- veri ---------- */
 const V=[
 {k:'yaya',n:'Yaya kurye',w:2,base:70,km:0,max:2},{k:'bisiklet',n:'Bisiklet',w:5,base:80,km:9,max:10},{k:'motor',n:'Motor',w:20,base:95,km:12},
-{k:'oto',n:'Otomobil',w:150,base:150,km:18},{k:'minivan',n:'Minivan',w:300,base:320,km:25},{k:'panel',n:'Panelvan',w:800,base:700,km:35},
-{k:'kamyonet',n:'Kamyonet',sub:'3,5 t',w:3000,base:1300,km:40},{k:'kamyon6',n:'6 teker',sub:'2 dingil',w:10000,base:2600,km:60,heavy:1},
+{k:'oto',n:'Otomobil',w:150,base:150,km:18},{k:'minivan',n:'Minivan',w:300,base:320,km:25},{k:'panel',n:'Panelvan',w:800,base:700,km:35},{k:'panelxl',n:'Panelvan XL',sub:'uzun · yüksek tavan',w:1400,base:900,km:38},
+{k:'kamyonet',n:'Kamyonet',sub:'3,5 t',w:3000,base:1300,km:40},{k:'frigo',n:'Frigorifik',sub:'soğuk zincir',w:2500,base:1550,km:44},{k:'kamyon6',n:'6 teker',sub:'2 dingil',w:10000,base:2600,km:60,heavy:1},
 {k:'kamyon8',n:'8 teker',sub:'3 dingil',w:15000,base:3200,km:70,heavy:1},{k:'kamyon10',n:'10 teker',sub:'3 dingil',w:18000,base:3800,km:80,heavy:1},
 {k:'kirkayak',n:'Kırkayak',sub:'4 dingil',w:22000,base:4600,km:95,heavy:1},{k:'tir',n:'Tır',sub:'13,6 m',w:25000,base:5800,km:115,heavy:1}];
 V.forEach(v=>{const r=KURAL.arac[v.k];if(r){v.w=r.maxKg;v.max=r.maxKm||0}});
@@ -37,9 +37,9 @@ const PMS={kart:['Kart · ·· 4417','Gönderi anında, kartta bloke ile'],cuzda
 const MK={forklift:{ad:'Forklift',not:'2,5 t kaldırma · operatörlü',isler:['Palet indirme / yükleme','Depo içi taşıma','Tır boşaltma'],taban:{2:3000,4:5000,8:8500}},kepce:{ad:'Kepçe',not:'beko loder · operatörlü',isler:['Kazı / temel','Hafriyat yükleme','Moloz ve tesviye'],taban:{2:4500,4:8000,8:14000}}};
 const MOPS=[['Ramazan K.','4,9',.94,'25 dk','2019 · 2,5 t'],['Serkan A.','4,8',1,'15 dk','2021 · 3 t'],['İsmail T.','4,7',1.08,'40 dk','2017 · 2,5 t']];
 const MKH={2:'2 saat',4:'Yarım gün',8:'Tam gün'};
-const OZV={motor:['Motor',350,9],oto:['Otomobil',550,14],minivan:['Minivan',750,18],panel:['Panelvan',950,22],kamyonet:['Kamyonet',1200,30],kamyon6:['6 teker',1600,35]};
+const OZV={motor:['Motor',350,9],oto:['Otomobil',550,14],minivan:['Minivan',750,18],panel:['Panelvan',950,22],panelxl:['Panelvan XL',1100,26],kamyonet:['Kamyonet',1200,30],kamyon6:['6 teker',1600,35]};
 const OZH={4:60,8:120};const ozP=()=>{const o=st.oz,v=OZV[o.veh];return Math.round(v[1]*o.h*[1,1.1,1.2][C.s]/10)*10};
-const OZK={motor:['Mert K.','4,9','34 ABC 123'],oto:['Selin A.','4,8','34 KPL 58'],minivan:['Can T.','4,9','34 DKM 412'],panel:['Okan B.','4,7','34 PNL 77'],kamyonet:['Hasan Y.','4,8','34 KMY 903'],kamyon6:['Ercan D.','4,9','34 KTR 216']};
+const OZK={motor:['Mert K.','4,9','34 ABC 123'],oto:['Selin A.','4,8','34 KPL 58'],minivan:['Can T.','4,9','34 DKM 412'],panel:['Okan B.','4,7','34 PNL 77'],panelxl:['Murat E.','4,8','34 UPV 215'],frigo:['Sinan K.','4,9','34 FRG 640'],kamyonet:['Hasan Y.','4,8','34 KMY 903'],kamyon6:['Ercan D.','4,9','34 KTR 216']};
 const LAST=[{r:'Altunizade → Moda',from:'Altunizade, Üsküdar',to:'Moda, Kadıköy',type:'Çiçek',kg:3,veh:'motor',p:125,w:'Dün 10:30'},{r:'Ataşehir → Altunizade',from:'Ataşehir Merkez',to:'Altunizade, Üsküdar',type:'Evrak',kg:1,veh:'motor',p:110,w:'Pazartesi 15:10'},{r:'Ümraniye → Kozyatağı',from:'Ümraniye Çarşı',to:'Kozyatağı, Kadıköy',type:'Mobilya',kg:120,veh:'panel',p:980,w:'Geçen hafta'}];
 const AWAY={emanet:['Anlaşmalı emanet noktasına','Yıldız Bakkal · E-014 · 120 m · alıcı PIN ile alır'],kapici:['Kapıcıya bıraksın','Fotoğraflı teslim'],iade:['Bana geri getirsin','İade ücreti alınır']};
 const REP={tek:'Tek sefer',hafta:'Hafta içi 09:00',gun:'Her gün 09:00'};
@@ -60,7 +60,7 @@ const kmG=g=>{const q=pts();let d=0;for(let i=1;i<q.length;i++)d+=leg(q[i-1],q[i
 const km=v=>kmG(cross()?gE(v||VV()):null);
 const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const vp=(v,k=km(v))=>v.base+Math.max(0,k-3)*v.km;
-const SPD={yaya:5,bisiklet:14,motor:28,oto:24,minivan:22,panel:20,kamyonet:20,kamyon6:17,kamyon8:16,kamyon10:16,kirkayak:15,tir:14};
+const SPD={yaya:5,bisiklet:14,motor:28,oto:24,minivan:22,panel:20,panelxl:19,kamyonet:20,frigo:19,kamyon6:17,kamyon8:16,kamyon10:16,kirkayak:15,tir:14};
 const isM=v=>v.k==='motor',soft=v=>v.k==='yaya'||v.k==='bisiklet',car=v=>!isM(v)&&!soft(v),hv=v=>!!v.heavy;
 const EU=a=>KMAP.EU(a);const crossN=()=>{const q=pts();let n=0;for(let i=1;i<q.length;i++)if(EU(q[i-1])!==EU(q[i]))n++;return n};const cross=()=>crossN()>0;
 const dupStop=()=>{const q=pts();for(let i=1;i<q.length;i++)if(q[i]===q[i-1])return true;return false};
@@ -91,7 +91,7 @@ const vq0=v=>Math.round((vp(v)+TS[st.type][0]+ws())/5)*5;
 const rec=v=>ok(v)&&!(st.type==='Pasta'&&v.k==='bisiklet')&&!(st.type==='Elektronik'&&v.k==='yaya');
 const VV=()=>V.find(v=>v.k===st.veh);
 const price=()=>{let p=vq(VV());if(st.ex)p*=1.4;if(st.pool)p*=0.8;if(st.ex&&st.nod)p+=60;p+=(st.via||[]).length*DUR;return Math.round(p/5)*5};
-const heavyV=()=>['minivan','panel','kamyonet','kamyon6','kamyon8','kamyon10','kirkayak','tir'].includes(st.veh);
+const heavyV=()=>['minivan','panel','panelxl','kamyonet','frigo','kamyon6','kamyon8','kamyon10','kirkayak','tir'].includes(st.veh);
 const extV=(k,base)=>k==='irs'?Math.round(base*0.5/5)*5:EXT[k][1];
 const extOn=()=>Object.keys(EXT).filter(k=>st.ext[k]&&(k!=='yard'||heavyV()));
 const extT=base=>extOn().reduce((a,k)=>a+extV(k,base),0);
