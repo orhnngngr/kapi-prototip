@@ -1,0 +1,7 @@
+{
+  "appId": "com.kapi.kurye",
+  "appName": "KAPI Kurye",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": { "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] } }
+}

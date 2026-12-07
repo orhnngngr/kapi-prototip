@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KAPI</string>
+    <string name="title_activity_main">KAPI</string>
+    <string name="package_name">com.kapi.musteri</string>
+    <string name="custom_url_scheme">com.kapi.musteri</string>
+</resources>
