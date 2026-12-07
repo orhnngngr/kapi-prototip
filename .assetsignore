@@ -5,6 +5,11 @@
 node_modules/
 wrangler.jsonc
 .assetsignore
+.gitignore
 README.md
 YAPILACAKLAR.md
 LICENSE
+sistem/
+tests/
+render/
+*.md

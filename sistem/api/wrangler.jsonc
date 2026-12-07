@@ -1,0 +1,21 @@
+{
+  // KAPI API (ayrı Worker). Prototip sitesi kök klasördeki wrangler.jsonc ile ayrıca yayında kalır.
+  // Kurulum: YAYIN.md
+  "name": "kapi-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "ORTAM": "gelistirme",
+    "WEB_KOK": "http://localhost:8799",
+    "IYZICO_ADRES": "https://sandbox-api.iyzipay.com"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kapi", "database_id": "YAYIN.md-adim-3-te-yazilacak", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [ { "binding": "FOTO", "bucket_name": "kapi-foto" } ],
+  "durable_objects": { "bindings": [ { "name": "ODA", "class_name": "SiparisOdasi" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["SiparisOdasi"] } ],
+  "triggers": { "crons": ["*/5 * * * *", "0 21 * * *"] }
+}
