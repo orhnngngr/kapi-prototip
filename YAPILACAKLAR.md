@@ -125,3 +125,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 - Kurye: komisyon sadece mesafe farkından, değişiklik ücreti kesintisiz; bitti ekranında ayrı satırlar, kara kutuda eski/yeni adres ve tutar.
 - Düzeltilen hatalar: sabit 45/60 TL ücret (adresten bağımsızdı), müşteri ve kurye tarafında farklı tutarlar, sapma ücretinde çifte komisyon, uygulamada ödenen farkın nakit tahsilata eklenmesi.
 - Panel Kurallar: değişiklik ücreti ayarlanabilir.
+
+## 2.12
+- "Sigorta" kelimesi tüm metinlerden çıkarıldı (müşteri, kurye, alıcı, panel, yatırım). Yerine yapılan iş yazıyor: fotoğrafla doğrulama, değerli eşya gönderilmez. Kurye belgesi "Makine ruhsatı" oldu.
