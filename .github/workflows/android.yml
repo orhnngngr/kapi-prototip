@@ -1,0 +1,25 @@
+# Müşteri ve kurye Android uygulamasını derler; APK'lar işlem sayfasında "Artifacts" altında indirilir.
+# Mağaza için imzalı paket (AAB): sistem/YAYIN.md adım 7.
+name: Android derle
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'sistem/mobil/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { uygulama: [musteri, kurye] } }
+    defaults: { run: { working-directory: sistem/mobil/${{ matrix.uygulama }} } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run android
+      - run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kapi-${{ matrix.uygulama }}-apk
+          path: sistem/mobil/${{ matrix.uygulama }}/android/app/build/outputs/apk/debug/*.apk

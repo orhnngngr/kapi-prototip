@@ -1,0 +1,37 @@
+# KAPI API'yi Cloudflare'e yayınlar. Depo ayarlarında iki gizli değer olmalı:
+#   CLOUDFLARE_API_TOKEN  (Workers, D1, R2 düzenleme izinli)   CLOUDFLARE_ACCOUNT_ID
+# İlk çalışmada D1 veritabanı ve R2 kovası yoksa oluşturulur. Ayrıntı: sistem/YAYIN.md
+name: API yayın
+on:
+  push:
+    branches: [main]
+    paths: ['sistem/api/**', '.github/workflows/api-yayin.yml']
+  workflow_dispatch:
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: sistem/api } }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anahtar var mı
+        id: k
+        run: if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "var=1" >> $GITHUB_OUTPUT; else echo "::warning::CLOUDFLARE_API_TOKEN tanımlı değil, yayın atlandı."; fi
+      - uses: actions/setup-node@v4
+        if: steps.k.outputs.var == '1'
+        with: { node-version: 22 }
+      - if: steps.k.outputs.var == '1'
+        run: npm ci
+      - name: Veritabanı ve depolama
+        if: steps.k.outputs.var == '1'
+        run: |
+          ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="kapi") | .uuid')
+          if [ -z "$ID" ]; then npx wrangler d1 create kapi; ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="kapi") | .uuid'); fi
+          sed -i "s/YAYIN.md-adim-3-te-yazilacak/$ID/" wrangler.jsonc
+          npx wrangler r2 bucket create kapi-foto || true
+          npx wrangler d1 migrations apply kapi --remote
+      - name: Yayınla
+        if: steps.k.outputs.var == '1'
+        run: npx wrangler deploy --var ORTAM:canli --var WEB_KOK:${{ vars.WEB_KOK || 'https://kapi-kurye.orhnngngr.workers.dev' }}
