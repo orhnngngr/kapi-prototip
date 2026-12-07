@@ -78,7 +78,7 @@ async def main():
         await pg.click('#siparisVer'); await pg.wait_for_selector('.pinbox', timeout=8000)
         ok('Kurye aranıyor' in await pg.text_content('#scr'), 'takipte kurye aranıyor')
         pin = re.sub(r'\D', '', await pg.text_content('.pinbox b'))
-        sip = api('/siparis', jeton=json.loads(await pg.evaluate("localStorage.getItem('kapi-oturum')"))['jeton'])[0]
+        sip = api('/siparis', jeton=json.loads(await pg.evaluate("localStorage.getItem('kapi-oturum-musteri')"))['jeton'])[0]
         ok(sip['gecis'] == 'avr', 'sipariş Avrasya ile açılmalı')
         print('Kurye: sunucudan kabul ve konum')
         k = gir('054' + str(int(time.time()))[-8:], 'kurye', 'Kurye Bir')
@@ -105,7 +105,50 @@ async def main():
         r = api('/siparis/' + sip['id'] + '/teslim', {'pin': pin}, k['jeton']); ok(r.get('tamam'), 'PIN ile teslim ' + str(r))
         await pg.wait_for_selector('[data-puan="5"]', timeout=25000); await pg.click('[data-puan="5"]')
         await tasma(pg, 'teslim'); await pg.screenshot(path='/tmp/m6.png')
-        ok(not hatalar_js, 'müşteri sayfa hataları: ' + str(hatalar_js[:3]))
+
+        print('Kurye uygulaması: başvuru, çevrimiçi, iş, teslim')
+        kp = await cx.new_page(); kp.on('pageerror', lambda e: hatalar_js.append('kurye: ' + str(e))); await ag(kp)
+        await kp.goto(WEB + 'kurye.html'); ktel = '055' + str(int(time.time()))[-8:]
+        await kp.fill('#tel', ktel); await kp.fill('#ad', 'Arayüz Kurye'); await kp.click('#kodiste')
+        await kp.fill('#kod', await kp.text_content('.note.y b')); await kp.click('#dogrula')
+        await kp.wait_for_selector('[data-arac=motor]'); await kp.click('[data-arac=motor]'); await kp.fill('#plaka', '34 ABC 12'); await kp.fill('#iban', 'TR330006100519786457841326'); await kp.click('#basvur')
+        await kp.wait_for_selector('[data-belge]'); await tasma(kp, 'kurye belgeler'); await kp.screenshot(path='/tmp/k1.png')
+        for t in await kp.eval_on_selector_all('[data-belge]', 'e=>e.map(x=>x.dataset.belge)'):
+            async with kp.expect_file_chooser() as fc: await kp.click('[data-belge=' + t + ']')
+            await (await fc.value).set_files(files=[{'name': 'b.jpg', 'mimeType': 'image/jpeg', 'buffer': open('/home/claude/kapi-prototip/og.png', 'rb').read()}])
+            await kp.wait_for_timeout(500)
+        kid = json.loads(await kp.evaluate("localStorage.getItem('kapi-oturum-kurye')"))['kullanici']['id']
+        sql(f"UPDATE belge SET durum='onayli' WHERE kullanici_id='{kid}'"); sql(f"UPDATE kurye SET basvuru='onayli' WHERE kullanici_id='{kid}'")
+        await kp.click('[data-act=yenile]'); await kp.wait_for_selector('[data-act=cevrimici]'); await kp.click('.ksheet [data-act=cevrimici]')
+        mj = json.loads(await pg.evaluate("localStorage.getItem('kapi-oturum-musteri')"))['jeton']
+        s2 = api('/siparis', {'alis': {'metin': 'Altunizade, Üsküdar', 'lat': 41.0222, 'lng': 29.0436}, 'teslim': {'metin': 'Moda, Kadıköy', 'lat': 40.9867, 'lng': 29.0273}, 'kg': 2, 'tur': 'Evrak', 'arac': 'motor', 'odeme': 'kart', 'yasakliYok': True}, mj)
+        await kp.wait_for_selector('[data-kabul="' + s2['id'] + '"]', timeout=20000); await tasma(kp, 'kurye havuz'); await kp.screenshot(path='/tmp/k2.png')
+        await kp.click('[data-kabul="' + s2['id'] + '"]'); await kp.wait_for_selector('[data-asama=alista]', timeout=8000)
+        await kp.click('[data-asama=alista]'); await kp.wait_for_selector('[data-foto=alis]')
+        async with kp.expect_file_chooser() as fc: await kp.click('[data-foto=alis]')
+        await (await fc.value).set_files(files=[{'name': 'p.jpg', 'mimeType': 'image/jpeg', 'buffer': open('/home/claude/kapi-prototip/og.png', 'rb').read()}])
+        await kp.wait_for_timeout(800); await kp.click('[data-asama=alindi]'); await kp.wait_for_selector('[data-asama=teslimde]'); await kp.click('[data-asama=teslimde]')
+        await kp.wait_for_selector('[data-foto=teslim]')
+        async with kp.expect_file_chooser() as fc: await kp.click('[data-foto=teslim]')
+        await (await fc.value).set_files(files=[{'name': 't.jpg', 'mimeType': 'image/jpeg', 'buffer': open('/home/claude/kapi-prototip/og.png', 'rb').read()}])
+        await kp.wait_for_timeout(800); await tasma(kp, 'kurye teslim'); await kp.screenshot(path='/tmp/k3.png')
+        await kp.fill('#pin', s2['pin']); await kp.click('#teslim'); await kp.wait_for_selector('[data-puan]', timeout=8000)
+        ok('Teslim edildi' in await kp.text_content('#scr'), 'kurye teslim ekranı')
+        await kp.click('[data-go=ana]'); await kp.click('[data-go=cuzdan]'); await kp.wait_for_function("document.querySelector('#scr').textContent.includes('Alacağın')", timeout=8000)
+        await tasma(kp, 'kurye kazanç'); await kp.screenshot(path='/tmp/k4.png')
+
+        print('Panel')
+        pp = await b.new_page(viewport={'width': 1280, 'height': 860}); pp.on('pageerror', lambda e: hatalar_js.append('panel: ' + str(e))); await ag(pp)
+        a = gir('056' + str(int(time.time()))[-8:], 'musteri', 'Yönetici'); sql(f"UPDATE kullanici SET rol='admin' WHERE id='{a['kullanici']['id']}'"); a['kullanici']['rol'] = 'admin'
+        await pp.goto(WEB + 'panel.html'); await pp.evaluate("o=>localStorage.setItem('kapi-oturum-panel',JSON.stringify(o))", a); await pp.reload()
+        await pp.wait_for_selector('.kp'); await pp.screenshot(path='/tmp/p1.png')
+        for sk in ['siparis', 'kurye', 'hasar', 'yol', 'kurallar', 'muhasebe']:
+            await pp.click('[data-sek=' + sk + ']'); await pp.wait_for_selector('.pm h1'); await pp.wait_for_timeout(300)
+        ok('dengede' in await pp.text_content('.pm'), 'panel muhasebe dengede')
+        await pp.screenshot(path='/tmp/p2.png')
+        await pp.click('[data-sek=siparis]'); await pp.wait_for_selector('tr.t'); await pp.click('tr.t'); await pp.wait_for_selector('.cek')
+        ok('zincir sağlam' in await pp.text_content('.cek'), 'panel kara kutu zinciri'); await pp.screenshot(path='/tmp/p3.png')
+        ok(not hatalar_js, 'sayfa hataları: ' + str(hatalar_js[:3]))
         await b.close()
     print(f'\n{kontroller} kontrol, {len(hatalar)} hata.')
     sys.exit(1 if hatalar else 0)

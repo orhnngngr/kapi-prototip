@@ -9,7 +9,7 @@ const saat=z=>new Date(z).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-d
 const gun=z=>new Date(z).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+saat(z);
 
 /* ---- oturum ---- */
-const OT='kapi-oturum';
+const OT='kapi-oturum-'+((location.pathname.split('/').pop()||'musteri').replace('.html','')||'musteri');
 let oturum=null;try{oturum=JSON.parse(localStorage.getItem(OT)||'null')}catch(e){}
 const oturumKaydet=o=>{oturum=o;try{o?localStorage.setItem(OT,JSON.stringify(o)):localStorage.removeItem(OT)}catch(e){}};
 
