@@ -128,3 +128,10 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.12
 - "Sigorta" kelimesi tüm metinlerden çıkarıldı (müşteri, kurye, alıcı, panel, yatırım). Yerine yapılan iş yazıyor: fotoğrafla doğrulama, değerli eşya gönderilmez. Kurye belgesi "Makine ruhsatı" oldu.
+
+## 3.0 · Gerçek sistem
+- sistem/api: Cloudflare Workers API (D1, R2, Durable Objects), iyzico, Google Routes, Netgsm, FCM, WhatsApp. 83 kontrollü uçtan uca test.
+- app/: gerçek müşteri, kurye ve panel uygulamaları (Google Maps / OpenStreetMap). Arayüz testi 21 kontrol.
+- sistem/mobil: Capacitor ile App Store ve Google Play projeleri.
+- GitHub Actions: API otomatik yayın, Android APK.
+- Yayın adımları: sistem/YAYIN.md
