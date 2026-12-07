@@ -238,15 +238,14 @@ siparis.post('/:id/teslim', rolGerek('kurye') as any, async c => {
   }
   const f = await c.env.DB.prepare("SELECT id FROM foto WHERE siparis_id=? AND tur='teslim'").bind(s.id).first();
   if (!f) throw hata(400, 'Teslim fotoğrafını çek.');
-  await guncelle(c.env, s.id, { durum: emanet ? 'emanet' : 'teslim' }, ['teslimde', 'alindi']);
+  await paraKapat(c.env, s.id, emanet ? 'emanet' : 'teslim');   // tahsil, defter ve durum tek seferde; hata olursa hiçbiri olmaz
   await odaYayini(c.env, s.id, { tur: 'durum', durum: emanet ? 'emanet' : 'teslim' });
-  await paraKapat(c.env, s.id);
   await olayYaz(c.env, s.id, emanet ? 'emanete-birakildi' : 'teslim', { emanet: emanet?.kod, pinDogru: !emanet }, k.id);
   return c.json({ tamam: true });
 });
 
 /** Tahsil ve defter. Kurye payı: (fiyat + ekler + ek mesafe − yağış − geçiş) × (1 − komisyon) + yağış + geçiş + değişiklik ücreti. */
-export async function paraKapat(env: Env, siparisId: string) {
+export async function paraKapat(env: Env, siparisId: string, yeniDurum: string) {
   const s = await siparisGetir(env, siparisId), K = await kurallar(env);
   const ad = await env.DB.prepare("SELECT COALESCE(SUM(mesafe),0) m, COALESCE(SUM(ucret),0) u, COALESCE(SUM(iade),0) i FROM adres_degisim WHERE siparis_id=? AND durum='onay'").bind(s.id).first<any>();
   const mesafe = TL(ad.m), degisim = TL(ad.u), iadeK = TL(ad.i);
@@ -256,7 +255,8 @@ export async function paraKapat(env: Env, siparisId: string) {
   const kapiPay = brut + degisim - kuryePay;
   const ifadeler: D1PreparedStatement[] = [];
   if (s.odeme_yontemi === 'kart') {
-    if (s.odeme_durum === 'bloke') {
+    const onceki = await env.DB.prepare("SELECT id FROM odeme WHERE siparis_id=? AND tur='tahsil' AND durum='basarili'").bind(s.id).first();
+    if (s.odeme_durum === 'bloke' && !onceki) {
       const r = await iyz.tahsil(env, s.odeme_ref, anlasma);
       ifadeler.push(env.DB.prepare("INSERT INTO odeme (id,siparis_id,kullanici_id,saglayici_id,tur,tutar,durum,ham,zaman) VALUES (?,?,?,?,'tahsil',?,'basarili',?,?)").bind(kimlik('o_'), s.id, s.musteri_id, s.odeme_ref, anlasma, JSON.stringify({ deneme: !!r.deneme }), simdi()));
     }
@@ -269,9 +269,9 @@ export async function paraKapat(env: Env, siparisId: string) {
     ifadeler.push(...defterIfadeleri(env, [['kurye-nakit:' + s.kurye_id, anlasma], ['ek:' + s.id, mesafe + degisim], ['kurye:' + s.kurye_id, -kuryePay], ['kapi:komisyon', -kapiPay]], 'Teslim ' + s.kod + ' (nakit)', s.id));
     ifadeler.push(env.DB.prepare('UPDATE kurye SET nakit_borc=nakit_borc+? WHERE kullanici_id=?').bind(Math.max(0, anlasma - (kuryePay - degisim - mesafe)), s.kurye_id));
   }
-  ifadeler.push(env.DB.prepare("UPDATE siparis SET odeme_durum='tahsil' WHERE id=?").bind(s.id));
+  ifadeler.unshift(env.DB.prepare("UPDATE siparis SET odeme_durum='tahsil', durum=?, guncelleme=? WHERE id=? AND durum IN ('teslimde','alindi')").bind(yeniDurum, simdi(), s.id));
   ifadeler.push(env.DB.prepare('UPDATE kullanici SET tamamlanan=tamamlanan+1 WHERE id IN (?,?)').bind(s.musteri_id, s.kurye_id));
-  if (s.gecis_ucret) ifadeler.push(env.DB.prepare("INSERT INTO gecis_kaydi (id,kurye_id,siparis_id,gecis,tutar,kaynak,durum,zaman) VALUES (?,?,?,?,?,'gps','onay',?)").bind(kimlik('g_'), s.kurye_id, s.id, s.gecis, s.gecis_ucret, simdi()));
+  if (s.gecis_ucret && s.gecis) ifadeler.push(env.DB.prepare("INSERT INTO gecis_kaydi (id,kurye_id,siparis_id,gecis,tutar,kaynak,durum,zaman) VALUES (?,?,?,?,?,'gps','onay',?)").bind(kimlik('g_'), s.kurye_id, s.id, s.gecis, s.gecis_ucret, simdi()));
   await env.DB.batch(ifadeler);
   await olayYaz(env, s.id, 'para', { tahsil: anlasma / 100, ekMesafe: mesafe / 100, degisimUcreti: degisim / 100, kuryePay: kuryePay / 100, kapiPay: kapiPay / 100, yontem: s.odeme_yontemi }, 'sistem');
 }
@@ -327,7 +327,7 @@ async function adresHesap(env: Env, s: any, yeni: any) {
   const yen = await tekFiyat(env, { ...ortak, alis: { lat: s.alis_lat, lng: s.alis_lng }, teslim: { lat: yeni.lat, lng: yeni.lng }, gecis: yeni.gecis || s.gecis });
   if (yen.engel) throw hata(400, 'Yeni adres bu araçla olmaz: ' + yen.engel);
   const K = await kurallar(env);
-  return { alindi, eski: eski.fiyat, yeni: yen.fiyat, gecis: yen.gecis, gecisler: yen.gecisler, gecisGerek: yen.gecisGerek, ...adresFark(K, eski.fiyat, yen.fiyat, alindi) };
+  return { alindi, eski: eski.fiyat, yeni: yen.fiyat, gecis: yen.gecis, gecisUcret: yen.gecisUcret, yagisFark: yen.yagisFark, km: yen.km, gecisler: yen.gecisler, gecisGerek: yen.gecisGerek, ...adresFark(K, eski.fiyat, yen.fiyat, alindi) };
 }
 siparis.post('/:id/adres/hesapla', async c => {
   const s = await siparisGetir(c.env, c.req.param('id')), k = c.get('kul');
@@ -341,8 +341,8 @@ siparis.post('/:id/adres', async c => {
   const onceki = await c.env.DB.prepare("SELECT COUNT(*) n FROM adres_degisim WHERE siparis_id=? AND durum IN ('onay','bekliyor')").bind(s.id).first<any>();
   if (K.adres.birKez && onceki.n) throw hata(409, 'Adres bir kez değiştirilebilir.');
   const h = await adresHesap(c.env, s, b.yeni), id = kimlik('a_');
-  await c.env.DB.prepare('INSERT INTO adres_degisim (id,siparis_id,eski_metin,yeni_metin,yeni_lat,yeni_lng,yeni_gecis,alindi,eski_fiyat,yeni_fiyat,mesafe,ucret,iade,toplam,zaman) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(id, s.id, s.teslim_metin, String(b.yeni.metin), b.yeni.lat, b.yeni.lng, h.gecis, h.alindi ? 1 : 0, h.eski, h.yeni, h.mesafe, h.ucret, h.iade, h.toplam, simdi()).run();
+  await c.env.DB.prepare('INSERT INTO adres_degisim (id,siparis_id,eski_metin,yeni_metin,yeni_lat,yeni_lng,yeni_gecis,yeni_gecis_ucret,yeni_yagis,yeni_km,alindi,eski_fiyat,yeni_fiyat,mesafe,ucret,iade,toplam,zaman) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(id, s.id, s.teslim_metin, String(b.yeni.metin), b.yeni.lat, b.yeni.lng, h.gecis, TL(h.gecisUcret), TL(h.yagisFark), h.km, h.alindi ? 1 : 0, h.eski, h.yeni, h.mesafe, h.ucret, h.iade, h.toplam, simdi()).run();
   await olayYaz(c.env, s.id, 'adres-istendi', { eskiAdres: s.teslim_metin, yeniAdres: b.yeni.metin, ...h, gecisler: undefined }, k.id);
   await odaYayini(c.env, s.id, { tur: 'adres', id });
   if (s.kurye_id) await bildir(c.env, s.kurye_id, 'Adres değişikliği isteği', s.kod + ': yeni adres ' + b.yeni.metin);
@@ -365,7 +365,7 @@ siparis.post('/:id/adres/:aid/karar', rolGerek('kurye') as any, async c => {
   // Alım öncesi ucuzlama: teslimde blokeden daha az tahsil edilir (paraKapat'ta iade düşülür)
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE adres_degisim SET durum='onay',karar_zaman=? WHERE id=?").bind(simdi(), a.id),
-    c.env.DB.prepare('UPDATE siparis SET teslim_metin=?,teslim_lat=?,teslim_lng=?,gecis=?,ekstra=ekstra+?,guncelleme=? WHERE id=?').bind(a.yeni_metin, a.yeni_lat, a.yeni_lng, a.yeni_gecis, TL(a.toplam), simdi(), s.id)]);
+    c.env.DB.prepare('UPDATE siparis SET teslim_metin=?,teslim_lat=?,teslim_lng=?,gecis=?,gecis_ucret=?,yagis_fark=?,km=?,ekstra=ekstra+?,guncelleme=? WHERE id=?').bind(a.yeni_metin, a.yeni_lat, a.yeni_lng, a.yeni_gecis, a.yeni_gecis_ucret, a.yeni_yagis, a.yeni_km, TL(a.toplam), simdi(), s.id)]);
   await olayYaz(c.env, s.id, 'adres-onaylandi', { eski: a.eski_metin, yeni: a.yeni_metin, eskiFiyat: a.eski_fiyat, yeniFiyat: a.yeni_fiyat, mesafe: a.mesafe, ucret: a.ucret, iade: a.iade, toplam: a.toplam }, k.id);
   await odaYayini(c.env, s.id, { tur: 'adres', id: a.id, karar: 'onay' });
   return c.json({ tamam: true });

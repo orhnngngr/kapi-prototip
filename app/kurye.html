@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1426">
+<title>KAPI Kurye</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="manifest" href="kurye.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../app.css">
+<style>
+/* Uygulama kabuğu: telefonda tam ekran, geniş ekranda ortada 430 px sütun */
+html,body{margin:0;height:100%;background:#e9eef8;font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
+.kabuk{max-width:430px;height:100%;height:100dvh;margin:0 auto;background:#f6f8fc;box-shadow:0 0 40px rgba(12,20,38,.12)}
+#scr{height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;color:#0c1426;font-size:14px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#harita{background:#dde5f2}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:#0c1426;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px Inter;transition:.25s;z-index:99;max-width:min(380px,90vw);text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.ka .pinbox{background:#0c1426;color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}.ka .pinbox small{display:block;opacity:.7}.ka .pinbox b{font:800 28px 'Barlow Semi Condensed';letter-spacing:4px}
+textarea{width:100%;font:inherit;border:0;background:transparent;resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="kabuk"><div id="scr"></div></div>
+<script src="config.js"></script>
+<script src="../araclar.js"></script>
+<script src="ortak.js"></script>
+<script src="kurye.js"></script>
+</body>
+</html>

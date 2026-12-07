@@ -143,7 +143,8 @@ CREATE TABLE foto (
 CREATE TABLE adres_degisim (
   id TEXT PRIMARY KEY, siparis_id TEXT NOT NULL REFERENCES siparis(id),
   eski_metin TEXT NOT NULL, yeni_metin TEXT NOT NULL, yeni_lat REAL NOT NULL, yeni_lng REAL NOT NULL,
-  yeni_gecis TEXT, alindi INTEGER NOT NULL,
+  yeni_gecis TEXT, yeni_gecis_ucret INTEGER NOT NULL DEFAULT 0, yeni_yagis INTEGER NOT NULL DEFAULT 0, yeni_km REAL,
+  alindi INTEGER NOT NULL,
   eski_fiyat INTEGER NOT NULL, yeni_fiyat INTEGER NOT NULL,
   mesafe INTEGER NOT NULL, ucret INTEGER NOT NULL, iade INTEGER NOT NULL, toplam INTEGER NOT NULL,
   durum TEXT NOT NULL DEFAULT 'bekliyor' CHECK (durum IN ('bekliyor','onay','red','iptal')),

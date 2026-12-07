@@ -9,7 +9,7 @@ async function q(yol, { jeton, govde, yontem, form } = {}) {
   const t = await r.text(); let j; try { j = JSON.parse(t) } catch { j = t }
   return { s: r.status, j };
 }
-const sql = k => execSync(`npx wrangler d1 execute kapi --local --command "${k}"`, { stdio: 'pipe' }).toString();
+const sql = k => execSync(`npx wrangler d1 execute kapi --local --command "${k}"`, { stdio: 'pipe', cwd: new URL('..', import.meta.url).pathname }).toString();
 async function gir(tel, rol, ad) {
   const a = await q('/giris/kod', { govde: { telefon: tel } }); ok(a.s === 200 && a.j.gelistirmeKodu, 'kod alınamadı ' + JSON.stringify(a.j));
   const b = await q('/giris/dogrula', { govde: { telefon: tel, kod: a.j.gelistirmeKodu, rol, ad } }); ok(b.s === 200, 'giriş ' + JSON.stringify(b.j));
