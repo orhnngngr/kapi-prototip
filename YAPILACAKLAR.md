@@ -113,3 +113,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.9
 - Telefonda ve ana ekrana eklenmiş uygulamada sadece uygulama tam ekran görünür; tanıtım bölümleri yalnız geniş ekranda (web) gösterilir. Müşteri ve kurye sayfaları.
+
+## 2.10
+- Boğaz geçişini her durumda müşteri seçer: karda ya da kapanmada sistem kendisi Avrasya/başka geçişe çevirmez, müşteriye seçenek gider. Kurye geçişi değiştirmez.
