@@ -110,3 +110,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.8
 - Telefon dışındaki "Prototip kontrolü · yol durumu" kutusu tamamen kaldırıldı. Hava canlı, diğer koşullar sabit örnek değer.
+
+## 2.9
+- Telefonda ve ana ekrana eklenmiş uygulamada sadece uygulama tam ekran görünür; tanıtım bölümleri yalnız geniş ekranda (web) gösterilir. Müşteri ve kurye sayfaları.
