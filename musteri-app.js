@@ -380,18 +380,14 @@ S.addEventListener('change',e=>{const t=e.target;
 S.addEventListener('input',e=>{const t=e.target;if(t.id==='mknot'){st.mk.not=t.value;return}if(t.id==='cdesc'){st.cdesc=t.value;return}
  if(t.id==='aq'){st.q=t.value;const pos=t.selectionStart;go('adres');const n=S.querySelector('#aq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
  if(t.id==='kg'){st.kg=kgOf(+t.value);const nt=fixType();if(nt)st.tnote=nt;const kv=S.querySelector('#kgv');if(kv)kv.textContent=st.kg.toLocaleString('tr-TR')+' kg';const ch=S.querySelector('#chips');if(ch)ch.innerHTML=T.filter(fits).map(x=>'<button class="chip'+(x.n===st.type?' on':'')+'" data-type="'+x.n+'">'+x.n+'</button>').join('');const tn=S.querySelector('#tnote');if(tn)tn.textContent=st.tnote||''}});
-const DEMO=document.getElementById('demo');
-const demoDraw=()=>{if(!DEMO)return;const sg=(lbl,key,opts,cur)=>'<div class="dl">'+lbl+'</div><div class="ds">'+opts.map(([v,n])=>'<button data-'+key+'="'+v+'" class="'+(String(cur)===String(v)?'on':'')+'">'+n+'</button>').join('')+'</div>';
- DEMO.innerHTML='<b class="t">Prototip kontrolü · yol durumu</b><p>Gerçekte otomatik gelir, müşteri bu kutuyu görmez. Değiştir, fiyat ve süre uygulamada anında güncellensin.</p>'+sg('Hava'+(WX.live?' · canlı'+(WX.ok?' '+WX.t+'°, '+wxAt():WX.err?' (bu önizlemede bağlantı kapalı)':''):''),'cw',[['canli','Canlı'],['acik','Açık'],['yagmur','Yağmur'],['kar','Kar']],WX.live?'canli':C.w)+sg('Trafik','ct',TRF.map((n,i)=>[i,n]),C.t)+sg('Saat','ch',['08:30','11:42','17:30','23:10'].map(h=>[h,h]),C.h)+sg('Talep','cs',[[0,'Normal'],[1,'×1,1'],[2,'×1,2']],C.s)+'<div class="dl">Olaylar (operasyon girer)</div><div class="ds"><button data-cacc="1" class="'+(C.acc?'on':'')+'">Kadıköy sahilde kaza</button><button data-cban="1" class="'+(C.ban?'on':'')+'">Valilik yasağı</button></div>'};
-if(DEMO)DEMO.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.cw){if(d.cw==='canli'){WX.live=true;wxPull();}else{WX.live=false;C.w=d.cw}}else if(d.ct)C.t=+d.ct;else if(d.ch)C.h=d.ch;else if(d.cs)C.s=+d.cs;else if(d.cacc)C.acc=!C.acc;else if(d.cban)C.ban=!C.ban;else return;demoDraw();if(['home','detay','ozel'].includes(st.scr)||st.ov==='kosul')go(st.scr)});
 async function wxPull(){
  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.02&longitude=29.03&current=weather_code,temperature_2m,wind_speed_10m&timezone=Europe%2FIstanbul',{cache:'no-store'});if(!r.ok)throw 0;const cu=(await r.json()).current;
   WX.ok=true;WX.err=false;WX.t=Math.round(cu.temperature_2m);WX.wind=Math.round(cu.wind_speed_10m);WX.at=new Date();
   if(WX.live){const nw=wxKind(cu.weather_code),ch=nw!==C.w;C.w=nw;if(ch&&['home','detay','ozel'].includes(st.scr))go(st.scr)}}
  catch(e){WX.err=true}
- demoDraw();if(st.ov==='kosul')go(st.scr);
+ if(st.ov==='kosul')go(st.scr);
 }
-reset();go('home');demoDraw();wxPull();setInterval(wxPull,5*60*1000);
+reset();go('home');wxPull();setInterval(wxPull,5*60*1000);
 const cta=document.getElementById('ctaTry');if(cta)cta.addEventListener('click',()=>{reset();go('home')});
 window.addEventListener('resize',()=>{if(['home','ara','takip'].includes(st.scr))go(st.scr)});
 })();

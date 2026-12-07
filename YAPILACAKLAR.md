@@ -107,3 +107,6 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.7
 - Araç seçimi yatay şeritten dikey listeye geçti: grup başlıkları (Küçük paket, Otomobil ve van, Kamyonet, Ağır vasıta), büyük görsel, süre, kapasite ve fiyat tek satırda. Özel kurye de aynı listede.
+
+## 2.8
+- Telefon dışındaki "Prototip kontrolü · yol durumu" kutusu tamamen kaldırıldı. Hava canlı, diğer koşullar sabit örnek değer.

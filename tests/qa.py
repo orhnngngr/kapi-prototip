@@ -67,7 +67,7 @@ async def musteri(b, mobile):
     pg = await new(b, mobile, "musteri.html")
     s = pg.locator('#scr')
     await scroll_all(pg, "müşteri", "ana harita", mobile)
-    await click(s, '#kosul'); await scroll_all(pg, "müşteri", "yol durumu", mobile); await click(s, '.foot [data-close]'); await pg.locator('#demo [data-cw=kar]').click(); await pg.locator('#demo [data-cw=canli]').click(); await pg.locator('#demo [data-cacc]').click(); await snap(pg, "müşteri", "demo kar + kaza", mobile)
+    await click(s, '#kosul'); await scroll_all(pg, "müşteri", "yol durumu", mobile); await click(s, '.foot [data-close]'); await snap(pg, "müşteri", "yol durumu kapandı", mobile)
     await click(s, '[data-ov=paket]'); await scroll_all(pg, "müşteri", "paket", mobile); await click(s, '#phm'); await click(s, '.foot [data-close]')
     await click(s, '[data-ov=hiz]'); await snap(pg, "müşteri", "teslim hızı", mobile); await click(s, '.foot [data-close]')
     await click(s, '[data-veh=panelxl]'); await snap(pg, "müşteri", "uzun panelvan", mobile); await click(s, '[data-veh=frigo]'); await snap(pg, "müşteri", "frigorifik", mobile)
