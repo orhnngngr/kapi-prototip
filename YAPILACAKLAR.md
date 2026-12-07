@@ -116,3 +116,12 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 
 ## 2.10
 - Boğaz geçişini her durumda müşteri seçer: karda ya da kapanmada sistem kendisi Avrasya/başka geçişe çevirmez, müşteriye seçenek gider. Kurye geçişi değiştirmez.
+
+## 2.11 · Adres değişikliği tek kural
+- Fark = yeni rota fiyatı − eski rota fiyatı (aynı tarife, trafik, geçiş). KURAL.adresFark tek kaynak.
+- Alımdan önce: fiyat baştan hesaplanır, ucuzlarsa iade. Alımdan sonra: pahalanırsa fark + 25 TL değişiklik ücreti; ucuzlarsa fiyat düşmez, sadece ücret.
+- Yeni rota Boğaz geçiyorsa geçişi müşteri aynı ekranda seçer.
+- Önce kurye onayı, sonra tahsil; reddederse para çekilmez. Siparişte bir kez.
+- Kurye: komisyon sadece mesafe farkından, değişiklik ücreti kesintisiz; bitti ekranında ayrı satırlar, kara kutuda eski/yeni adres ve tutar.
+- Düzeltilen hatalar: sabit 45/60 TL ücret (adresten bağımsızdı), müşteri ve kurye tarafında farklı tutarlar, sapma ücretinde çifte komisyon, uygulamada ödenen farkın nakit tahsilata eklenmesi.
+- Panel Kurallar: değişiklik ücreti ayarlanabilir.

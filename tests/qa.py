@@ -90,7 +90,7 @@ async def musteri(b, mobile):
     for i in range(3):
         await click(s, '#fast'); await pg.wait_for_timeout(150)
     await scroll_all(pg, "müşteri", "yolda", mobile)
-    await click(s, '[data-ans=emanet]'); await click(s, '[data-ov=adrchg]'); await snap(pg, "müşteri", "adres değiştir", mobile); await click(s, '#xok')
+    await click(s, '[data-ans=emanet]'); await click(s, '[data-ov=adrchg]'); await pg.locator('#nto').select_option(index=2); await snap(pg, "müşteri", "adres değiştir", mobile); await click(s, '#xok'); await snap(pg, "müşteri", "adres onay bekliyor", mobile); await pg.wait_for_timeout(2500); await click(s, '[data-ov=adrchg]'); await snap(pg, "müşteri", "adres bir kez", mobile); await click(s, '.foot [data-close]')
     await click(s, '#fast'); await pg.wait_for_timeout(200); await scroll_all(pg, "müşteri", "teslim", mobile)
     await click(s, '[data-rate="5"]'); await click(s, '#favadd')
     await click(s, '[data-go=kayit]'); await scroll_all(pg, "müşteri", "kara kutu", mobile); await click(s, '[data-go=teslim]')

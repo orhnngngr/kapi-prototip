@@ -21,6 +21,12 @@ const VARSAYILAN={
     tir:     {ad:'Tır',             maxKg:25000, maxKm:0, bogaz:true, kar:true, valilik:true, agir:true, avrasya:false}
   },
   /* İş makinesi: liste fiyatı yok. Müşteri ve operatör uygulamada anlaşır, fiyat KAPI'ye kaydedilir. */
+  /* Teslim adresi değişikliği: fark yeni ve eski rota fiyatından hesaplanır, uygulamadan peşin alınır.
+     Paket alınmadan önce: fiyat yeni adrese göre baştan hesaplanır, ucuzlarsa fark iade edilir.
+     Paket alındıktan sonra: pahalanırsa fark + değişiklik ücreti, ucuzlarsa fiyat düşmez (kurye yükü almış, yoldadır).
+     Kurye onaylamazsa hiçbir şey tahsil edilmez, teslim eski adrese yapılır. Komisyon yalnız mesafe farkından alınır;
+     değişiklik ücreti kuryeye kesintisiz gider. Kara kutuya eski adres, yeni adres, iki fiyat ve onay saati yazılır. */
+  adres:{degisimUcreti:25, birKez:true},
   makine:{komisyon:10,itirazSaat:2,turler:{forklift:'Forklift',kepce:'Kepçe'}},
   agirYasak:[[6,10],[16,22]],
   gecis:{agir:'Yavuz Sultan Selim Köprüsü',motorYagis:'Avrasya Tüneli (karda)',arac:'FSM Köprüsü',hafif:'FSM Köprüsü'},
@@ -53,5 +59,9 @@ K.engel=function(arac,is){const r=K.arac[arac];if(!r)return 'bilinmeyen araç';
   if(r.agir&&is.saat!=null&&K.agirSaatMi(is.saat))return 'ağır vasıta yasak saati ('+K.agirYasak.map(([a,b])=>String(a).padStart(2,'0')+'-'+b).join(', ')+') · planlı gönder';
   if(is.valilik&&r.valilik)return r.agir?'Valilik ağır taşıt yasağı':'Valilik kurye yasağı';
   return ''};
+/* adres farkı: eski ve yeni rota fiyatı (TL), paket alındı mı */
+K.adresFark=(eski,yeni,alindi)=>{const r5=x=>Math.round(x/5)*5,d=r5(yeni-eski),u=alindi?K.adres.degisimUcreti:0;
+  if(!alindi)return {mesafe:Math.max(0,d),ucret:0,iade:Math.max(0,-d),toplam:d};
+  return {mesafe:Math.max(0,d),ucret:u,iade:0,toplam:Math.max(0,d)+u}};
 window.KURAL=K;
 })();
