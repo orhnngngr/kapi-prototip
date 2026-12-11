@@ -153,6 +153,25 @@ panel.post('/odeme-gonder', sadeceAdmin, async c => {
   return c.json({ tamam: true });
 });
 
+/* Bonus görevleri */
+panel.get('/bonus', async c => c.json((await c.env.DB.prepare('SELECT g.*, (SELECT COUNT(*) FROM bonus_kazanim b WHERE b.gorev_id=g.id) kazanan FROM bonus_gorev g ORDER BY g.aktif DESC, g.bitis DESC LIMIT 100').all()).results));
+panel.post('/bonus', sadeceAdmin, async c => {
+  const b = await json<any>(c as Ctx), z = simdi();
+  if (!b.ad || !['sefer', 'yagmur', 'ekspres'].includes(b.tur) || !(b.hedef > 0) || !(b.odul > 0)) throw hata(400, 'Ad, tür (sefer, yagmur, ekspres), hedef ve ödül gerekli.');
+  const bas = Number(b.baslangic) || z, bit = Number(b.bitis) || z + 7 * 86400_000;
+  if (bit <= bas) throw hata(400, 'Bitiş başlangıçtan sonra olmalı.');
+  const id = 'bg_' + crypto.randomUUID().slice(0, 8);
+  await c.env.DB.prepare('INSERT INTO bonus_gorev (id,ad,aciklama,tur,hedef,odul,arac,baslangic,bitis,olusturan,zaman) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(id, String(b.ad).slice(0, 80), b.aciklama || null, b.tur, Math.round(b.hedef), TL(Number(b.odul)), b.arac || null, bas, bit, c.get('kul').id, z).run();
+  await denetim(c as Ctx, 'bonus-ac', { id, ...b });
+  return c.json({ id });
+});
+panel.post('/bonus/:id/kapat', sadeceAdmin, async c => {
+  await c.env.DB.prepare('UPDATE bonus_gorev SET aktif=0 WHERE id=?').bind(c.req.param('id')).run();
+  await denetim(c as Ctx, 'bonus-kapat', { id: c.req.param('id') });
+  return c.json({ tamam: true });
+});
+
 /* Emanet noktaları */
 panel.get('/emanet', async c => c.json((await c.env.DB.prepare('SELECT * FROM emanet_nokta').all()).results));
 panel.put('/emanet/:kod', async c => {

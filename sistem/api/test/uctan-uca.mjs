@@ -31,6 +31,9 @@ ok((await q('/panel/ozet', { jeton: mus.jeton })).s === 403, 'müşteri panele g
 ok((await q('/panel/ozet', { jeton: adm.jeton })).s === 200, 'admin paneli açmalı');
 ok((await q('/siparis', { jeton: 'sahte' })).s === 401, 'sahte jeton reddedilmeli');
 
+const bg = await q('/panel/bonus', { jeton: adm.jeton, govde: { ad: 'Test 1 sefer', tur: 'sefer', hedef: 1, odul: 50, baslangic: Date.now() - 1000 } });
+ok(bg.s === 200, 'bonus görevi açılır ' + JSON.stringify(bg.j));
+ok((await q('/panel/bonus', { jeton: mus.jeton, govde: { ad: 'x', tur: 'sefer', hedef: 1, odul: 5 } })).s === 403, 'müşteri bonus açamaz');
 console.log('2) Kurye başvurusu ve onay');
 ok((await q('/kurye/basvuru', { jeton: kur.jeton, govde: { arac: 'motor', plaka: '34 KPI 21', iban: 'TR33 0006 1005 1978 6457 8413 26' } })).s === 200, 'başvuru');
 ok((await q('/kurye/cevrimici', { jeton: kur.jeton, govde: { acik: true } })).s === 403, 'onaysız kurye çevrimiçi olmamalı');
@@ -61,6 +64,7 @@ const id = s1.j.id;
 const hv = await q('/kurye/havuz', { jeton: kur.jeton });
 ok(hv.j.isler.some(x => x.id === id), 'kurye havuzda görmeli');
 ok(!JSON.stringify(hv.j).includes('05551112233'), 'havuzda alıcı telefonu görünmemeli');
+{ const j = hv.j.isler.find(x => x.id === id); ok(j.odendi === true && j.planli === null, 'havuz kartında ödendi bilgisi'); ok(hv.j.bonus && hv.j.bonus.hedef === 1, 'havuzda bonus ilerlemesi') }
 const kg = await q('/siparis/' + id, { jeton: kur.jeton }); ok(kg.j.pin === undefined, 'kurye PIN\'i görmemeli');
 
 console.log('5) Canlı takip (WebSocket)');
@@ -75,6 +79,12 @@ ok(gelen.some(m => m.tur === 'konum' && m.lat === 41.02), 'müşteri kurye konum
 ok(gelen.some(m => m.tur === 'durum' && m.durum === 'eslesti'), 'müşteri eşleşme haberini almalı');
 izleyen.close(); kws.close();
 
+console.log('5b) İş içi yazışma');
+const ms = await q('/siparis/' + id + '/mesaj', { jeton: mus.jeton, govde: { metin: 'Kapıcıya bırakın, numaram 0555 111 22 33' } });
+ok(ms.s === 200 && ms.j.metin.includes('[numara gizlendi]') && !ms.j.metin.includes('111 22'), 'mesajda numara gizlenir ' + JSON.stringify(ms.j));
+ok((await q('/siparis/' + id + '/mesaj', { jeton: kur.jeton, govde: { metin: 'Tamam' } })).s === 200, 'kurye cevap yazar');
+const ml = await q('/siparis/' + id + '/mesaj', { jeton: kur.jeton }); ok(ml.j.length === 2 && ml.j[1].ben === 1, 'mesaj listesi');
+ok((await q('/siparis/' + id + '/mesaj', { jeton: adm.jeton.slice(0, 5) })).s === 401, 'yetkisiz mesaj okunmaz');
 console.log('6) Alış: fotoğrafsız alınmaz');
 ok((await q('/siparis/' + id + '/asama', { jeton: kur.jeton, govde: { asama: 'alista', lat: 41.0222, lng: 29.0436 } })).s === 200, 'alışta');
 ok((await q('/siparis/' + id + '/asama', { jeton: kur.jeton, govde: { asama: 'alindi' } })).s === 400, 'fotoğrafsız alındı olmamalı');
@@ -96,6 +106,10 @@ ok((await q('/siparis/' + id + '/foto', { jeton: kur.jeton, form: foto('teslim')
 ok((await q('/siparis/' + id + '/teslim', { jeton: kur.jeton, govde: { pin: '0000' === s1.j.pin ? '1111' : '0000' } })).s === 400, 'yanlış PIN reddedilmeli');
 ok((await q('/siparis/' + id + '/teslim', { jeton: kur.jeton, govde: { pin: s1.j.pin } })).s === 200, 'teslim');
 const m = await q('/panel/muhasebe', { jeton: adm.jeton }); ok(m.j.dengede, 'defter dengede olmalı');
+const bn = await q('/kurye/bonus', { jeton: kur.jeton }); ok(bn.j.some(b => b.kazanildi && b.yapilan === 1), 'bonus kazanıldı');
+const cz0 = await q('/kurye/cuzdan', { jeton: kur.jeton }); ok(cz0.j.hareket.some(h => h.aciklama.startsWith('Bonus') && h.tutar === 50), 'bonus komisyonsuz 50 TL');
+const sl = await q('/kurye/siparislerim?f=bitti', { jeton: kur.jeton }); ok(sl.j.length === 1 && sl.j[0].kazanc > 0 && sl.j[0].puanlanabilir && /^Ayşe Y\.$/.test(sl.j[0].musteri), 'siparişlerim: bitti ' + JSON.stringify(sl.j[0]).slice(0, 160));
+ok((await q('/kurye/siparislerim?f=yolda', { jeton: kur.jeton })).j.length === 0, 'siparişlerim: yolda boş');
 const cz = await q('/kurye/cuzdan', { jeton: kur.jeton }); ok(cz.j.alacak > 0, 'kurye alacağı ' + cz.j.alacak);
 const ps = await q('/panel/siparis/' + id, { jeton: adm.jeton }); ok(ps.j.zincir.saglam && ps.j.karaKutu.length >= 10, 'kara kutu zinciri sağlam, ' + ps.j.karaKutu.length + ' olay');
 const para = ps.j.karaKutu.find(o => o.tur === 'para').veri;

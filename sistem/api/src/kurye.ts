@@ -5,6 +5,7 @@ import { kurallar, bakiye, defterIfadeleri } from './servis';
 import { yetki, rolGerek } from './giris';
 import { ARAC } from './fiyat';
 import { kuryeNet } from './fiyat';
+import { bonusIlerleme } from './bonus';
 
 export const kurye = new Hono<{ Bindings: Env; Variables: { kul: Kul } }>();
 kurye.use('*', yetki as any, rolGerek('kurye') as any);
@@ -71,11 +72,32 @@ kurye.get('/havuz', async c => {
         alis: s.alis_metin.split(',').slice(0, 2).join(','), teslim: s.teslim_metin.split(',').slice(0, 2).join(','),  // tam adres eşleşince
         alisKm: uzak && Math.round(uzak * 10) / 10, fiyat: brut / 100, ust: Math.max(s.liste_fiyat, s.teklif || 0) / 100,
         net: kuryeNet(K, brut, s.yagis_fark, s.gecis_ucret) / 100, gecis: s.gecis, gecisUcret: s.gecis_ucret / 100,
-        odeme: s.odeme_yontemi, kilitli: borclu && s.odeme_yontemi.startsWith('nakit') ? 'Nakit borç limitin dolu' : null,
+        odeme: s.odeme_yontemi, odendi: s.odeme_durum === 'bloke' || s.odeme_yontemi === 'cuzdan', planli: s.planli && s.planli > Date.now() + 15 * 60_000 ? s.planli : null,
+        yuk: s.kg >= 300 ? 'Ağır yük' : s.paket_tur === 'Parça eşya taşıma' ? 'Parça yük' : s.paket_tur === 'Evrak' ? 'Evrak' : null, araDurak: (JSON.parse(s.ekler_json || '{}').araDurak || []).length, kilitli: borclu && s.odeme_yontemi.startsWith('nakit') ? 'Nakit borç limitin dolu' : null,
       };
     });
-  return c.json({ isler: liste, nakitBorc: r.nakit_borc / 100 });
+  const bonus = (await bonusIlerleme(c.env, k.id)).filter(b => !b.kazanildi);
+  return c.json({ isler: liste, nakitBorc: r.nakit_borc / 100, bonus: bonus[0] || null });
 });
+
+/** Siparişlerim: son 180 gün. f = hepsi | yolda | bitti | iptal */
+kurye.get('/siparislerim', async c => {
+  const k = c.get('kul'), f = new URL(c.req.url).searchParams.get('f') || 'hepsi';
+  const kosul: Record<string, string> = { hepsi: '', yolda: " AND s.durum IN ('eslesti','alista','alindi','teslimde')", bitti: " AND s.durum IN ('teslim','emanet')", iptal: " AND s.durum='iptal'" };
+  if (!(f in kosul)) throw hata(400, 'Filtre: hepsi, yolda, bitti, iptal');
+  const r = await c.env.DB.prepare(`SELECT s.id,s.kod,s.durum,s.ekspres,s.arac,s.paket_tur,s.kg,s.alis_metin,s.teslim_metin,s.ekler_json,s.gecis,s.gecis_ucret,s.olusturma,s.guncelleme,s.iptal_neden,
+      u.ad musteri_ad, (SELECT -COALESCE(SUM(d.tutar),0) FROM defter d WHERE d.siparis_id=s.id AND d.hesap='kurye:'||s.kurye_id) kazanc,
+      (SELECT COUNT(*) FROM puan p WHERE p.siparis_id=s.id AND p.veren_id=s.kurye_id) puanladim
+    FROM siparis s JOIN kullanici u ON u.id=s.musteri_id WHERE s.kurye_id=? AND s.olusturma>?` + kosul[f] + ' ORDER BY s.olusturma DESC LIMIT 300').bind(k.id, Date.now() - 180 * 86400_000).all<any>();
+  return c.json(r.results.map(s => {
+    const ad = String(s.musteri_ad || 'Müşteri').trim().split(/\s+/);
+    return { id: s.id, kod: s.kod, durum: s.durum, ekspres: !!s.ekspres, arac: s.arac, tur: s.paket_tur, kg: s.kg, alis: s.alis_metin, teslim: s.teslim_metin,
+      duraklar: (JSON.parse(s.ekler_json || '{}').araDurak || []).map((d: any) => d.metin || ''), gecis: s.gecis, gecisIade: s.gecis_ucret / 100,
+      zaman: s.olusturma, bitis: s.guncelleme, kazanc: s.kazanc / 100, musteri: ad[0] + (ad[1] ? ' ' + ad[1][0] + '.' : ''), puanlanabilir: ['teslim', 'emanet'].includes(s.durum) && !s.puanladim, iptalNeden: s.iptal_neden };
+  }));
+});
+
+kurye.get('/bonus', async c => c.json(await bonusIlerleme(c.env, c.get('kul').id)));
 
 /** Cüzdan: hakediş bakiyesi, son hareketler, geçiş iadeleri, nakit borcu. */
 kurye.get('/cuzdan', async c => {

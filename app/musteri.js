@@ -73,7 +73,7 @@ R.takip=()=>{const s=st.sip;if(!s)return ust('Sipariş','siparisler')+'<div clas
   +(!bitti&&s.pin?'<div class="pinbox"><small>Teslim PIN’i · alıcıya ilet</small><b>'+s.pin.split('').join(' ')+'</b></div>':'')
   +'<ol class="steps">'+['Kurye bulundu','Alışta','Paket alındı','Kapıda','Teslim'].map((x,j)=>'<li class="'+(i>=j+1?'done':i===j?'now':'')+'"><i></i>'+x+'</li>').join('')+'</ol>'
   +(s.adresDegisim&&s.adresDegisim.durum==='bekliyor'?'<div class="note y"><b>Adres değişikliği kurye onayında</b>'+esc(s.adresDegisim.yeni_metin)+' · '+tl(s.adresDegisim.toplam)+'</div>':'')
-  +(!bitti?'<div class="acts">'+(['eslesti','alista','alindi','teslimde'].includes(s.durum)?'<button data-ov="adres">'+ic('map')+'<span>Adres değiştir</span></button>':'')+'<button data-act="paylas">'+ic('share')+'<span>Alıcı linki</span></button>'+(['odeme','havuz','eslesti','planli'].includes(s.durum)?'<button data-act="iptal">'+ic('x')+'<span>İptal</span></button>':'')+'</div>':'')
+  +(!bitti?'<div class="acts">'+(['eslesti','alista','alindi','teslimde'].includes(s.durum)?'<button data-ov="adres">'+ic('map')+'<span>Adres değiştir</span></button>':'')+(s.kurye?'<button data-act="mesaj">'+ic('chat')+'<span>Kuryeye yaz</span></button>':'')+'<button data-act="paylas">'+ic('share')+'<span>Alıcı linki</span></button>'+(['odeme','havuz','eslesti','planli'].includes(s.durum)?'<button data-act="iptal">'+ic('x')+'<span>İptal</span></button>':'')+'</div>':'')
   +(bitti&&s.durum!=='iptal'?'<div class="sec"><h3>Kuryeyi puanla</h3><div class="stars">'+[1,2,3,4,5].map(n=>'<button data-puan="'+n+'" aria-label="'+n+' yıldız">★</button>').join('')+'</div></div><button class="row" data-ov="hasar"><span class="ico">'+ic('alert','#b3261e')+'</span><span class="tx"><b>Hasar ya da kayıp bildir</b><small>Alış ve teslim fotoğrafıyla doğrulanır · 72 saatte karar</small></span></button>':'')
   +(bitti?'<button class="go ghost" data-go="ana" style="width:100%;margin-top:10px">Yeni gönderi</button>':'')
   +'</div></div></div>'};
@@ -91,6 +91,7 @@ function adresDegOzet(){const h=st.adresDeg;if(!h.eski)return'';return '<div cla
 OV.paket=()=>ovl('Paket','<div class="lbl">Ne gönderiyorsun</div><div class="chips">'+TURLER.map(([t])=>'<button class="chip'+(st.tur===t?' on':'')+'" data-tur="'+t+'">'+t+'</button>').join('')+'</div><div class="lbl" style="margin-top:12px">Ağırlık (kg)</div><div class="fld"><input id="kg" type="number" inputmode="decimal" min="0.1" step="0.5" value="'+st.kg+'" aria-label="Ağırlık"></div>','<button class="go" data-close="1" style="width:100%">Tamam</button>');
 OV.gecis=()=>{const t=st.teklifSonuc,a=secili();return ovl('Boğaz geçişi','<p class="tip" style="margin-top:0">Sistem en uygununu önerir, seçim senin.</p>'+t.gecisler.map(g=>'<button class="row'+(a.gecis===g.kod?' on':'')+'" data-gecis="'+g.kod+'"><span class="rd"></span><span class="tx"><b>'+GK[g.kod]+(a.onerilenGecis===g.kod?' <span class="tagx">ÖNERİLEN</span>':'')+'</b><small>'+g.km+' km'+(g.ekDk?' · +'+g.ekDk+' dk':'')+'</small></span></button>').join(''),'<button class="go" data-close="1" style="width:100%">Tamam</button>')};
 OV.hasar=()=>ovl('Hasar ya da kayıp bildir','<div class="chips">'+[['hasar','Hasarlı geldi'],['eksik','Eksik ürün'],['kayip','Paket gelmedi'],['yanlis','Yanlış adres']].map(([k,a])=>'<button class="chip" data-htur="'+k+'">'+a+'</button>').join('')+'</div><div class="fld" style="margin-top:10px"><textarea id="hacik" rows="3" placeholder="Ne oldu?" aria-label="Açıklama"></textarea></div><p class="tip">Alış ve teslim fotoğrafları dosyaya kendiliğinden eklenir. 72 saatte karar.</p>','<button class="go" id="hasarGonder" style="width:100%">Gönder</button>');
+OV.mesaj=()=>K.sohbetHTML(st.mesajlar||[]);
 OV.yukle=()=>ovl('Bakiye yükle','<div class="chips">'+[200,500,1000,2500].map(x=>'<button class="chip" data-yukle="'+x+'">'+tl(x)+'</button>').join('')+'</div>','');
 OV.odeme=()=>'<div class="ovl"><div class="pan" style="max-height:92%"><div class="shd" style="padding:0 16px"><b>Kart ödemesi</b><button class="back" data-act="odemeKapat" aria-label="Kapat">'+ic('x')+'</button></div><div class="sbody" id="iyzico"><div id="iyzipay-checkout-form" class="responsive"></div></div></div></div>';
 
@@ -121,6 +122,9 @@ async function tikla(e){
   if(b.id==='hasarGonder')return is(b,async()=>{const r=await api('/siparis/'+st.aktif+'/hasar',{govde:{tur:st.htur||'hasar',aciklama:(S.querySelector('#hacik')||{}).value}});st.ov=null;ciz();toast('Dosya açıldı: '+r.id+'. 72 saatte karar.')});
   if(d.yukle)return is(b,async()=>{const r=await api('/ek/cuzdan/yukle',{govde:{tutar:+d.yukle}});if(r.odemeFormu)return odemeGoster(r.odemeFormu);st.cuzdan=await api('/ek/cuzdan');st.ov=null;ciz();toast('Bakiye yüklendi.')});
   if(d.sip){st.aktif=d.sip;git('takip');return}
+  if(d.act==='mesaj'){st.ov='mesaj';await mesajYenile();return}
+  if(d.hazir){const i=S.querySelector('#msj');if(i)i.value=d.hazir;return}
+  if(b.id==='msjGonder')return is(b,async()=>{await K.sohbetGonder(st.aktif,S.querySelector('#msj').value);await mesajYenile()});
   if(d.act==='odemeKapat'){st.ov=null;ciz();return}
   if(d.act==='isM'){st.ben.is_musterisi=st.ben.is_musterisi?0:1;ciz();return}
   if(d.fat){st.ben.fatura_tipi=d.fat;ciz();return}
@@ -153,12 +157,13 @@ async function siparisVer(b){
 function odemeGoster(html){st.ov='odeme';ciz();const k=S.querySelector('#iyzico');k.insertAdjacentHTML('beforeend',html);k.querySelectorAll('script').forEach(s=>{const n=document.createElement('script');n.text=s.text;if(s.src)n.src=s.src;document.body.appendChild(n)})}
 
 /* ---------- takip ---------- */
+async function mesajYenile(){try{st.mesajlar=await api('/siparis/'+st.aktif+'/mesaj');if(st.ov==='mesaj'){ciz();const l=S.querySelector('#msjlist');l&&(l.scrollTop=l.scrollHeight)}}catch(e){toast(e.message)}}
 async function takipYenile(){try{st.sip=await api('/siparis/'+st.aktif);if(st.ekran==='takip'){ciz();takipHarita()}}catch(e){toast(e.message)}}
 async function takipBasla(){
   await takipYenile();
   const el=S.querySelector('#harita');if(el){try{H=await harita(el);takipHarita()}catch(e){}}
   if(C)C.kapat();
-  C=canli(st.aktif,m=>{if(m.tur==='konum'){st.kuryeKonum={lat:m.lat,lng:m.lng};H&&H.isaretle('K',st.kuryeKonum,'K')}else takipYenile()});
+  C=canli(st.aktif,async m=>{if(m.tur==='mesaj'){await mesajYenile();const s=(st.mesajlar||[]).at(-1);if(st.ov!=='mesaj'&&s&&!s.ben)toast('Kuryeden yeni mesaj');return}if(m.tur==='konum'){st.kuryeKonum={lat:m.lat,lng:m.lng};H&&H.isaretle('K',st.kuryeKonum,'K')}else takipYenile()});
   yenileZ=setInterval(()=>{if(st.sip&&!['teslim','emanet','iptal'].includes(st.sip.durum))takipYenile()},20000);
 }
 function takipHarita(){const s=st.sip;if(!H||!s)return;const A={lat:s.alis_lat,lng:s.alis_lng},B={lat:s.teslim_lat,lng:s.teslim_lng};H.isaretle('A',A,'A');H.isaretle('B',B,'B');H.cizgi([A,B]);if(st.kuryeKonum)H.isaretle('K',st.kuryeKonum,'K');H.sigdir([A,B,st.kuryeKonum],380)}

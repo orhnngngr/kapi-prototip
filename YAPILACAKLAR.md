@@ -135,3 +135,11 @@ Prototipteki her kural gerçek sistemde **sunucuda** da kontrol edilir. Tarayıc
 - sistem/mobil: Capacitor ile App Store ve Google Play projeleri.
 - GitHub Actions: API otomatik yayın, Android APK.
 - Yayın adımları: sistem/YAYIN.md
+
+## 3.1 · Kurye geri bildirimi (Aybars) — 4 madde
+- Kurye alt menüsü: İşler, Siparişlerim, Bonus, Kazanç, Hesap.
+- Siparişlerim: Hepsi / Yolda / Bitti / İptal edildi; net kazanç, gönderen (Ad S.), geçiş iadesi, Puanla. Son 180 gün.
+- Bonus: "X sefer tamamla" görevleri, ilerleme çubuğu; ödül komisyonsuz, kapi:bonus hesabından otomatik. Panelden açılır/kapanır.
+- Havuz kartı: Şimdi/Planlı + mesafe, ÖDENDİ, yük etiketi, ara durak, üstte bonus bandı.
+- İş içi mesajlaşma: numara ve e-posta otomatik gizlenir, teslimden 24 saat sonra kapanır.
+- Testler: uçtan uca 95, arayüz 28 kontrol, 0 hata.

@@ -18,6 +18,7 @@ import { kuryeNet, enAzTeklif, EKLER } from './fiyat';
 import { adresFark } from './kural';
 import * as iyz from './iyzico';
 import { yetki, rolGerek } from './giris';
+import { bonusKontrol } from './bonus';
 
 type H = Hono<{ Bindings: Env; Variables: { kul: Kul } }>;
 export const siparis: H = new Hono();
@@ -273,6 +274,7 @@ export async function paraKapat(env: Env, siparisId: string, yeniDurum: string) 
   ifadeler.push(env.DB.prepare('UPDATE kullanici SET tamamlanan=tamamlanan+1 WHERE id IN (?,?)').bind(s.musteri_id, s.kurye_id));
   if (s.gecis_ucret && s.gecis) ifadeler.push(env.DB.prepare("INSERT INTO gecis_kaydi (id,kurye_id,siparis_id,gecis,tutar,kaynak,durum,zaman) VALUES (?,?,?,?,?,'gps','onay',?)").bind(kimlik('g_'), s.kurye_id, s.id, s.gecis, s.gecis_ucret, simdi()));
   await env.DB.batch(ifadeler);
+  await bonusKontrol(env, s.kurye_id).catch(e => console.error('bonus', e));
   await olayYaz(env, s.id, 'para', { tahsil: anlasma / 100, ekMesafe: mesafe / 100, degisimUcreti: degisim / 100, kuryePay: kuryePay / 100, kapiPay: kapiPay / 100, yontem: s.odeme_yontemi }, 'sistem');
 }
 
@@ -411,6 +413,28 @@ siparis.post('/:id/puan', async c => {
     c.env.DB.prepare('INSERT INTO puan (id,siparis_id,veren_id,alan_id,yildiz,etiketler,zaman) VALUES (?,?,?,?,?,?,?)').bind(kimlik('p_'), s.id, k.id, alan, y, JSON.stringify((b.etiketler || []).slice(0, 8)), simdi()),
     c.env.DB.prepare('UPDATE kullanici SET puan=(puan*puan_sayi+?)/(puan_sayi+1), puan_sayi=puan_sayi+1 WHERE id=?').bind(y, alan)]);
   return c.json({ tamam: true });
+});
+
+/* ---------------- İş içi yazışma: numara paylaşılmaz, mesajlar kalıcıdır ---------------- */
+const numaraGizle = (t: string) => t.replace(/(\+?\d[\d\s().-]{8,}\d)/g, '[numara gizlendi]').replace(/\S+@\S+\.\S+/g, '[e-posta gizlendi]');
+siparis.get('/:id/mesaj', async c => {
+  const s = await siparisGetir(c.env, c.req.param('id')), k = c.get('kul');
+  if (!(sahibiMi(k, s) || kuryesiMi(k, s) || k.rol === 'admin' || k.rol === 'operator')) throw hata(404, 'Sipariş bulunamadı.');
+  return c.json((await c.env.DB.prepare('SELECT id,rol,metin,zaman,gonderen_id=? ben FROM mesaj WHERE siparis_id=? ORDER BY id').bind(k.id, s.id).all()).results);
+});
+siparis.post('/:id/mesaj', async c => {
+  const s = await siparisGetir(c.env, c.req.param('id')), k = c.get('kul'), b = await json<any>(c as Ctx);
+  const rol = sahibiMi(k, s) ? 'musteri' : kuryesiMi(k, s) ? 'kurye' : (k.rol === 'admin' || k.rol === 'operator') ? 'destek' : null;
+  if (!rol) throw hata(404, 'Sipariş bulunamadı.');
+  if (!s.kurye_id || ['iptal'].includes(s.durum)) throw hata(409, 'Yazışma kurye eşleşince açılır.');
+  if (['teslim', 'emanet'].includes(s.durum) && simdi() - s.guncelleme > 24 * 3600_000) throw hata(409, 'Yazışma teslimden 24 saat sonra kapanır.');
+  const metin = numaraGizle(String(b.metin || '').trim().slice(0, 500));
+  if (!metin) throw hata(400, 'Mesaj boş.');
+  await c.env.DB.prepare('INSERT INTO mesaj (siparis_id,gonderen_id,rol,metin,zaman) VALUES (?,?,?,?,?)').bind(s.id, k.id, rol, metin, simdi()).run();
+  await odaYayini(c.env, s.id, { tur: 'mesaj' });
+  const alan = rol === 'musteri' ? s.kurye_id : s.musteri_id;
+  if (alan) await bildir(c.env, alan, s.kod + ' · yeni mesaj', metin.slice(0, 80));
+  return c.json({ tamam: true, metin });
 });
 
 /* ---------------- Fotoğraf ---------------- */

@@ -138,6 +138,10 @@ function girisEkrani(S,{rol,baslik,alt,bitti}){
     if(b.id==='dogrula')await is(b,async()=>{const r=await api('/giris/dogrula',{govde:{telefon:tel,kod:S.querySelector('#kod').value,rol,ad:K._ad,cihaz:navigator.userAgent.slice(0,100)}});oturumKaydet(r);S.onclick=null;bitti(r)})};
 }
 
-const K=window.K={A,IC,esc,ic,tl,saat,gun,api,canli,konumAl,konumIzle,fotoCek,fotoYukle,adresAra,adresKonum,harita,kur,toast,ovl,ust,is,girisEkrani,
+/* ---- iş içi yazışma (numara paylaşılmaz) ---- */
+const sohbetHTML=(mesajlar,ust)=>ovl('Mesajlar','<p class="tip" style="margin-top:0">'+(ust||'Numaralar paylaşılmaz; yazışma siparişe kaydedilir.')+'</p><div id="msjlist" style="display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto">'+(mesajlar.length?mesajlar.map(m=>'<div style="align-self:'+(m.ben?'flex-end':'flex-start')+';max-width:80%;background:'+(m.ben?'#1f48a8':'#eef1f7')+';color:'+(m.ben?'#fff':'#0c1426')+';padding:8px 12px;border-radius:14px"><small style="opacity:.7;display:block">'+({musteri:'Müşteri',kurye:'Kurye',destek:'KAPI destek'}[m.rol])+' · '+saat(m.zaman)+'</small>'+esc(m.metin)+'</div>').join(''):'<p class="tip">Henüz mesaj yok.</p>')+'</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+['Kapıdayım','5 dk içinde oradayım','Kapıcıya bırakabilir miyim?','Tamam, teşekkürler'].map(x=>'<button class="chip" data-hazir="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>','<div style="display:flex;gap:8px;width:100%;min-width:0"><div class="fld" style="flex:1;min-width:0;margin:0"><input id="msj" maxlength="500" placeholder="Mesaj yaz" aria-label="Mesaj" style="width:100%;min-width:0"></div><button class="go" id="msjGonder" style="flex:none;width:auto;padding:0 18px">Gönder</button></div>');
+async function sohbetGonder(siparisId,metin){metin=(metin||'').trim();if(!metin)return;await api('/siparis/'+siparisId+'/mesaj',{govde:{metin}})}
+
+const K=window.K={sohbetHTML,sohbetGonder,A,IC,esc,ic,tl,saat,gun,api,canli,konumAl,konumIzle,fotoCek,fotoYukle,adresAra,adresKonum,harita,kur,toast,ovl,ust,is,girisEkrani,
   get oturum(){return oturum},cikis(){api('/giris/cikis',{govde:{}}).catch(()=>{});oturumKaydet(null);location.reload()}};
 })();
