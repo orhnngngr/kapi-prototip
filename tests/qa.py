@@ -26,7 +26,7 @@ for(const e of all){const r=e.getBoundingClientRect();
  if(r.right>right+1&&!inScroll(e)&&!e.closest('svg'))out.push(['taşma',name(e),Math.round(r.right-right)+'px']);
  const s=getComputedStyle(e);
  if(['hidden','clip'].includes(s.overflowX)&&e.scrollWidth>e.clientWidth+2&&!e.matches('.body,.scr,.map,.photo,body,html,.phone,.sbody,.strip,.qrow,.svc,.mapw,.mstage,.ksheet,.chips,.ka,.gstrip')&&!e.closest('svg'))out.push(['kesilen yazı',name(e),e.scrollWidth-e.clientWidth+'px']);
- if(e.childElementCount===0&&e.textContent.trim().length>3&&r.width>0&&r.width<34&&r.height>(parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.3)*2.5&&!e.closest('svg'))out.push(['harf harf kırılan yazı',name(e),Math.round(r.width)+'px genişlik']);
+ if(e.childElementCount===0&&e.textContent.trim().length>3&&r.width>0&&r.width<34&&r.height>(parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.3)*2.5&&!e.closest('svg')&&s.writingMode.indexOf('vertical')<0)out.push(['harf harf kırılan yazı',name(e),Math.round(r.width)+'px genişlik']);
  if(e.matches('button.go')&&r.height>58)out.push(['buton yazısı iki satıra taştı',name(e),Math.round(r.height)+'px']);
  if(s.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1)out.push(['kesilen yazı',name(e),'...']);
 }
@@ -73,7 +73,14 @@ async def musteri(b, mobile):
     await click(s, '[data-veh=panelxl]'); await snap(pg, "müşteri", "uzun panelvan", mobile); await click(s, '[data-veh=frigo]'); await snap(pg, "müşteri", "frigorifik", mobile)
     await click(s, '[data-veh=tir]'); await click(s, '[data-veh=oto]'); await snap(pg, "müşteri", "otomobil seçili", mobile)
     await click(s, '#vadd'); await scroll_all(pg, "müşteri", "çoklu durak", mobile); await click(s, '[data-vdel="0"]')
-    await click(s, '[data-adr=to]'); await s.locator('#aq').fill('lev'); await snap(pg, "müşteri", "adres ara", mobile)
+    await click(s, '[data-adr=to]'); await scroll_all(pg, "müşteri", "adres son kullanılanlar", mobile)
+    if mobile: await pg.screenshot(path='/tmp/mq1.png')
+    await click(s, '[data-go=harsec]'); await pg.wait_for_timeout(200)
+    box = await s.locator('.mapw svg').first.bounding_box(); await pg.mouse.click(box['x'] + box['width'] * 0.3, box['y'] + box['height'] * 0.3); await pg.wait_for_timeout(200)
+    await snap(pg, "müşteri", "haritadan seç", mobile)
+    if mobile: await pg.screenshot(path='/tmp/mq2.png')
+    await click(s, '[data-go=adres]')
+    await s.locator('#aq').fill('lev'); await snap(pg, "müşteri", "adres ara", mobile)
     await click(s, '[data-pick-adr="Levent, Beşiktaş"]'); await scroll_all(pg, "müşteri", "köprü rotası", mobile)
     await click(s, '[data-ov=gecis]'); await scroll_all(pg, "müşteri", "boğaz geçişi seç", mobile); await click(s, '[data-gec=avr]'); await click(s, '.foot [data-close]')
     await click(s, '[data-veh=panel]'); await snap(pg, "müşteri", "tünel panelvanda yok", mobile); await click(s, '[data-ov=gecis]'); await click(s, '[data-gec=vap]'); await click(s, '.foot [data-close]'); await snap(pg, "müşteri", "vapur rotası", mobile)
@@ -83,7 +90,11 @@ async def musteri(b, mobile):
     await click(s, '#nb'); await click(s, '[data-ext=kat]'); await click(s, '[data-pm=nakit-alici]'); await scroll_all(pg, "müşteri", "nakit alıcı öder", mobile)
     await click(s, '[data-spd=ex]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "express teklif", mobile); await click(s, '[data-spd=std]')
     await click(s, '[data-pm=kart]'); await click(s, '[data-mode=teklif]'); await snap(pg, "müşteri", "teklif modu", mobile)
+    await s.locator('#kod').fill('yanlis'); await click(s, '#kodok'); await s.locator('#kod').fill('kapi25'); await click(s, '#kodok'); await scroll_all(pg, "müşteri", "indirim kodu", mobile)
     await click(s, '#order'); await pg.wait_for_timeout(4300); await scroll_all(pg, "müşteri", "teklifler", mobile)
+    await click(s, '[data-osrt=puan]'); await click(s, '[data-osrt=yakin]'); await snap(pg, "müşteri", "teklif karşılaştırma", mobile)
+    if mobile: await pg.screenshot(path='/tmp/mq3.png')
+    await click(s, '[data-osrt=fiyat]')
     await click(s, '[data-pick="1"]'); await scroll_all(pg, "müşteri", "takip başladı", mobile)
     await click(s, '[data-ov=mesaj]'); await snap(pg, "müşteri", "mesaj", mobile); await click(s, '.foot [data-close]')
     await click(s, '[data-ov=guv]'); await snap(pg, "müşteri", "güvenlik", mobile); await click(s, '#plate'); await scroll_all(pg, "müşteri", "plaka uyuşmuyor", mobile); await click(s, '#plateok')
@@ -100,7 +111,12 @@ async def musteri(b, mobile):
     pg = await new(b, mobile, "musteri.html")
     s = pg.locator('#scr')
     await click(s, '[data-tab=siparis]'); await scroll_all(pg, "müşteri", "siparişlerim", mobile)
-    await click(s, '[data-tab=cuzdan]'); await click(s, '#topup'); await scroll_all(pg, "müşteri", "cüzdan", mobile)
+    await click(s, '[data-dkat=iade]'); await snap(pg, "müşteri", "sipariş sorun bildir", mobile); await click(s, '#dgonder'); await scroll_all(pg, "müşteri", "destek talebi açıldı", mobile)
+    if mobile: await pg.screenshot(path='/tmp/mq5.png')
+    await click(s, '[data-dkat=hasar]'); await click(s, '[data-dsip="2"]'); await s.locator('#dmsg').fill('Paket gelmedi'); await click(s, '#dgonder')
+    await click(s, '[data-ov=canli]'); await s.locator('#cdm').fill('Merhaba'); await click(s, '#cdok'); await pg.wait_for_timeout(1700); await snap(pg, "müşteri", "canlı destek", mobile); await click(s, '.pan .back[data-close]')
+    await click(s, '[data-tab=cuzdan]'); await click(s, '#topup'); await scroll_all(pg, "müşteri", "cüzdan", mobile); await click(s, '[data-fatura="0"]')
+    if mobile: await pg.evaluate("document.querySelectorAll('.body').forEach(e=>e.scrollTop=e.scrollHeight)"); await pg.screenshot(path='/tmp/mq4.png')
     await click(s, '[data-tab=hesap]'); await s.locator('#biz').check(); await scroll_all(pg, "müşteri", "hesap işletme", mobile)
     await click(s, '#wa'); await s.locator('#wain').fill("Kuzguncuk'tan Taksim'e evrak"); await click(s, '#wasend'); await scroll_all(pg, "müşteri", "whatsapp", mobile)
     await click(s, '[data-waok]'); await click(s, '#nb'); await click(s, '[data-go=home]'); await scroll_all(pg, "müşteri", "işletme ana", mobile)
